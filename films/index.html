@@ -999,10 +999,10 @@
     <div class="modal-overlay" id="movie-modal">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <h2 id="modal-title">영화 기록</h2>
-            <label for="search-title-input">영화 찾기</label>
+            <label for="input-title">제목</label>
             <div class="tmdb-search-box">
-                <input type="text" id="search-title-input" placeholder="제목을 입력하세요" autocomplete="off">
-                <button type="button" class="tmdb-search-btn" data-action="tmdb-search">검색</button>
+                <input type="text" id="input-title" placeholder="제목 입력 후 찾기 (Enter)" autocomplete="off" required>
+                <button type="button" class="tmdb-search-btn" data-action="tmdb-search">찾기</button>
             </div>
             <div class="search-result-overlay" id="search-result-overlay">
                 <div class="search-result-content">
@@ -1011,8 +1011,6 @@
                     <div id="tmdb-results-list"></div>
                 </div>
             </div>
-            <label for="input-title">제목</label>
-            <input type="text" id="input-title" required>
             <div style="display: flex; gap: 12px;">
                 <div style="flex: 1;"><label for="input-region">국가</label><select id="input-region"><option value="한국">한국</option><option value="서양">서양</option><option value="일본">일본</option><option value="홍콩">홍콩</option><option value="기타">기타</option></select></div>
                 <div style="flex: 1;"><label for="input-genre">장르</label><input type="text" id="input-genre" placeholder="스릴러/드라마"></div>
@@ -2036,7 +2034,6 @@
             form = { mode, id, pick: {} };
             setFormMode(mode);
             $('search-result-overlay').style.display = 'none';
-            $('search-title-input').value = '';
             const editing = !!m && mode !== 'convert';
             $('modal-title').textContent = mode === 'watchlist' ? (editing ? '보고 싶은 영화 수정' : '보고 싶은 영화 추가') : mode === 'convert' ? '본 영화로 기록' : editing ? '기록 수정' : '영화 기록';
             $('input-title').value = m?.title || '';
@@ -2191,7 +2188,7 @@
         }
         const tmdbSearch = q => fetch(`https://api.themoviedb.org/3/search/multi?api_key=${TMDB_API_KEY}&language=ko-KR&query=${enc(q)}&page=1`).then(res => res.json());
         async function searchTMDB() {
-            const query = $('search-title-input').value.trim();
+            const query = $('input-title').value.trim();
             if (!query) return;
             const box = $('tmdb-results-list');
             $('search-result-overlay').style.display = 'flex';
@@ -2219,7 +2216,7 @@
                         if (region) $('input-region').value = region;
                         form.pick = { poster_path: movie.poster_path || null, tmdb_id: movie.id, media_type: isTv ? 'tv' : 'movie', season: null, cast: (movie.credits?.cast || []).slice(0, 12).map(p => p.name).filter(Boolean) };
                     };
-                    const done = () => { $('search-title-input').value = ''; $('search-result-overlay').style.display = 'none'; };
+                    const done = () => { $('search-result-overlay').style.display = 'none'; };
                     item.addEventListener('click', () => {
                         apply();
                         if (seasons.length < 2) { done(); return; }
@@ -2384,7 +2381,7 @@
                 else if ($('detail-modal').style.display === 'flex') closeDetail();
                 $('user-menu').classList.remove('open');
             }
-            if (e.key === 'Enter' && e.target.id === 'search-title-input') { e.preventDefault(); searchTMDB(); }
+            if (e.key === 'Enter' && e.target.id === 'input-title') { e.preventDefault(); searchTMDB(); }
         });
         $('login-form').addEventListener('submit', async e => {
             e.preventDefault();
