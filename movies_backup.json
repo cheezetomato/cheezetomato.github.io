@@ -30,6 +30,35 @@
   },
   {
     "cast": [
+      "김동재",
+      "하석진",
+      "정현규",
+      "신동",
+      "홍진호",
+      "오현민",
+      "장동민",
+      "서출구",
+      "존 박",
+      "재재",
+      "넉살",
+      "스텔라 장"
+    ],
+    "director": "정종연",
+    "genre": "Reality",
+    "id": "0UsPalzBo3N2hN8uY4AN",
+    "media_type": "tv",
+    "memo": "내가 알던 서바이벌이 돌아왔다.",
+    "poster_path": "/ezsnPeIru8Z7iomV89EbABjaIlU.jpg",
+    "rating": 4,
+    "region": "한국",
+    "season": 3,
+    "title": "데블스 플랜 시즌 3",
+    "tmdb_id": 214582,
+    "watchDate": "2026-11-25",
+    "year": 2026
+  },
+  {
+    "cast": [
       "구교환",
       "문가영",
       "신정근",
@@ -370,6 +399,37 @@
     "tmdb_id": 165213,
     "watchDate": "2025-12-30",
     "year": 2013
+  },
+  {
+    "addedDate": "2026-11-26",
+    "cast": [
+      "라이언 고슬링",
+      "산드라 휠러",
+      "제임스 오티즈",
+      "라이오넬 보이스",
+      "밀라나 바인트루브",
+      "켄 렁",
+      "프리야 칸사라",
+      "미아 소테리우",
+      "아넬 올랄리예",
+      "Maya Eva Hosein",
+      "바스티안 안토니오 푸엔테스",
+      "Alice Brittain"
+    ],
+    "director": "필 로드",
+    "genre": "SF",
+    "id": "5vf5DgrPEHuhT9F0O2CM",
+    "media_type": "movie",
+    "memo": "저 멀리 보이는 새빨간 점들의 집합체, 희박하지만 이것밖에 할 수 없는 도박",
+    "poster_path": "/94PWwAT8MYL5i5SVplngTryLATS.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "프로젝트 헤일메리",
+    "tmdb_id": 687163,
+    "watchDate": "2026-11-28",
+    "year": 2026
   },
   {
     "cast": [
@@ -868,6 +928,7 @@
     "rating": 3.5,
     "recommended": false,
     "region": "서양",
+    "season": null,
     "title": "로키",
     "tmdb_id": 84958,
     "watchDate": "2026-10-06",
@@ -921,7 +982,7 @@
     "genre": "드라마",
     "id": "NJopBASVTw9rSShz8HX6",
     "media_type": "movie",
-    "memo": "두 사람간의 로맨스는 사막에 오아시스같은 존재",
+    "memo": "두 사람간의 로맨스는 사막의 오아시스같은 존재",
     "poster_path": "/pWKdRKC0QGieK5d3ju8tiQYwpKS.jpg",
     "rating": 4.5,
     "recommended": false,
@@ -1016,6 +1077,29 @@
     "tmdb_id": 133200,
     "watchDate": "2026-03-18",
     "year": 2012
+  },
+  {
+    "addedDate": "2026-11-28",
+    "cast": [
+      "산드라 블록",
+      "조지 클루니",
+      "에드 해리스",
+      "오르토 이그나티우센",
+      "팔두트 샤르마",
+      "에이미 워렌",
+      "바셔 세비지"
+    ],
+    "director": "알폰소 쿠아론",
+    "genre": "SF",
+    "id": "Op9tPi9gU0PrrV2DKO0o",
+    "media_type": "movie",
+    "poster_path": "/u8ffl7CRAS12KA8eQEtkLuHg8Fm.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "그래비티",
+    "tmdb_id": 49047,
+    "year": 2013
   },
   {
     "cast": [
@@ -1187,6 +1271,37 @@
     "year": 2018
   },
   {
+    "addedDate": "2026-11-26",
+    "cast": [
+      "휴 잭맨",
+      "패트릭 스튜어트",
+      "이안 맥켈런",
+      "팜케 얀센",
+      "제임스 마스던",
+      "할리 베리",
+      "안나 패퀸",
+      "타일러 메인",
+      "레이 파크",
+      "레베카 로메인",
+      "브루스 데이비슨",
+      "Matthew Sharp"
+    ],
+    "director": "브라이언 싱어",
+    "genre": "모험",
+    "id": "T1vovjG1rELmqQZAo3zf",
+    "media_type": "movie",
+    "memo": "싸클형 왜 이리 찌질남으로 나와..",
+    "poster_path": "/52WAloOg0Y55syYZLcOtm9xUL9h.jpg",
+    "rating": 3.5,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "엑스맨",
+    "tmdb_id": 36657,
+    "watchDate": "2026-11-30",
+    "year": 2000
+  },
+  {
     "cast": [
       "마이클 존스턴",
       "인디 네버레티",
@@ -1299,6 +1414,37 @@
     "tmdb_id": 293660,
     "watchDate": "2026-10-17",
     "year": 2016
+  },
+  {
+    "addedDate": "2026-11-28",
+    "cast": [
+      "크리스찬 베일",
+      "게리 올드만",
+      "톰 하디",
+      "조셉 고든레빗",
+      "앤 해서웨이",
+      "마리옹 꼬띠아르",
+      "모건 프리먼",
+      "마이클 케인",
+      "매슈 모딘",
+      "Alon Aboutboul",
+      "벤 멘델슨",
+      "번 고먼"
+    ],
+    "director": "크리스토퍼 놀란",
+    "genre": "액션",
+    "id": "V8nclYtSBNobPRcyODWM",
+    "media_type": "movie",
+    "memo": "좋은 마무리, 히어로 영화 시리즈의 표본",
+    "poster_path": "/eq5P71YHwwaacEYKaQ72Wxy6BlT.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "다크 나이트 라이즈",
+    "tmdb_id": 49026,
+    "watchDate": "2026-11-29",
+    "year": 2012
   },
   {
     "cast": [
@@ -1496,6 +1642,34 @@
     "tmdb_id": 491584,
     "watchDate": "2026-03-27",
     "year": 2018
+  },
+  {
+    "addedDate": "2026-11-30",
+    "cast": [
+      "티모시 샬라메",
+      "젠데이아",
+      "레베카 퍼거슨",
+      "하비에르 바르뎀",
+      "조쉬 브롤린",
+      "오스틴 버틀러",
+      "플로렌스 퓨",
+      "데이브 바티스타",
+      "크리스토퍼 워컨",
+      "레아 세이두",
+      "스텔란 스카스가드",
+      "샬롯 램플링"
+    ],
+    "director": "드니 빌뇌브",
+    "genre": "SF",
+    "id": "XqHSzHIChcb97ZZvZVD3",
+    "media_type": "movie",
+    "poster_path": "/8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "듄: 파트 2",
+    "tmdb_id": 693134,
+    "year": 2024
   },
   {
     "cast": [
@@ -2139,6 +2313,57 @@
     "year": 2021
   },
   {
+    "addedDate": "2026-11-26",
+    "cast": [
+      "플로렌스 퓨",
+      "세바스찬 스탠",
+      "줄리아 루이드레이퍼스",
+      "루이스 풀먼",
+      "데이비드 하버",
+      "와이엇 러셀",
+      "해나 존 케이먼",
+      "올가 쿠릴렌코",
+      "제럴딘 비스워너던",
+      "웬들 피어스",
+      "크리스 바워",
+      "바이올렛 맥그로"
+    ],
+    "director": "제이크 슈레이어",
+    "genre": "액션",
+    "id": "jgH2gEEVY6TlTRcfFFKM",
+    "media_type": "movie",
+    "memo": "New avengerz",
+    "poster_path": "/iTX4O9gb8Jn0F5N5WgYnbIopdnP.jpg",
+    "rating": 3,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "썬더볼츠*",
+    "tmdb_id": 986056,
+    "watchDate": "2026-11-27",
+    "year": 2025
+  },
+  {
+    "cast": [
+      "이지나",
+      "이수민",
+      "이시원"
+    ],
+    "director": "",
+    "genre": "Reality",
+    "id": "k0ASJLbWHxTXBt5Kxx6z",
+    "media_type": "tv",
+    "memo": "멋지게 쌓아올린 탑을 이렇게 허무하고 무력하게 무너뜨리는 것도 정말 어려운 일인데",
+    "poster_path": "/sDQcQ6oN2ODcHGyvHTKl1nQRgl1.jpg",
+    "rating": 1,
+    "region": "한국",
+    "season": 2,
+    "title": "더 커뮤니티 시즌 2",
+    "tmdb_id": 244601,
+    "watchDate": "2026-10-25",
+    "year": 2026
+  },
+  {
     "cast": [
       "이병헌",
       "손예진",
@@ -2194,6 +2419,34 @@
     "tmdb_id": 127585,
     "watchDate": "2026-10-17",
     "year": 2014
+  },
+  {
+    "addedDate": "2026-11-26",
+    "cast": [
+      "휴 잭맨",
+      "패트릭 스튜어트",
+      "이안 맥켈런",
+      "제임스 마스던",
+      "브라이언 콕스",
+      "팜케 얀센",
+      "할리 베리",
+      "알란 커밍",
+      "에런 스탠퍼드",
+      "레베카 로메인",
+      "숀 애슈모어",
+      "안나 패퀸"
+    ],
+    "director": "브라이언 싱어",
+    "genre": "모험",
+    "id": "kWo7MdFLFb3xW1W96G3c",
+    "media_type": "movie",
+    "poster_path": "/bTKR1QrmQWdg2iWJIkwnFwrCHQD.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "엑스맨  2",
+    "tmdb_id": 36658,
+    "year": 2003
   },
   {
     "cast": [
@@ -2730,6 +2983,65 @@
     "year": 2007
   },
   {
+    "addedDate": "2026-11-26",
+    "cast": [
+      "페드로 파스칼",
+      "바네사 커비",
+      "에번 모스배크랙",
+      "조셉 퀸",
+      "랄프 이네슨",
+      "줄리아 가너",
+      "폴 월터 하우저",
+      "나타샤 리온",
+      "세라 나일스",
+      "마크 게이티스",
+      "Ada Scott",
+      "매튜 우드"
+    ],
+    "director": "맷 샤크먼",
+    "genre": "SF",
+    "id": "tHOMGb68o8Sc9NYXRO1m",
+    "media_type": "movie",
+    "memo": "둠때문에 봤다 진짜로",
+    "poster_path": "/vXvcMeUL6dGr9iBhNOMG3SPRHGA.jpg",
+    "rating": 2.5,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "판타스틱 4: 새로운 출발",
+    "tmdb_id": 617126,
+    "watchDate": "2026-11-27",
+    "year": 2025
+  },
+  {
+    "addedDate": "2026-11-30",
+    "cast": [
+      "티모시 샬라메",
+      "레베카 퍼거슨",
+      "오스카 아이작",
+      "제이슨 모모아",
+      "스텔란 스카스가드",
+      "스티븐 맥킨리 헨더슨",
+      "조쉬 브롤린",
+      "하비에르 바르뎀",
+      "샤론 던컨 브루스터",
+      "장첸",
+      "데이브 바티스타",
+      "데이비드 다스트말치안"
+    ],
+    "director": "드니 빌뇌브",
+    "genre": "SF",
+    "id": "uyqGKFi23BA9hbRu0vpU",
+    "media_type": "movie",
+    "poster_path": "/7zV8FTYofAORGm0Umgh1mNNCym8.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "듄",
+    "tmdb_id": 438631,
+    "year": 2021
+  },
+  {
     "cast": [
       "레오나르도 디카프리오",
       "토비 맥과이어",
@@ -2849,6 +3161,62 @@
     "tmdb_id": 263115,
     "watchDate": "2026-10-26",
     "year": 2017
+  },
+  {
+    "addedDate": "2026-11-28",
+    "cast": [
+      "맷 데이먼",
+      "제시카 차스테인",
+      "크리스틴 위그",
+      "제프 다니엘스",
+      "마이클 페냐",
+      "숀 빈",
+      "케이트 마라",
+      "세바스찬 스탠",
+      "악셀 헨니",
+      "치웨텔 에지오포",
+      "베네딕트 웡",
+      "맥켄지 데이비스"
+    ],
+    "director": "리들리 스콧",
+    "genre": "SF",
+    "id": "xkO8GeCbDV1Ab7tHNv1a",
+    "media_type": "movie",
+    "poster_path": "/uH8q40cjMAjrRHyPJMbQwAIJATb.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "마션",
+    "tmdb_id": 286217,
+    "year": 2015
+  },
+  {
+    "addedDate": "2026-11-27",
+    "cast": [
+      "荘司美代子",
+      "코야마 마미",
+      "오리카사 후미코",
+      "이이즈카 쇼조",
+      "츠다 쇼코",
+      "스즈오키 히로타카",
+      "京田尚子",
+      "徳丸完",
+      "片岡富枝",
+      "石森達幸",
+      "佐藤政道",
+      "오노사카 마사야"
+    ],
+    "director": "콘 사토시",
+    "genre": "애니메이션",
+    "id": "yolQ5RiVB68Fa7dtbTF7",
+    "media_type": "movie",
+    "poster_path": "/oD2DqPTRjNCcfNqCEGNPJf4DGXe.jpg",
+    "region": "일본",
+    "season": null,
+    "status": "watchlist",
+    "title": "천년여우",
+    "tmdb_id": 33320,
+    "year": 2002
   },
   {
     "cast": [
