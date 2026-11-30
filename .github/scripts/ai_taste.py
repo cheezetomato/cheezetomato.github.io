@@ -120,7 +120,7 @@ def tmdb(path, **params):
             if e.code == 404:
                 return None
             time.sleep(1 + attempt)
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
             time.sleep(1 + attempt)
     return None
 
@@ -185,20 +185,26 @@ def year_facts(data, public):
 # ---------- Gemini ----------
 def ask_gemini(payload):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(MODEL)}:generateContent"
-    body = {
-        "systemInstruction": {"parts": [{"text": SYSTEM}]},
-        "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
-        "generationConfig": {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.6},
-    }
-    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    config = {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.6,
+              # 오래 생각하면 몇 분씩 걸린다. 분석 글에는 얕은 생각으로 충분하다.
+              "thinkingConfig": {"thinkingLevel": "low"}}
     last = None
-    for attempt in range(3):
+    attempt = 0
+    while attempt < 3:
+        body = {
+            "systemInstruction": {"parts": [{"text": SYSTEM}]},
+            "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
+            "generationConfig": config,
+        }
+        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+        started = time.time()
         try:
-            with urllib.request.urlopen(req, timeout=180) as res:
+            with urllib.request.urlopen(req, timeout=300) as res:
                 out = json.load(res)
-            text = "".join(p.get("text", "") for p in out["candidates"][0]["content"]["parts"])
-            return json.loads(text)
+            print(f"Gemini 응답 {time.time() - started:.0f}초")
+            parts = out["candidates"][0]["content"]["parts"]
+            return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
         except urllib.error.HTTPError as e:
             # 오류 본문에 키가 섞여 나오지 않도록 상태 코드와 메시지만 남긴다
             try:
@@ -206,11 +212,17 @@ def ask_gemini(payload):
             except Exception:
                 msg = ""
             last = f"HTTP {e.code} {msg}".strip()
+            if e.code == 400 and "thinking" in msg.lower() and "thinkingConfig" in config:
+                print("이 모델은 thinkingLevel 설정을 받지 않아 빼고 다시 보냅니다.")
+                config = {k: v for k, v in config.items() if k != "thinkingConfig"}
+                continue
             if e.code in (400, 401, 403, 404):
                 break
-        except (urllib.error.URLError, KeyError, IndexError, ValueError) as e:
-            last = type(e).__name__
-        time.sleep(5 * (attempt + 1))
+        except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError) as e:
+            last = f"{type(e).__name__} ({time.time() - started:.0f}초)"
+        print(f"Gemini 호출 {attempt + 1}번째 실패: {last}")
+        attempt += 1
+        time.sleep(5 * attempt)
     sys.exit(f"Gemini 호출 실패: {last}")
 
 
