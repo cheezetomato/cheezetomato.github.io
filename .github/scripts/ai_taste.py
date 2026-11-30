@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backup_movies import fetch_all  # noqa: E402
 
 PROMPT_VERSION = 1
-MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-3.8-flash"
+MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 사이트 화면 코드에도 들어 있는 공개 TMDB 키 (README의 '보안' 참고)
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip() or "e278ce0c0cebe5a0bc50bbb80474f592"
@@ -204,14 +204,14 @@ def http_message(e):
 
 
 def model_candidates():
-    """정한 모델을 먼저 쓰고, 몰려서 막히면 쓸 수 있는 다른 flash 모델로 넘어간다."""
+    """정한 모델(기본 Gemini 4 Hydrogen)을 먼저 쓰고, 막히면 쓸 수 있는 다른 빠른 모델(hydrogen/flash)로 넘어간다."""
     names = []
     try:
         j = gemini_request("GET", "models?pageSize=1000")
         skip = ("image", "tts", "audio", "live", "embedding", "robotics", "computer-use", "native", "preview", "exp")
         for m in j.get("models", []):
             name = m.get("name", "").removeprefix("models/")
-            if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in name and not any(w in name for w in skip):
+            if "generateContent" in m.get("supportedGenerationMethods", []) and ("flash" in name or "hydrogen" in name) and not any(w in name for w in skip):
                 names.append(name)
     except Exception as e:
         print(f"모델 목록을 못 받아서 정한 모델만 씁니다: {type(e).__name__}")
