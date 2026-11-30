@@ -189,7 +189,7 @@
     [/^가장 높게 준 평점 ★ ([\d.]+)$/, m => pick(`Highest rating ★ ${m[1]}`, `最高評価 ★${m[1]}`)],
     [/^예상 ★ ([\d.]+)$/, m => pick(`Predicted ★ ${m[1]}`, `予想 ★${m[1]}`)],
     [/^(.+), 예상 별점 ([\d.]+)$/, m => pick(`${name(m[1])}, predicted ${m[2]}`, `${name(m[1])}、予想評価 ${m[2]}`)],
-    [/^Gemini가 기록을 바탕으로 쓴 분석 · (\d{4}-\d{2}-\d{2})$/, m => pick(`Written by Gemini from my records · ${m[1]}`, `記録をもとにGeminiが書いた分析・${m[1]}`)],
+    [/^Gemini가 기록을 바탕으로 쓴 분석 · (\d{4}-\d{2}-\d{2})( ·)?$/, m => pick(`Written by Gemini from my records · ${m[1]}${m[2] || ''}`, `記録をもとにGeminiが書いた分析・${m[1]}${m[2] ? '・' : ''}`)],
     [/^(\d{4})년 취향 리포트$/, m => pick(`${m[1]} taste report`, `${m[1]}年の好みレポート`)],
     [/^(\d{4}\.\d{2}\.\d{2}) 재관람$/, m => pick(`${m[1]} rewatch`, `${m[1]} 再鑑賞`)],
     [/^(\d+)번째 영화$/, m => pick(`Film ${m[1]}`, `${m[1]}本目`)],

@@ -331,8 +331,11 @@ def main(path):
     except (OSError, ValueError):
         old = {}
     if old.get("source_hash") == digest and not FORCE:
-        print("기록이 지난번과 같아서 새로 만들지 않습니다.")
-        return
+        if old.get("model") == MODEL:
+            print("기록이 지난번과 같아서 새로 만들지 않습니다.")
+            return
+        # 지난번엔 정한 모델이 막혀서 대신 다른 모델로 만들었다면, 기록이 그대로여도 다시 시도한다
+        print(f"지난 결과는 {old.get('model')}로 만든 것이라 {MODEL}로 다시 만들어 봅니다.")
     if not GEMINI_KEY:
         sys.exit("GEMINI_API_KEY 시크릿이 없습니다. 저장소 Settings > Secrets and variables > Actions에 등록해 주세요.")
 

@@ -1595,7 +1595,7 @@
         }
 
         /* ---------- AI 취향 분석 ---------- */
-        const aiFoot = () => `<div class="ai-foot">Gemini가 기록을 바탕으로 쓴 분석 · ${esc(String(ai?.generated_at || '').slice(0, 10))}</div>`;
+        const aiFoot = () => `<div class="ai-foot">Gemini가 기록을 바탕으로 쓴 분석 · ${esc(String(ai?.generated_at || '').slice(0, 10))}${ai?.model ? ` · <span data-i18n-skip>${esc(ai.model)}</span>` : ''}</div>`;
         function aiReportHTML(year) {
             const r = ai?.reports?.[year];
             if (!r || !r.headline) return '';
