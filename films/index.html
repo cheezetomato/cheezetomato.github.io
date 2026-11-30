@@ -687,24 +687,16 @@
         /* 통계 */
         /* AI 취향 분석 (ai 브랜치의 ai.json) */
         .ai-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-light); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.5px; vertical-align: 2px; }
-        .ai-report { margin: 26px 0 4px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; }
-        .ai-kicker { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--text-dim); font-weight: 600; margin-bottom: 8px; }
-        .ai-headline { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.3px; margin: 0 0 8px; }
-        .ai-summary { margin: 0; line-height: 1.75; }
-        .ai-points { margin: 12px 0 0; padding-left: 18px; color: var(--text-dim); font-size: 0.92rem; line-height: 1.7; }
-        .ai-foot { margin-top: 12px; font-size: 0.72rem; color: var(--text-dim); }
         .card-caption-rate.predict, .overlay-rating.predict { color: var(--text-dim); }
-        .ai-recs { margin-top: 34px; }
-        .ai-rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 16px; margin-top: 14px; }
-        .ai-rec { min-width: 0; }
+        .movie-grid .ai-rec { flex: 0 0 160px; min-width: 0; scroll-snap-align: start; scroll-margin-left: 8px; }
         .ai-rec a.ai-rec-poster img { display: block; width: 100%; aspect-ratio: 2 / 3; height: auto; object-fit: cover; border-radius: 6px; background: var(--surface-2); transition: box-shadow 0.2s ease; }
         .ai-rec a.ai-rec-poster:hover img { box-shadow: 0 0 0 2px var(--accent); }
-        .ai-rec-title { margin-top: 7px; font-size: 0.8rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .ai-rec-title { margin-top: 7px; font-size: 0.82rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .ai-rec-meta { font-size: 0.72rem; color: var(--text-dim); margin-top: 2px; }
         .ai-rec-why { margin-top: 5px; font-size: 0.72rem; color: var(--text-dim); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
         .ai-rec-add { margin-top: 7px; padding: 4px 10px; font-size: 0.72rem; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--text); cursor: pointer; }
         .ai-rec-add:hover { border-color: var(--accent); color: var(--accent-light); }
-        @media (max-width: 768px) { .ai-report { padding: 16px; } .ai-headline { font-size: 1.12rem; } .ai-rec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; } }
+        @media (max-width: 768px) { .movie-grid .ai-rec { flex-basis: 118px; } }
         .stats-hero { position: relative; margin: -18px -20px 0; padding: 18px 20px 28px; overflow: hidden; border-radius: 0 0 18px 18px; }
         .stats-wall { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); grid-auto-rows: 117px; gap: 4px; opacity: 0.22; filter: saturate(0.9); pointer-events: none;
             -webkit-mask-image: linear-gradient(100deg, transparent 0%, rgba(0,0,0,0.25) 30%, #000 75%); mask-image: linear-gradient(100deg, transparent 0%, rgba(0,0,0,0.25) 30%, #000 75%); }
@@ -1187,7 +1179,7 @@
             </article>`;
         }
 
-        function carouselHTML(id, title, desc, list, more) {
+        function carouselHTML(id, title, desc, list, more, render = m => cardHTML(m)) {
             if (!list || !list.length) return '';
             return `<section class="section view-section">
                 <div class="section-header">
@@ -1199,7 +1191,7 @@
                 </div>
                 <div class="carousel-container">
                     <button type="button" class="carousel-btn left" data-car="${id}" data-dir="-1" aria-label="이전" hidden>&#10094;</button>
-                    <div class="carousel-viewport" data-view="${id}"><div class="movie-grid">${list.map(m => cardHTML(m)).join('')}</div></div>
+                    <div class="carousel-viewport" data-view="${id}"><div class="movie-grid">${list.map(render).join('')}</div></div>
                     <button type="button" class="carousel-btn right" data-car="${id}" data-dir="1" aria-label="다음" hidden>&#10095;</button>
                 </div>
             </section>`;
@@ -1577,7 +1569,6 @@
                         <div class="kpi"><div class="kpi-label">5.0</div><div class="kpi-value">${fives}<small>번</small></div></div>
                         <div class="kpi"><div class="kpi-label">재관람</div><div class="kpi-value">${rewatchCount}<small>번</small></div></div>
                     </div></div></div>
-                ${aiReportHTML(year)}
                 <div class="chart-grid">${posterBars('월별 관람', periods)}</div>
                 <div class="hl-best"><h3 class="chart-title">${bestScore === 5 ? '★ 5.0을 준 영화' : `가장 높게 준 평점 ★ ${fmt(bestScore)}`} <span>${bestFilms.length}편</span></h3>
                     <div class="dir-strip">${bestFilms.map(e => `<a class="dir-film" href="#/film/${enc(e.m.id)}"><img src="${esc(poster(e.m.poster_path, 'w185'))}" alt="" loading="lazy"><span class="dir-film-title">${esc(e.m.title)}</span><div class="dir-film-rate">${esc(e.v.date)}</div></a>`).join('')}</div></div>
@@ -1596,27 +1587,21 @@
         }
 
         /* ---------- AI 취향 분석 ---------- */
-        const aiFoot = () => `<div class="ai-foot">Gemini가 기록을 바탕으로 쓴 분석 · ${esc(String(ai?.generated_at || '').slice(0, 10))}${ai?.model ? ` · <span data-i18n-skip>${esc(ai.model)}</span>` : ''}</div>`;
-        function aiReportHTML(year) {
-            const r = ai?.reports?.[year];
-            if (!r || !r.headline) return '';
-            const points = (Array.isArray(r.points) ? r.points : []).filter(Boolean);
-            return `<section class="ai-report"><div class="ai-kicker"><span class="ai-badge">AI</span><span>${esc(year)}년 취향 리포트</span></div>
-                <div data-i18n-skip><h3 class="ai-headline">${esc(r.headline)}</h3><p class="ai-summary">${esc(r.summary)}</p>
-                ${points.length ? `<ul class="ai-points">${points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</div>${aiFoot()}</section>`;
+        function aiRecHTML(r) {
+            const kind = r.media_type === 'tv' ? 'tv' : 'movie';
+            return `<div class="ai-rec">
+                <a class="ai-rec-poster" href="https://www.themoviedb.org/${kind}/${enc(String(r.tmdb_id))}" target="_blank" rel="noopener" title="TMDB에서 보기"><img src="${esc(poster(r.poster_path, 'w342'))}" alt="" loading="lazy"></a>
+                <div class="ai-rec-title">${esc(r.title)}</div>
+                <div class="ai-rec-meta">${esc(r.year || '')}${num(r.rating) ? ` · 예상 ★ ${fmt(r.rating)}` : ''}</div>
+                <div class="ai-rec-why" data-i18n-skip>${esc(r.reason)}</div>
+                ${isAdmin ? `<button type="button" class="ai-rec-add" data-ai-add="${esc(r.title)}">담기</button>` : ''}
+            </div>`;
         }
         function aiRecsHTML() {
-            const known = new Set(docs.map(m => `${m.media_type === 'tv' ? 'tv' : 'movie'}:${m.tmdb_id}`));
-            const recs = (Array.isArray(ai?.recommendations) ? ai.recommendations : []).filter(r => r && r.tmdb_id && !known.has(`${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.tmdb_id}`));
-            if (!recs.length) return '';
-            return `<section class="ai-recs"><div class="section-header"><div><div class="section-title">취향 저격 추천 <span class="ai-badge">AI</span></div><p class="section-desc">아직 기록하지 않은 작품 중 AI가 고른 영화</p></div></div>
-                <div class="ai-rec-grid">${recs.map(r => `<div class="ai-rec">
-                    <a class="ai-rec-poster" href="https://www.themoviedb.org/${r.media_type === 'tv' ? 'tv' : 'movie'}/${enc(String(r.tmdb_id))}" target="_blank" rel="noopener" title="TMDB에서 보기"><img src="${esc(poster(r.poster_path, 'w185'))}" alt="" loading="lazy"></a>
-                    <div class="ai-rec-title">${esc(r.title)}</div>
-                    <div class="ai-rec-meta">${esc(r.year || '')}${num(r.rating) ? ` · 예상 ★ ${fmt(r.rating)}` : ''}</div>
-                    <div class="ai-rec-why" data-i18n-skip>${esc(r.reason)}</div>
-                    ${isAdmin ? `<button type="button" class="ai-rec-add" data-ai-add="${esc(r.title)}">담기</button>` : ''}
-                </div>`).join('')}</div>${aiFoot()}</section>`;
+            const key = r => `${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.tmdb_id}`;
+            const known = new Set(docs.map(key));
+            const recs = (Array.isArray(ai?.recommendations) ? ai.recommendations : []).filter(r => r && r.tmdb_id && !known.has(key(r)));
+            return carouselHTML('ai-recs', '취향 저격 추천 <span class="ai-badge">AI</span>', '아직 기록하지 않은 작품 중 AI가 고른 영화', recs, null, aiRecHTML);
         }
         function addFromAi(title) {
             openForm('watchlist');
@@ -1638,7 +1623,7 @@
         function viewWatchlist() {
             const list = wishes();
             const add = isAdmin ? '<button type="button" class="btn-save" data-action="add-watchlist" style="margin-bottom:8px;">+ 보고 싶은 영화 추가</button>' : '';
-            return section(`${pageHead('Watchlist', `${list.length}편`)}${add}${list.length ? `<div class="movie-grid-wrap">${list.map(m => cardHTML(m)).join('')}</div>` : '<div class="empty-state">아직 담아둔 영화가 없습니다.</div>'}${aiRecsHTML()}`);
+            return section(`${pageHead('Watchlist', `${list.length}편`)}${add}${list.length ? `<div class="movie-grid-wrap">${list.map(m => cardHTML(m)).join('')}</div>` : '<div class="empty-state">아직 담아둔 영화가 없습니다.</div>'}`) + aiRecsHTML();
         }
 
         /* ---------- 라우팅 ---------- */

@@ -1,4 +1,4 @@
-"""영화 기록을 Gemini에게 보내 예상 별점, 연도별 취향 리포트, 추천을 만들어 ai.json으로 저장합니다.
+"""영화 기록을 Gemini에게 보내 Watchlist 예상 별점과 추천을 만들어 ai.json으로 저장합니다.
 
 - API 키는 GitHub Secrets(GEMINI_API_KEY)에서만 받습니다. 브라우저로는 키가 나가지 않습니다.
 - 기록이 지난번과 같으면 Gemini를 부르지 않습니다. 강제로 다시 만들려면 FORCE=1.
@@ -22,14 +22,14 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backup_movies import fetch_all  # noqa: E402
 
-PROMPT_VERSION = 1
+PROMPT_VERSION = 2
 MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 사이트 화면 코드에도 들어 있는 공개 TMDB 키 (README의 '보안' 참고)
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip() or "e278ce0c0cebe5a0bc50bbb80474f592"
 FORCE = os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
 KST = timezone(timedelta(hours=9))
-MAX_RECS = 8
+MAX_RECS = 10
 
 SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '취향 분석'을 쓰는 영화 평론가다.
 입력 JSON에는 이 사람이 본 영화(회차별 날짜·별점·한줄평), 보고 싶은 영화 목록, 그리고 코드로 미리 계산한 연도별 사실(facts)이 있다.
@@ -40,8 +40,7 @@ SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '�
 - 한줄평에 쓴 표현과 별점 패턴을 근거로 삼는다. 근거 없는 성격 판단이나 사생활 추측은 하지 않는다.
 - 문장은 자연스러운 한국어 존댓말(~요/~습니다 중 하나로 통일), 과장된 칭찬 없이 담백하게.
 - predictions: watchlist의 모든 id에 대해 예상 별점과 이유(1~2문장, 120자 이내)를 쓴다. 이유에는 비슷하게 본 영화 제목을 들면 좋다.
-- reports: years에 있는 모든 연도마다 하나씩. headline은 25자 이내 한 줄, summary는 2~4문장, points는 3~5개 짧은 관찰(각 80자 이내).
-- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 12개. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
+- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 15개. 너무 유명한 작품만 고르지 말고 취향에 맞는 덜 알려진 작품도 섞는다. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
 """
 
 SCHEMA = {
@@ -50,17 +49,13 @@ SCHEMA = {
         "predictions": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "id": {"type": "STRING"}, "rating": {"type": "NUMBER"}, "reason": {"type": "STRING"}},
             "required": ["id", "rating", "reason"]}},
-        "reports": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
-            "year": {"type": "STRING"}, "headline": {"type": "STRING"}, "summary": {"type": "STRING"},
-            "points": {"type": "ARRAY", "items": {"type": "STRING"}}},
-            "required": ["year", "headline", "summary", "points"]}},
         "recommendations": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
             "title": {"type": "STRING"}, "original_title": {"type": "STRING"}, "year": {"type": "INTEGER"},
             "media_type": {"type": "STRING", "enum": ["movie", "tv"]},
             "rating": {"type": "NUMBER"}, "reason": {"type": "STRING"}},
             "required": ["title", "original_title", "year", "media_type", "rating", "reason"]}},
     },
-    "required": ["predictions", "reports", "recommendations"],
+    "required": ["predictions", "recommendations"],
 }
 
 
@@ -279,19 +274,11 @@ def star(v):
 
 def validate(raw, data, known_tmdb):
     wish_ids = {m["id"] for m in data["watchlist"]}
-    years = {v["date"][:4] for m in data["watched"] for v in m["viewings"] if v["date"][:4].isdigit()}
 
     predictions = {}
     for p in raw.get("predictions") or []:
         if isinstance(p, dict) and p.get("id") in wish_ids and p["id"] not in predictions:
             predictions[p["id"]] = {"rating": star(p.get("rating")), "reason": text(p.get("reason"), 160)}
-
-    reports = {}
-    for r in raw.get("reports") or []:
-        y = str((r or {}).get("year", ""))[:4]
-        if y in years and y not in reports:
-            reports[y] = {"headline": text(r.get("headline"), 40), "summary": text(r.get("summary"), 600),
-                          "points": [text(x, 120) for x in (r.get("points") or [])[:5] if str(x).strip()]}
 
     recs, seen = [], set(known_tmdb)
     for r in raw.get("recommendations") or []:
@@ -315,7 +302,7 @@ def validate(raw, data, known_tmdb):
                      "title": text(hit.get("title") or hit.get("name") or r.get("title"), 80),
                      "year": year_of(hit), "poster_path": hit.get("poster_path"),
                      "rating": star(r.get("rating")), "reason": text(r.get("reason"), 160)})
-    return predictions, reports, recs
+    return predictions, recs
 
 
 def main(path):
@@ -352,17 +339,17 @@ def main(path):
     }
     raw, used_model = ask_gemini(payload)
     known = {(m["media_type"], int(m["tmdb_id"])) for m in data["watched"] + data["watchlist"] if m.get("tmdb_id")}
-    predictions, reports, recs = validate(raw, data, known)
-    if not reports and not predictions and not recs:
+    predictions, recs = validate(raw, data, known)
+    if not predictions and not recs:
         sys.exit("AI 결과에서 쓸 수 있는 내용이 없어 저장하지 않습니다.")
 
     out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "model": used_model,
-           "source_hash": digest, "predictions": predictions, "reports": reports, "recommendations": recs}
+           "source_hash": digest, "predictions": predictions, "recommendations": recs}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write("\n")
-    print(f"예상 별점 {len(predictions)}개, 리포트 {len(reports)}개, 추천 {len(recs)}개 저장")
+    print(f"예상 별점 {len(predictions)}개, 추천 {len(recs)}개 저장")
 
 
 if __name__ == "__main__":
