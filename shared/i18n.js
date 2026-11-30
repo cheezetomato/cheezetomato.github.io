@@ -51,7 +51,11 @@
     // 통계
     ['전체 기간', 'All time', '全期間'], ['번 관람', 'views', '回鑑賞'], ['본 영화', 'Films seen', '観た映画'], ['평균 평점', 'Avg. rating', '平均評価'],
     ['편', ' films', '本'], ['번', ' times', '回'],
-    ['월별 관람', 'Views by month', '月別の鑑賞'], ['기간별 관람', 'Views by period', '期間別の鑑賞'], ['표로 보기', 'Show as table', '表で見る'],
+    ['월별 관람', 'Views by month', '月別の鑑賞'], ['표로 보기', 'Show as table', '表で見る'],
+    // AI 취향 분석
+    ['AI 예상 별점', 'AI predicted rating', 'AI予想評価'], ['AI가 본 이유', 'Why the AI thinks so', 'AIの見立て'], ['내 리뷰', 'My review', '私のレビュー'],
+    ['취향 저격 추천', 'Picked for my taste', '好みに合いそうな作品'], ['아직 기록하지 않은 작품 중 AI가 고른 영화', 'Films I haven’t logged yet, picked by AI', 'まだ記録していない作品からAIが選んだ映画'],
+    ['담기', 'Add', '追加'], ['TMDB에서 보기', 'View on TMDB', 'TMDBで見る'],
     ['기간', 'Period', '期間'], ['편수', 'Count', '本数'], ['평점', 'Rating', '評価'], ['시대', 'Decade', '年代'], ['감독', 'Director', '監督'],
     ['★ 5.0을 준 영화', 'Rated ★ 5.0', '★5.0をつけた映画'], ['가장 많이 본 감독', 'Most-watched director', '最も観た監督'],
     ['가장 많이 본 장르', 'Most-watched genre', '最も観たジャンル'], ['가장 많이 본 달', 'Busiest month', '最も観た月'], ['가장 많이 본 해', 'Busiest year', '最も観た年'],
@@ -183,6 +187,10 @@
     [/^(\d+)회차 수정$/, m => pick(`Edit viewing ${m[1]}`, `${m[1]}回目を編集`)],
     [/^나머지 (\d+)편 더 보기$/, m => pick(`See ${m[1]} more`, `残り${m[1]}本を見る`)],
     [/^가장 높게 준 평점 ★ ([\d.]+)$/, m => pick(`Highest rating ★ ${m[1]}`, `最高評価 ★${m[1]}`)],
+    [/^예상 ★ ([\d.]+)$/, m => pick(`Predicted ★ ${m[1]}`, `予想 ★${m[1]}`)],
+    [/^(.+), 예상 별점 ([\d.]+)$/, m => pick(`${name(m[1])}, predicted ${m[2]}`, `${name(m[1])}、予想評価 ${m[2]}`)],
+    [/^Gemini가 기록을 바탕으로 쓴 분석 · (\d{4}-\d{2}-\d{2})$/, m => pick(`Written by Gemini from my records · ${m[1]}`, `記録をもとにGeminiが書いた分析・${m[1]}`)],
+    [/^(\d{4})년 취향 리포트$/, m => pick(`${m[1]} taste report`, `${m[1]}年の好みレポート`)],
     [/^(\d{4}\.\d{2}\.\d{2}) 재관람$/, m => pick(`${m[1]} rewatch`, `${m[1]} 再鑑賞`)],
     [/^(\d+)번째 영화$/, m => pick(`Film ${m[1]}`, `${m[1]}本目`)],
     [/^'(.+)' 검색 결과$/, m => pick(`Results for ‘${m[1]}’`, `「${m[1]}」の検索結果`)],

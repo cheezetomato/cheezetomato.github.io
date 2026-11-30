@@ -15,6 +15,7 @@ Films는 맨 아래 Language에서 한국어, English, 日本語를 고를 수 �
 
 - 영화 정보와 포스터는 [TMDB](https://www.themoviedb.org/), OTT 정보는 [JustWatch](https://www.justwatch.com/kr)에서 가져옵니다.
 - 기록은 Firebase에 저장하고, 매주 월요일 GitHub Actions가 `backup` 브랜치에 백업합니다.
+- AI 취향 분석(Watchlist 예상 별점, Stats 연도별 리포트, 추천)은 매일 새벽 GitHub Actions([`ai.yml`](.github/workflows/ai.yml))가 Gemini로 만들어 `ai` 브랜치의 `ai.json`에 올리고, 사이트는 그 파일을 읽기만 합니다. 기록이 그대로면 Gemini를 부르지 않습니다.
 
 ## Games.
 
@@ -33,6 +34,7 @@ Films는 맨 아래 Language에서 한국어, English, 日本語를 고를 수 �
 ## 보안
 
 - 화면 코드에 있는 Firebase 설정값과 TMDB 키는 원래 공개되는 값입니다. 데이터를 지키는 것은 [`firestore.rules`](firestore.rules)입니다.
+- Gemini 키는 GitHub Secrets(`GEMINI_API_KEY`)에만 있고 화면 코드에는 없습니다. AI가 쓴 값은 스크립트에서 형식과 범위를 검사하고, 추천은 TMDB에서 실제로 찾은 작품만 남기며, 화면에는 이스케이프해서 넣습니다.
 - Films 기록은 누구나 읽고, 쓰기는 관리자 계정만 됩니다. 게임 기록과 방 목록은 로그인 없이 쓰므로 형식과 값의 범위를 규칙에서 검사합니다. 적지 않은 컬렉션은 모두 막혀 있습니다.
 - 규칙은 저장소에 올린다고 적용되지 않습니다. Firebase 콘솔의 Firestore 규칙 탭에 붙여넣어 게시하거나 `firebase deploy --only firestore:rules`로 올립니다. 컬렉션이나 저장하는 칸을 바꾸면 규칙도 같이 고칩니다.
 - 남이 보낸 값(공개 기록, 온라인 대전 메시지)은 HTML에 그대로 넣지 않습니다. 글자는 `Kit.esc`, 숫자는 `Kit.num`을 거치고, 대전 메시지는 받자마자 `clean()`으로 `< > "`를 전각 문자로 바꿉니다.
