@@ -183,47 +183,87 @@ def year_facts(data, public):
 
 
 # ---------- Gemini ----------
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
+BUSY = (429, 500, 502, 503, 504)   # 몰리거나 잠깐 막힌 상태: 기다렸다 다시 하거나 다른 모델로
+
+
+def gemini_request(method, path, body=None, timeout=60):
+    req = urllib.request.Request(f"{GEMINI_BASE}/{path}", method=method,
+                                 data=json.dumps(body).encode("utf-8") if body is not None else None,
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        return json.load(res)
+
+
+def http_message(e):
+    # 오류 본문에 키가 섞여 나오지 않도록 메시지만 꺼낸다
+    try:
+        return json.load(e).get("error", {}).get("message", "")
+    except Exception:
+        return ""
+
+
+def model_candidates():
+    """정한 모델을 먼저 쓰고, 몰려서 막히면 쓸 수 있는 다른 flash 모델로 넘어간다."""
+    names = []
+    try:
+        j = gemini_request("GET", "models?pageSize=1000")
+        skip = ("image", "tts", "audio", "live", "embedding", "robotics", "computer-use", "native", "preview", "exp")
+        for m in j.get("models", []):
+            name = m.get("name", "").removeprefix("models/")
+            if "generateContent" in m.get("supportedGenerationMethods", []) and "flash" in name and not any(w in name for w in skip):
+                names.append(name)
+    except Exception as e:
+        print(f"모델 목록을 못 받아서 정한 모델만 씁니다: {type(e).__name__}")
+
+    def version(n):
+        v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return float(v.group(1)) if v else 0.0
+    # 버전 높은 순, 같은 버전이면 정식 먼저 lite 나중
+    names.sort(key=lambda n: (-version(n), "lite" in n, n))
+    ordered = [MODEL] + [n for n in names if n != MODEL]
+    return ordered[:4]
+
+
 def ask_gemini(payload):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(MODEL)}:generateContent"
-    config = {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.6,
-              # 오래 생각하면 몇 분씩 걸린다. 분석 글에는 얕은 생각으로 충분하다.
-              "thinkingConfig": {"thinkingLevel": "low"}}
+    """(결과, 실제로 쓴 모델)을 돌려준다."""
+    user = json.dumps(payload, ensure_ascii=False)
     last = None
-    attempt = 0
-    while attempt < 3:
-        body = {
-            "systemInstruction": {"parts": [{"text": SYSTEM}]},
-            "contents": [{"role": "user", "parts": [{"text": json.dumps(payload, ensure_ascii=False)}]}],
-            "generationConfig": config,
-        }
-        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-        started = time.time()
-        try:
-            with urllib.request.urlopen(req, timeout=300) as res:
-                out = json.load(res)
-            print(f"Gemini 응답 {time.time() - started:.0f}초")
-            parts = out["candidates"][0]["content"]["parts"]
-            return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
-        except urllib.error.HTTPError as e:
-            # 오류 본문에 키가 섞여 나오지 않도록 상태 코드와 메시지만 남긴다
+    for model in model_candidates():
+        config = {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.6,
+                  # 오래 생각하면 몇 분씩 걸린다. 분석 글에는 얕은 생각으로 충분하다.
+                  "thinkingConfig": {"thinkingLevel": "low"}}
+        attempt = 0
+        while attempt < 2:
+            body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+                    "contents": [{"role": "user", "parts": [{"text": user}]}],
+                    "generationConfig": config}
+            started = time.time()
             try:
-                msg = json.load(e).get("error", {}).get("message", "")
-            except Exception:
-                msg = ""
-            last = f"HTTP {e.code} {msg}".strip()
-            if e.code == 400 and "thinking" in msg.lower() and "thinkingConfig" in config:
-                print("이 모델은 thinkingLevel 설정을 받지 않아 빼고 다시 보냅니다.")
-                config = {k: v for k, v in config.items() if k != "thinkingConfig"}
-                continue
-            if e.code in (400, 401, 403, 404):
-                break
-        except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError) as e:
-            last = f"{type(e).__name__} ({time.time() - started:.0f}초)"
-        print(f"Gemini 호출 {attempt + 1}번째 실패: {last}")
-        attempt += 1
-        time.sleep(5 * attempt)
-    sys.exit(f"Gemini 호출 실패: {last}")
+                out = gemini_request("POST", f"models/{urllib.parse.quote(model)}:generateContent", body, timeout=300)
+                parts = out["candidates"][0]["content"]["parts"]
+                result = json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                print(f"{model} 응답 {time.time() - started:.0f}초")
+                return result, model
+            except urllib.error.HTTPError as e:
+                msg = http_message(e)
+                last = f"{model}: HTTP {e.code} {msg}".strip()
+                if e.code == 400 and "thinking" in msg.lower() and "thinkingConfig" in config:
+                    print(f"{model}은 thinkingLevel 설정을 받지 않아 빼고 다시 보냅니다.")
+                    config = {k: v for k, v in config.items() if k != "thinkingConfig"}
+                    continue
+                if e.code in (401, 403):
+                    sys.exit(f"Gemini 키가 거부됐습니다: {last}")
+                if e.code not in BUSY:
+                    print(f"  {last} → 다른 모델로")
+                    break
+            except (urllib.error.URLError, TimeoutError, OSError, KeyError, IndexError, ValueError) as e:
+                last = f"{model}: {type(e).__name__} ({time.time() - started:.0f}초)"
+            attempt += 1
+            print(f"  {last} ({attempt}/2)")
+            if attempt < 2:
+                time.sleep(30)
+    sys.exit(f"모든 모델이 실패했습니다. 마지막 오류: {last}")
 
 
 # ---------- AI 결과 검사 ----------
@@ -307,13 +347,13 @@ def main(path):
         "watchlist": [{**{k: m[k] for k in ("id", "title", "year", "director", "genre", "region", "media_type")},
                        "public_rating": public.get(m["id"])} for m in data["watchlist"]],
     }
-    raw = ask_gemini(payload)
+    raw, used_model = ask_gemini(payload)
     known = {(m["media_type"], int(m["tmdb_id"])) for m in data["watched"] + data["watchlist"] if m.get("tmdb_id")}
     predictions, reports, recs = validate(raw, data, known)
     if not reports and not predictions and not recs:
         sys.exit("AI 결과에서 쓸 수 있는 내용이 없어 저장하지 않습니다.")
 
-    out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "model": MODEL,
+    out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "model": used_model,
            "source_hash": digest, "predictions": predictions, "reports": reports, "recommendations": recs}
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
