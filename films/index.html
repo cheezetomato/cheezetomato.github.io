@@ -1511,13 +1511,15 @@
         const stackImgs = list => `<div class="stack">${list.slice(0, 5).map(m => `<img src="${esc(poster(m.poster_path, 'w185'))}" alt="" loading="lazy">`).join('')}</div>`;
         function viewStats(r) {
             const entries = films().flatMap(m => viewingsOf(m).filter(v => v.date).map(v => ({ m, v })));
-            const years = [...new Set(entries.map(e => e.v.date.slice(0, 4)))].sort().reverse();
-            const year = r.params.y || years[0] || 'all';
-            const scoped = (year === 'all' ? entries : entries.filter(e => e.v.date.startsWith(year))).sort((a, b) => String(b.v.date).localeCompare(String(a.v.date)));
+            // 연도별로만 본다. 올해 탭은 기록이 없어도 늘 보이므로 새해가 되면 그 해 탭이 저절로 생긴다.
+            const thisYear = today().slice(0, 4);
+            const years = [...new Set([thisYear, ...entries.map(e => e.v.date.slice(0, 4))])].sort().reverse();
+            const year = years.includes(r.params.y) ? r.params.y : thisYear;
+            const scoped = entries.filter(e => e.v.date.startsWith(year)).sort((a, b) => String(b.v.date).localeCompare(String(a.v.date)));
             const unique = [...new Map(scoped.map(e => [e.m.id, e.m])).values()];
-            const chips = [...years, 'all'].map(y => `<a class="chip ${y === year ? 'active' : ''}" href="${hashOf('stats', { y })}">${y === 'all' ? '전체' : `${y}년`}</a>`).join('');
-            const title = year === 'all' ? '전체 기간' : `${year}년`;
-            if (!scoped.length) return section(`${pageHead(title)}<div class="chip-list">${chips}</div><div class="empty-state">이 기간의 기록이 없습니다.</div>`);
+            const chips = years.map(y => `<a class="chip ${y === year ? 'active' : ''}" href="${hashOf('stats', { y })}">${y}년</a>`).join('');
+            const title = `${year}년`;
+            if (!scoped.length) return section(`${pageHead(title)}<div class="chip-list">${chips}</div><div class="empty-state">${year}년에 본 영화가 아직 없습니다.</div>`);
 
             const rewatchCount = scoped.filter(e => !e.v.first).length;
             const fives = scoped.filter(e => e.v.rating === 5).length;
@@ -1528,17 +1530,7 @@
             const decadeMap = tally(e => (num(e.m.year) ? [`${Math.floor(num(e.m.year) / 10) * 10}년대`] : []));
             const filmsOf = pred => [...new Map(scoped.filter(pred).map(e => [e.m.id, e.m])).values()];
 
-            let periods;
-            if (year === 'all') {
-                const keys = scoped.map(e => e.v.date.slice(0, 7)).sort();
-                const list = [];
-                let [y, m] = keys[0].split('-').map(Number);
-                const [ey, em] = keys[keys.length - 1].split('-').map(Number);
-                while (y < ey || (y === ey && m <= em)) { list.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m > 12) { m = 1; y++; } }
-                periods = list.length > 24
-                    ? [...new Set(keys.map(k => k.slice(0, 4)))].map(k => ({ key: k, label: `${k.slice(2)}년`, tip: `${k}년` }))
-                    : list.map(k => ({ key: k, label: `${k.slice(2, 4)}.${k.slice(5)}`, tip: `${k.slice(0, 4)}년 ${parseInt(k.slice(5), 10)}월` }));
-            } else periods = Array.from({ length: 12 }, (_, i) => { const k = `${year}-${String(i + 1).padStart(2, '0')}`; return { key: k, label: `${i + 1}월`, tip: `${year}년 ${i + 1}월` }; });
+            const periods = Array.from({ length: 12 }, (_, i) => { const k = `${year}-${String(i + 1).padStart(2, '0')}`; return { key: k, label: `${i + 1}월`, tip: `${year}년 ${i + 1}월` }; });
             periods.forEach(c => { c.items = scoped.filter(e => e.v.date.startsWith(c.key)).reverse(); });
 
             const ratingRows = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(s => ({ label: s.toFixed(1), tip: `★ ${s.toFixed(1)}`, value: scoped.filter(e => e.v.rating === s).length, shade: Math.round(30 + s * 14) }));
@@ -1560,13 +1552,13 @@
                         <div class="kpi"><div class="kpi-label">5.0</div><div class="kpi-value">${fives}<small>번</small></div></div>
                         <div class="kpi"><div class="kpi-label">재관람</div><div class="kpi-value">${rewatchCount}<small>번</small></div></div>
                     </div></div></div>
-                <div class="chart-grid">${posterBars(year === 'all' ? '기간별 관람' : '월별 관람', periods)}</div>
+                <div class="chart-grid">${posterBars('월별 관람', periods)}</div>
                 <div class="hl-best"><h3 class="chart-title">${bestScore === 5 ? '★ 5.0을 준 영화' : `가장 높게 준 평점 ★ ${fmt(bestScore)}`} <span>${bestFilms.length}편</span></h3>
                     <div class="dir-strip">${bestFilms.map(e => `<a class="dir-film" href="#/film/${enc(e.m.id)}"><img src="${esc(poster(e.m.poster_path, 'w185'))}" alt="" loading="lazy"><span class="dir-film-title">${esc(e.m.title)}</span><div class="dir-film-rate">${esc(e.v.date)}</div></a>`).join('')}</div></div>
                 <div class="hl-grid">
                     ${bestDir ? hlCard(`#/director/${enc(bestDir[0])}`, filmsOf(e => directorsOf(e.m).includes(bestDir[0])), '가장 많이 본 감독', bestDir[0], `${bestDir[1]}번`) : ''}
                     ${hlCard(hashOf('all', { genre: bestGenre[0] }), filmsOf(e => genresOf(e.m).includes(bestGenre[0])), '가장 많이 본 장르', bestGenre[0], `${bestGenre[1]}번`)}
-                    ${hlCard('', busiest.items.map(e => e.m), year === 'all' && periods.length && periods[0].key.length === 4 ? '가장 많이 본 해' : '가장 많이 본 달', busiest.tip, `${busiest.items.length}번`)}
+                    ${hlCard('', busiest.items.map(e => e.m), '가장 많이 본 달', busiest.tip, `${busiest.items.length}번`)}
                 </div>
                 <div class="chart-grid">
                     ${vBars('평점 분포', '', '평점', ratingRows, { allLabels: true })}
