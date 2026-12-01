@@ -607,6 +607,8 @@ function onRoute() {
         renderView(r);
         renderedKey = key;
         viewEntry = entryKey();
+        // 뒤에서 조용히 다시 그릴 때는 화면 스크롤을 건드리지 않는다 (휴대폰에서 관성 스크롤이 뚝 멈추는 원인)
+        if (quietRender) return;
         const saved = scrollMemory[viewEntry];
         if (saved) restoreScroll(saved);
         else if (!(r.seg[0] === 'search' && sameView)) window.scrollTo(0, 0);
@@ -651,14 +653,35 @@ function restoreScroll(saved) {
 }
 document.addEventListener('scroll', rememberScroll, { capture: true, passive: true });
 
-// 뒤에서 받은 데이터로 다시 그릴 때: 애니메이션 없이, 스크롤 위치 그대로
+// 뒤에서 받은 데이터로 다시 그릴 때:
+// - 사용자가 스크롤·터치 중이면 손을 뗀 뒤 잠깐 기다렸다가 바꾼다
+// - 애니메이션 없이, 세로 스크롤은 건드리지 않고, 가로 줄 위치와 메인 슬라이드 위치는 그대로 둔다
+let lastUserMove = 0, touching = false, quietTimer = 0;
+['wheel', 'scroll', 'keydown'].forEach(t => addEventListener(t, () => { lastUserMove = performance.now(); }, { passive: true, capture: true }));
+addEventListener('touchstart', () => { touching = true; lastUserMove = performance.now(); }, { passive: true, capture: true });
+addEventListener('touchend', () => { touching = false; lastUserMove = performance.now(); }, { passive: true, capture: true });
+addEventListener('touchcancel', () => { touching = false; }, { passive: true, capture: true });
 function quietRefresh() {
     if (!dataReady) return;
+    clearTimeout(quietTimer);
+    const idle = performance.now() - lastUserMove;
+    if (touching || idle < 1200 || [...document.querySelectorAll('.modal-overlay')].some(m => m.style.display === 'flex')) {
+        quietTimer = setTimeout(quietRefresh, touching ? 600 : 1250 - idle);
+        return;
+    }
     const y = window.scrollY;
+    const rows = {};
+    document.querySelectorAll('#main-content [data-view]').forEach(v => { rows[v.dataset.view] = v.scrollLeft; });
+    const hero = heroIndex;
     quietRender = true;
     try { refresh(); } finally { quietRender = false; }
-    window.scrollTo(0, y);
-    requestAnimationFrame(() => window.scrollTo(0, y));
+    Object.entries(rows).forEach(([id, left]) => { const v = document.querySelector(`#main-content [data-view="${id}"]`); if (v && left) v.scrollLeft = left; });
+    if (hero) {
+        const box = $('hero-slides-container');
+        if (box) { box.style.transition = 'none'; goHero(hero); box.offsetWidth; box.style.transition = ''; }
+    }
+    // 내용 높이가 줄어 위치가 밀렸을 때만 되돌린다
+    if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
 }
 function refresh() {
     if (dataReady) writeCache();
