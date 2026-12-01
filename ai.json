@@ -1,133 +1,149 @@
 {
-  "generated_at": "2026-11-30T17:16+09:00",
-  "model": "gemini-3.6-flash",
+  "generated_at": "2026-12-01T09:08+09:00",
+  "model": "gemini-4-hydrogen",
   "predictions": {
     "Op9tPi9gU0PrrV2DKO0o": {
       "rating": 4.0,
-      "reason": "우주를 배경으로 한 뛰어난 감정선과 압도적 연출을 선호하시므로, <프로젝트 헤일메리>처럼 만족스럽게 감상하실 것 같습니다."
+      "reason": "시각적 체험과 몰입감이 뛰어난 SF를 선호하시는 편이라 <프로젝트 헤일메리>처럼 만족스럽게 보실 것 같습니다."
     },
     "XqHSzHIChcb97ZZvZVD3": {
       "rating": 4.5,
-      "reason": "웅장한 서사와 영상미가 돋보이는 SF 장르를 좋아하시기에 <오디세이>나 <인셉션>만큼 감탄하며 보실 확률이 큽니다."
+      "reason": "<다크 나이트>나 <오디세이>처럼 웅장한 스케일과 치밀한 서사가 결합된 작품에 높은 점수를 주셨습니다."
     },
     "isxGCgWEcjyV31Vb73G0": {
       "rating": 4.0,
-      "reason": "기괴하고 오컬트적인 감흥을 주는 공포 장르인 <유전>이나 <옵세션>에 긍정적인 평을 남기셨던 만큼 흥미롭게 보실 듯합니다."
+      "reason": "<유전>과 <곡성>에서 기괴하고 강렬한 공포를 높이 평가하신 만큼 이 작품의 독창적인 연출도 잘 맞을 것입니다."
     },
     "kWo7MdFLFb3xW1W96G3c": {
       "rating": 3.5,
-      "reason": "<엑스맨: 퍼스트 클래스>처럼 시리즈 전반의 서사를 이어가며 부담 없이 즐길 수 있는 히어로 액션입니다."
+      "reason": "<엑스맨> 시리즈에 대체로 3.0~3.5점을 주셨지만 전편보다 서사와 액션이 탄탄해 조금 더 높게 보실 듯합니다."
     },
     "uyqGKFi23BA9hbRu0vpU": {
       "rating": 4.0,
-      "reason": "세계관의 짜임새와 시각적 연출을 높게 평가하시므로 <배트맨 비긴즈>처럼 신선한 전율을 느끼실 수 있습니다."
+      "reason": "세계관 구축과 영상미가 뛰어나지만 도입부 성격이 강해 <배트맨 비긴즈>와 비슷한 만족도를 느끼실 것입니다."
     },
     "wURA1JWWGAqoS1DLbji7": {
-      "rating": 5.0,
-      "reason": "크리스토퍼 놀란 감독의 <다크 나이트>, <메멘토>에 만점을 주신 성향상 이 작품 역시 최고점을 받으실 것 같습니다."
+      "rating": 4.5,
+      "reason": "<다크 나이트>, <메멘토>, <오디세이> 등 크리스토퍼 놀란 감독의 작품에 꾸준히 최고 수준의 별점을 주셨습니다."
     },
     "xkO8GeCbDV1Ab7tHNv1a": {
       "rating": 4.0,
-      "reason": "<가디언즈 오브 갤럭시>처럼 위트와 SF적 몰입감이 적절히 조화되어 무난하게 즐기실 가능성이 높습니다."
+      "reason": "<프로젝트 헤일메리>에 4.0점을 주신 것처럼 우주 생존 서사를 유쾌하고 탄탄하게 풀어낸 점이 취향에 맞을 것입니다."
     },
     "yolQ5RiVB68Fa7dtbTF7": {
       "rating": 4.0,
-      "reason": "콘 사토시 감독의 <퍼펙트 블루>를 좋게 평가하셨던 만큼 특유의 연출력과 감정선에 높은 점수를 주실 것 같습니다."
+      "reason": "<퍼펙트 블루>와 <파프리카> 등 콘 사토시 감독의 애니메이션에 꾸준히 3.5~4.0점의 호평을 남기셨습니다."
     }
   },
   "recommendations": [
     {
       "media_type": "movie",
-      "poster_path": "/ukDRwCEnVwBVSJ13xpzSzegIi1u.jpg",
+      "poster_path": "/5RS3zovYbHdpZqLqyEOr24qWKwf.jpg",
       "rating": 4.5,
-      "reason": "<화양연화>나 <중경삼림>에서 매료되셨던 감각적인 영상미와 강렬한 느와르 서사가 돋보이는 작품입니다.",
-      "title": "드라이브",
-      "tmdb_id": 64690,
-      "year": 2011
+      "reason": "<밀양>, <오아시스>, <가능한 사랑> 등 이창동 감독의 작품에 꾸준히 최고점을 주신 만큼 일상의 비극과 시적 정서를 다룬 이 영화도 깊게 와닿을 것입니다.",
+      "title": "Poetry",
+      "tmdb_id": 47909,
+      "year": 2010
     },
     {
       "media_type": "movie",
-      "poster_path": "/6OnFzi7nU6t4j1rmX9QI8EYDWb4.jpg",
+      "poster_path": "/izzk8dbmrLowcoGbFaebqJvzyXg.jpg",
       "rating": 4.5,
-      "reason": "<다크 나이트>와 <택시 드라이버> 감성의 어두운 인물 입체감을 깊이 있게 감상하실 수 있습니다.",
-      "title": "조커",
-      "tmdb_id": 475557,
+      "reason": "<파이트 클럽>에 5.0점을 주셨고 <살인의 추억> 같은 묵직한 범죄 스릴러를 선호하시므로 데이비드 핀처의 초기 걸작이 잘 어울립니다.",
+      "title": "세븐",
+      "tmdb_id": 807,
+      "year": 1995
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/pN3H35IXZb9Aiew4BWLiloWQe7q.jpg",
+      "rating": 4.5,
+      "reason": "<메멘토>와 <다크 나이트>를 5.0점으로 꼽으신 점을 보면 서사의 퍼즐을 정교하게 맞춰가는 놀란 감독의 이 작품도 만족하실 것입니다.",
+      "title": "프레스티지",
+      "tmdb_id": 1124,
+      "year": 2006
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/oVA4Rx01OUAYdLOiBNBPjaG7I7v.jpg",
+      "rating": 4.5,
+      "reason": "<노인을 위한 나라는 없다>의 서늘한 분위기와 <바스터즈: 거친 녀석들>의 서스펜스를 좋아하신다면 압도적인 긴장감을 선사하는 이 영화가 맞을 것입니다.",
+      "title": "시카리오: 암살자의 도시",
+      "tmdb_id": 273481,
+      "year": 2015
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/4j6AFF9Na494nJUMgMlR2tDKhTc.jpg",
+      "rating": 4.5,
+      "reason": "<올드보이>에서 충격적인 서사와 비극적 운명에 높은 점수를 주셨기에 묵직한 미스터리와 여운을 남기는 이 작품을 추천합니다.",
+      "title": "그을린 사랑",
+      "tmdb_id": 46738,
+      "year": 2010
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/M0mm1VGMZRa6eRzgoZmYW9zPd8.jpg",
+      "rating": 4.5,
+      "reason": "<화양연화>와 <아가씨>처럼 시선과 감정의 결을 섬세하게 담아낸 로맨스를 높게 평가하시는 취향에 부합합니다.",
+      "title": "타오르는 여인의 초상",
+      "tmdb_id": 531428,
       "year": 2019
     },
     {
       "media_type": "movie",
-      "poster_path": "/2C3k44qqbaqJ0JfJyXVI6r7IWMr.jpg",
-      "rating": 4.5,
-      "reason": "<쇼생크 탈출>이나 <8월의 크리스마스>처럼 진한 여운과 감정의 울림을 전해줄 명작입니다.",
-      "title": "시네마 천국",
-      "tmdb_id": 11216,
-      "year": 1988
-    },
-    {
-      "media_type": "tv",
-      "poster_path": "/vRD07Mm4TW39aSTfkee2DHla19u.jpg",
-      "rating": 4.5,
-      "reason": "데이비드 핀처 감독 특유의 정교한 연출과 범죄 심리 추적 과정이 깊은 몰입감을 선사합니다.",
-      "title": "마인드헌터",
-      "tmdb_id": 67744,
-      "year": 2017
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/d9V6Q9vpVpmaca7vwSUbCajtDb3.jpg",
-      "rating": 4.5,
-      "reason": "화려한 감각적 연출과 완벽한 서사 구조로 히어로 장르에서 새로운 전율을 느끼실 수 있습니다.",
-      "title": "스파이더맨: 뉴 유니버스",
-      "tmdb_id": 324857,
-      "year": 2018
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/iZ8C4Gbm7T42lnhgHuBzvDMrmvS.jpg",
+      "poster_path": "/64fpHUJY7HIEPoObN9dyylQHNZo.jpg",
       "rating": 4.0,
-      "reason": "박찬욱 감독 특유의 고전적이고 기괴한 미장센이 <아가씨>, <박쥐>와 좋은 상화를 이룹니다.",
-      "title": "스토커",
-      "tmdb_id": 86825,
-      "year": 2013
+      "reason": "<중경삼림>과 <화양연화> 등 왕가위 감독 특유의 영상미와 어긋나는 사랑의 정서에 깊은 인상을 받으셨습니다.",
+      "title": "해피 투게더",
+      "tmdb_id": 18329,
+      "year": 1997
     },
     {
       "media_type": "movie",
-      "poster_path": "/wOHA475h4iV1dXgDhoYHXdcnSSo.jpg",
+      "poster_path": "/4xGGZ1jSZrALukTwKs1qOICz7n2.jpg",
       "rating": 4.0,
-      "reason": "<세계의 주인>이나 <봄날은 간다>처럼 씁쓸하면서도 선명한 감정선을 담아낸 한국 독립영화입니다.",
-      "title": "소공녀",
-      "tmdb_id": 483297,
-      "year": 2018
+      "reason": "<세계의 주인>에 4.5점을 주신 것처럼 인물의 내면과 가족 간의 미묘한 감정을 담백하게 포착한 한국 독립영화가 잘 맞을 것입니다.",
+      "title": "Moving On",
+      "tmdb_id": 636360,
+      "year": 2020
     },
     {
       "media_type": "movie",
-      "poster_path": "/fJZmCJpLeBFKktLFEIKPEhllWlU.jpg",
-      "rating": 4.5,
-      "reason": "압도적인 미장센과 철학적인 질문을 던지는 SF로 <프로젝트 헤일메리>를 재밌게 보셨다면 추천합니다.",
-      "title": "블레이드 러너 2049",
-      "tmdb_id": 335984,
+      "poster_path": "/5igEts2tRTgUd2gz0uuldAx0tcD.jpg",
+      "rating": 4.0,
+      "reason": "<봄날은 간다>와 <이터널 선샤인>처럼 지나간 인연과 시간의 흔적을 섬세하게 다룬 로맨스 드라마를 선호하십니다.",
+      "title": "패스트 라이브즈",
+      "tmdb_id": 666277,
+      "year": 2023
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/u2c6wgkam9JJ5V4ML3l8EqIXCdF.jpg",
+      "rating": 4.0,
+      "reason": "<유전>에서 아리 에스터 감독의 기괴한 오컬트 연출에 4.0점을 주셨으므로 백야의 공포를 다룬 이 작품도 흥미롭게 보실 것입니다.",
+      "title": "미드소마",
+      "tmdb_id": 530385,
+      "year": 2019
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/wVflplL5OMy8nD1Z7gM64lIRvwa.jpg",
+      "rating": 4.0,
+      "reason": "<아메리칸 사이코>와 <파이트 클럽>처럼 뒤틀린 현대인의 욕망과 광기를 날카롭게 파고드는 스릴러에 호응하실 듯합니다.",
+      "title": "나이트 크롤러",
+      "tmdb_id": 242582,
+      "year": 2014
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/paPvmoLgUUQojsSdAZmf7dwkKGT.jpg",
+      "rating": 4.0,
+      "reason": "<유전>이나 <백룸>처럼 장르적 공포 안에 날카로운 사회적 메시지와 기발한 설정을 녹여낸 작품을 좋아하십니다.",
+      "title": "겟 아웃",
+      "tmdb_id": 419430,
       "year": 2017
     }
   ],
-  "reports": {
-    "2025": {
-      "headline": "한국 스릴러와 거장들의 연출에 매료된 탐색기",
-      "points": [
-        "총 20편의 기록 중 로맨스 장르 평균이 4.12점으로 가장 높았습니다.",
-        "박찬욱 감독의 <헤어질 결심>과 <올드보이> 두 편에 만점(5.0점)을 부여했습니다.",
-        "대중 평점(3.66점)보다 <헤어질 결심>(5.0점)을 현저히 높게 평가했습니다."
-      ],
-      "summary": "총 20편의 영화를 감상하며 평점 3.55점을 기록했습니다. 대중 평균인 3.81점보다 -0.26점 낮게 평가하며 선별적인 관람 태도를 보이셨습니다. 박찬욱 감독의 작품 등 완성도 높은 드라마와 스릴러 장르에서 강한 인상을 받으셨습니다."
-    },
-    "2026": {
-      "headline": "넓어진 스펙트럼과 명작을 향한 확실한 환호",
-      "points": [
-        "총 87편의 작품 중 드라마 장르를 23편 감상하여 평균 4.09점을 기록했습니다.",
-        "라라랜드, 쇼생크 탈출, 화양연화 등 총 12편의 영화에 5.0점 만점을 부여했습니다.",
-        "대중 평점 3.45점인 <타짜>에 5.0점을 주며 오락성에 높은 가치를 두었습니다."
-      ],
-      "summary": "88건의 관람을 기록하며 본인 평균 평점이 3.8점으로 크게 늘어난 관람량을 보였습니다. 대중 평균인 3.84점과 차이가 0.01점에 불과할 정도로 균형 잡힌 시선을 유지하셨습니다. 드라마와 로맨스 장르에서 4점대 이상의 높은 만족도를 드러냈습니다."
-    }
-  },
-  "source_hash": "f3113e4b4f92705b7f376560f9a3ab45068f70b76d527290ff7961ec05ab74b9"
+  "source_hash": "169a059101334e510eb2cd9a8ca390923c91dad32d188066ff77791db9c74173"
 }
