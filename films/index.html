@@ -162,6 +162,7 @@
         /* 뷰 전환 애니메이션 */
         @keyframes fadeInRise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         .view-section { animation: fadeInRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+        .no-anim .view-section, .no-anim .stack-panel { animation: none !important; }
 
         /* 5. 메인 콘텐츠 구조 */
         main { padding-top: 80px; padding-bottom: 40px; flex-grow: 1; overflow-x: hidden; }
@@ -1113,7 +1114,9 @@
         const NO_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%' height='100%' fill='#1e1e23'/><text x='50%' y='50%' fill='#625d55' font-family='sans-serif' font-size='22' text-anchor='middle'>No Poster</text></svg>");
 
         let docs = [];
-        let isAdmin = false;
+        const ADMIN_HINT_KEY = 'films-admin-hint';
+        let isAdmin = (() => { try { return localStorage.getItem(ADMIN_HINT_KEY) === '1'; } catch (e) { return false; } })();
+        let quietRender = false;
         let dataReady = false;
         let renderedKey = null;
         let lastViewHash = '#/';
@@ -1127,7 +1130,10 @@
         const tmdbCache = new Map();
         // AI 취향 분석: GitHub Actions가 Gemini로 만들어 ai 브랜치에 올린 결과를 읽기만 한다 (키는 브라우저에 없음)
         const AI_URL = 'https://raw.githubusercontent.com/cheezetomato/cheezetomato.github.io/ai/ai.json';
-        let ai = null;
+        const AI_CACHE_KEY = 'films-ai-v1';
+        let ai = (() => { try { return JSON.parse(localStorage.getItem(AI_CACHE_KEY) || 'null'); } catch (e) { return null; } })();
+        // 객체 키 순서와 상관없이 같은 내용이면 같은 문자열
+        const stableJSON = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.keys(x).sort().reduce((o, key) => { o[key] = x[key]; return o; }, {}) : x);
 
         /* ---------- 공통 도우미 ---------- */
         const $ = id => document.getElementById(id);
@@ -1636,8 +1642,10 @@
                 if (!res.ok) return;
                 const j = await res.json();
                 if (!j || typeof j !== 'object') return;
+                if (stableJSON(j) === stableJSON(ai)) return;
                 ai = j;
-                if (dataReady) refresh();
+                try { localStorage.setItem(AI_CACHE_KEY, JSON.stringify(j)); } catch (e) { /* 저장 공간 없음 */ }
+                if (dataReady) quietRefresh();
             } catch (e) { /* 아직 결과가 없거나 못 받으면 AI 칸만 안 보인다 */ }
         }
 
@@ -1664,6 +1672,7 @@
             const view = VIEWS[name] || viewHome;
             const main = $('main-content');
             main.classList.toggle('is-home', view === viewHome);
+            main.classList.toggle('no-anim', quietRender);
             main.innerHTML = view(r);
             main.dataset.view = VIEWS[name] ? name : 'home';
             const active = name;
@@ -1737,6 +1746,15 @@
         }
         document.addEventListener('scroll', rememberScroll, { capture: true, passive: true });
 
+        // 뒤에서 받은 데이터로 다시 그릴 때: 애니메이션 없이, 스크롤 위치 그대로
+        function quietRefresh() {
+            if (!dataReady) return;
+            const y = window.scrollY;
+            quietRender = true;
+            try { refresh(); } finally { quietRender = false; }
+            window.scrollTo(0, y);
+            requestAnimationFrame(() => window.scrollTo(0, y));
+        }
         function refresh() {
             if (dataReady) writeCache();
             renderedKey = null;
@@ -2485,15 +2503,21 @@
         matchMedia('(max-width: 800px)').addEventListener('change', () => { if ($('my-dirs')) $('my-dirs').innerHTML = dirsHTML(); });
         window.addEventListener('hashchange', onRoute);
 
-        onAuthStateChanged(auth, user => {
-            isAdmin = !!user && user.uid === ADMIN_UID;
+        function applyAuthUI() {
             const nameBtn = $('nav-user-name');
             nameBtn.hidden = !isAdmin;
             nameBtn.innerHTML = '<span class="user-label">cheezetomato</span><span class="user-short">관리</span> ▾';
             $('secret-login-btn').hidden = isAdmin;
             $('user-menu').classList.toggle('no-dropdown', !isAdmin);
             $('user-menu').classList.remove('open');
-            if (dataReady) refresh();
+        }
+        applyAuthUI();
+        onAuthStateChanged(auth, user => {
+            const was = isAdmin;
+            isAdmin = !!user && user.uid === ADMIN_UID;
+            try { localStorage.setItem(ADMIN_HINT_KEY, isAdmin ? '1' : '0'); } catch (e) { /* 저장 공간 없음 */ }
+            applyAuthUI();
+            if (dataReady && was !== isAdmin) quietRefresh();
         });
 
         // 지난번 기록을 브라우저에 저장해 두고, 들어오자마자 그걸로 먼저 그린 뒤 Firebase에서 새 기록을 받아 바뀐 게 있을 때만 다시 그린다
@@ -2533,12 +2557,13 @@
                 const snapshot = await getDocs(collection(db, COLLECTION));
                 const fresh = [];
                 snapshot.forEach(d => fresh.push({ ...d.data(), id: d.id }));
-                const changed = !cached || JSON.stringify(fresh) !== JSON.stringify(cached);
+                const byId = list => [...list].sort((a, b) => String(a.id).localeCompare(String(b.id)));
+                const changed = !cached || stableJSON(byId(fresh)) !== stableJSON(byId(cached));
                 docs = fresh;
                 dataReady = true;
                 writeCache();
                 if (!cached) { localizeNames(); onRoute(); }
-                else if (changed) { localizeNames(); refresh(); }
+                else if (changed) { localizeNames(); quietRefresh(); }
             } catch (e) {
                 if (!cached) $('main-content').innerHTML = '<div class="section"><div class="empty-state" style="color:#e0827e;">데이터를 불러오지 못했습니다. 잠시 후 새로고침해주세요.</div></div>';
             }
