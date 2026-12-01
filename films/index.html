@@ -685,6 +685,28 @@
         @media (max-width: 760px) { .header-right { gap: 12px; } }
 
         /* 통계 */
+        /* 처음 불러올 때 보이는 회색 틀(스켈레톤) */
+        .sk { background: linear-gradient(90deg, var(--surface-2) 25%, rgba(255,255,255,0.07) 50%, var(--surface-2) 75%); background-size: 300% 100%; animation: skShine 1.5s ease-in-out infinite; border-radius: 6px; }
+        @keyframes skShine { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+        @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+        .sk-hero { position: relative; height: 72vh; min-height: 560px; max-height: 760px; display: flex; align-items: flex-end; padding-bottom: 64px; box-sizing: border-box; }
+        .sk-hero .hero-content { align-items: flex-end; }
+        .sk-poster-lg { width: 240px; flex: none; aspect-ratio: 2 / 3; border-radius: 8px; }
+        .sk-info { flex: 1; display: flex; flex-direction: column; gap: 14px; padding-bottom: 25px; }
+        .sk-line { height: 14px; }
+        .sk-row { display: flex; gap: 16px; overflow: hidden; padding: 20px 8px; }
+        .sk-row .sk-card { flex: 0 0 160px; }
+        .sk-card .sk-poster { aspect-ratio: 2 / 3; }
+        .sk-card .sk-line { margin-top: 9px; height: 11px; width: 75%; }
+        .sk-card .sk-line + .sk-line { margin-top: 6px; width: 35%; }
+        .sk-head { width: 170px; height: 24px; margin: 8px 0 6px; }
+        .sk-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        @media (max-width: 768px) {
+            .sk-hero { min-height: 460px; height: 64vh; padding-bottom: 40px; }
+            .sk-poster-lg { width: 130px; }
+            .sk-row .sk-card { flex-basis: 118px; }
+        }
+
         /* AI 취향 분석 (ai 브랜치의 ai.json) */
         .ai-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-light); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.5px; vertical-align: 2px; }
         .card-caption-rate.predict, .overlay-rating.predict { color: var(--text-dim); }
@@ -2482,6 +2504,21 @@
         function writeCache() {
             try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), docs })); } catch (e) { /* 저장 공간 없음 */ }
         }
+        // 처음 불러오는 동안 지금 주소의 화면 모양을 회색 틀로 먼저 보여준다
+        function skeletonHTML() {
+            const seg = (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0] || '');
+            const card = '<div class="sk-card"><div class="sk sk-poster"></div><div class="sk sk-line"></div><div class="sk sk-line"></div></div>';
+            const cards = n => Array.from({ length: n }, () => card).join('');
+            const row = () => `<section class="section"><div class="section-header"><div class="sk sk-head"></div></div><div class="carousel-container"><div class="sk-row">${cards(7)}</div></div></section>`;
+            const label = '<span class="sk-hidden">불러오는 중입니다</span>';
+            if (['all', 'rating', 'watchlist', 'search', 'person'].includes(seg)) {
+                return `<div class="section" role="status">${label}<div class="sk sk-head" style="width:220px;height:34px;margin-top:40px;"></div><div class="sk sk-line" style="width:60px;margin:12px 0 18px;"></div><div class="movie-grid-wrap">${cards(14)}</div></div>`;
+            }
+            if (seg === 'stats') {
+                return `<div class="section" role="status">${label}<div class="sk sk-head" style="width:240px;height:52px;margin-top:50px;"></div><div class="sk sk-line" style="width:150px;margin:20px 0 34px;"></div><div class="sk" style="height:90px;max-width:620px;"></div><div class="sk" style="height:230px;margin-top:40px;"></div></div>`;
+            }
+            return `<div role="status">${label}<div class="sk-hero"><div class="hero-content"><div class="sk sk-poster-lg"></div><div class="sk-info"><div class="sk sk-line" style="width:38%;height:46px;"></div><div class="sk sk-line" style="width:52%;"></div><div class="sk sk-line" style="width:66%;"></div></div></div></div>${row()}${row()}</div>`;
+        }
         async function load() {
             const cached = readCache();
             if (cached) {
@@ -2490,7 +2527,7 @@
                 localizeNames();
                 onRoute();
             } else {
-                $('main-content').innerHTML = '<div class="section"><div style="color:var(--text-dim); text-align:center; margin-top:100px;">불러오는 중입니다</div></div>';
+                $('main-content').innerHTML = skeletonHTML();
             }
             try {
                 const snapshot = await getDocs(collection(db, COLLECTION));
