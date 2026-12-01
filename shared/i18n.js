@@ -38,6 +38,9 @@
     ['출연진 저장', 'Save cast', 'キャストを保存'], ['포스터 복구', 'Fix posters', 'ポスターを修復'], ['TMDB 연결', 'Link TMDB', 'TMDBと連携'],
     ['데이터 정리', 'Clean up data', 'データを整理'],
     // 첫 화면
+    ['최근 본 영화', 'Recently watched', '最近観た映画'], ['최근 리뷰', 'Recent reviews', '最近のレビュー'], ['만점 5.0', 'Perfect 5.0', '満点 5.0'],
+    ['보고싶어요', 'Watchlist', '観たい'], ['관람 일기', 'Diary', 'ダイアリー'], ['자주 본 감독', 'My directors', 'よく観る監督'],
+    ['전체 영화', 'All films', 'すべての映画'], ['평점별', 'By rating', '評価別'], ['통계', 'Stats', '統計'], ['게임', 'Games', 'ゲーム'], ['소개', 'About', 'について'],
     ['Recently watched', 'Recently watched', '最近観た映画'], ['Recent reviews', 'Recent reviews', '最近のレビュー'],
     ['Perfect 5.0', 'Perfect 5.0', '満点 5.0'], ['Watchlist', 'Watchlist', '観たい映画'], ['Diary', 'Diary', 'ダイアリー'],
     ['My directors', 'My directors', 'よく観る監督'], ['All films', 'All films', 'すべての映画'], ['By rating', 'By rating', '評価別'],
@@ -201,7 +204,7 @@
     [/^장르 (.+)$/, m => pick(`Genre: ${genreWord(m[1]) || m[1]}`, `ジャンル: ${genreWord(m[1]) || m[1]}`)],
     [/^국가 (.+)$/, m => pick(`Country: ${tr(m[1])}`, `国: ${tr(m[1])}`)],
     [/^(\d{4}|), (.+)$/, m => `${m[1]}, ${name(m[2])}`],
-    [/^(.+) \| Films\.$/, m => `${name(m[1])} | Films.`],
+    [/^(.+) \| Films\.$/, m => `${tr(m[1])} | Films.`],
     [/^([^.]+)\. (.+ \d+편(?:, .+ \d+편)*)$/, m => `${tr(m[1])}. ${m[2].split(', ').map(tr).join(', ')}`],
     [/^(.+) 감독$/, m => pick(`Dir. ${name(m[1])}`, `${name(m[1])} 監督`)],
     [/^(.+) {2}★ ([\d.]+) {2}(\d{4}-\d{2}-\d{2})$/, m => `${name(m[1])}  ★ ${m[2]}  ${m[3]}`],

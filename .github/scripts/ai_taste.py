@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backup_movies import fetch_all  # noqa: E402
 
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
 MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 사이트 화면 코드에도 들어 있는 공개 TMDB 키 (README의 '보안' 참고)
@@ -145,6 +145,26 @@ def find_on_tmdb(rec):
                 if y and abs(y - rec["year"]) <= 1:
                     return r
     return None
+
+
+HANGUL = re.compile(r"[가-힣]")
+
+
+def korean_title(hit, kind, ai_title):
+    """검색 결과 제목이 영어로 나오는 경우가 있어(예: 이창동 '시' → Poetry) 한국어 제목을 다시 확인한다."""
+    title = hit.get("title") or hit.get("name") or ""
+    if HANGUL.search(title):
+        return title
+    d = tmdb(f"{kind}/{hit['id']}", language="ko-KR") or {}
+    ko = d.get("title") or d.get("name") or ""
+    if HANGUL.search(ko):
+        return ko
+    if (d.get("original_language") or hit.get("original_language")) == "ko":
+        orig = d.get("original_title") or d.get("original_name") or hit.get("original_title") or hit.get("original_name")
+        if orig:
+            return orig
+    # 한국어 제목이 TMDB에 없으면 AI가 말한 한국 개봉 제목을 쓰고, 그것도 없으면 그대로 둔다
+    return ai_title if ai_title and HANGUL.search(ai_title) else (ko or title)
 
 
 # ---------- 미리 계산하는 사실 ----------
@@ -299,7 +319,7 @@ def validate(raw, data, known_tmdb):
             continue
         seen.add(key)
         recs.append({"tmdb_id": hit["id"], "media_type": r["media_type"],
-                     "title": text(hit.get("title") or hit.get("name") or r.get("title"), 80),
+                     "title": text(korean_title(hit, r["media_type"], r.get("title")), 80),
                      "year": year_of(hit), "poster_path": hit.get("poster_path"),
                      "rating": star(r.get("rating")), "reason": text(r.get("reason"), 160)})
     return predictions, recs
