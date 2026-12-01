@@ -22,14 +22,14 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backup_movies import fetch_all  # noqa: E402
 
-PROMPT_VERSION = 2
+PROMPT_VERSION = 3
 MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 사이트 화면 코드에도 들어 있는 공개 TMDB 키 (README의 '보안' 참고)
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip() or "e278ce0c0cebe5a0bc50bbb80474f592"
 FORCE = os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
 KST = timezone(timedelta(hours=9))
-MAX_RECS = 10
+MAX_RECS = 12
 
 SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '취향 분석'을 쓰는 영화 평론가다.
 입력 JSON에는 이 사람이 본 영화(회차별 날짜·별점·한줄평), 보고 싶은 영화 목록, 그리고 코드로 미리 계산한 연도별 사실(facts)이 있다.
@@ -40,7 +40,7 @@ SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '�
 - 한줄평에 쓴 표현과 별점 패턴을 근거로 삼는다. 근거 없는 성격 판단이나 사생활 추측은 하지 않는다.
 - 문장은 자연스러운 한국어 존댓말(~요/~습니다 중 하나로 통일), 과장된 칭찬 없이 담백하게.
 - predictions: watchlist의 모든 id에 대해 예상 별점과 이유(1~2문장, 120자 이내)를 쓴다. 이유에는 비슷하게 본 영화 제목을 들면 좋다.
-- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 15개. 너무 유명한 작품만 고르지 말고 취향에 맞는 덜 알려진 작품도 섞는다. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
+- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 18개. 너무 유명한 작품만 고르지 말고 취향에 맞는 덜 알려진 작품도 섞는다. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
 """
 
 SCHEMA = {
