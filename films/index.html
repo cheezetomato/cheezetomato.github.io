@@ -407,7 +407,7 @@
         .movie-card:hover .card-link { transform: translateY(-6px) scale(1.03); box-shadow: 0 18px 34px rgba(0,0,0,0.7), 0 0 0 2px var(--accent); }
         .poster-wrapper { aspect-ratio: 2/3; height: auto; background: var(--surface-2); }
         .card-link:hover .poster-overlay, .card-link:focus-visible .poster-overlay { opacity: 1; }
-        .card-caption { display: none; margin-top: 7px; }
+        .card-caption { display: block; margin-top: 7px; }
         .card-caption-title { font-size: 0.78rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .card-caption-rate { font-size: 0.74rem; color: var(--accent-light); margin-top: 2px; font-weight: 600; }
         .card-hint { margin-top: 6px; font-size: 0.72rem; color: var(--text-dim); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1716,6 +1716,7 @@
         document.addEventListener('scroll', rememberScroll, { capture: true, passive: true });
 
         function refresh() {
+            if (dataReady) writeCache();
             renderedKey = null;
             const r = parseRoute();
             if (r.seg[0] === 'film') { renderView(parseViewHash(lastViewHash)); renderedKey = lastViewHash; if (findDoc(r.seg[1])) showDetail(r.seg[1]); else closeDetail(); }
@@ -2473,17 +2474,36 @@
             if (dataReady) refresh();
         });
 
+        // 지난번 기록을 브라우저에 저장해 두고, 들어오자마자 그걸로 먼저 그린 뒤 Firebase에서 새 기록을 받아 바뀐 게 있을 때만 다시 그린다
+        const CACHE_KEY = 'films-cache-v1';
+        function readCache() {
+            try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); return Array.isArray(c?.docs) && c.docs.length ? c.docs : null; } catch (e) { return null; }
+        }
+        function writeCache() {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), docs })); } catch (e) { /* 저장 공간 없음 */ }
+        }
         async function load() {
-            $('main-content').innerHTML = '<div class="section"><div style="color:var(--text-dim); text-align:center; margin-top:100px;">불러오는 중입니다</div></div>';
-            try {
-                const snapshot = await getDocs(collection(db, COLLECTION));
-                docs = [];
-                snapshot.forEach(d => docs.push({ ...d.data(), id: d.id }));
+            const cached = readCache();
+            if (cached) {
+                docs = cached;
                 dataReady = true;
                 localizeNames();
                 onRoute();
+            } else {
+                $('main-content').innerHTML = '<div class="section"><div style="color:var(--text-dim); text-align:center; margin-top:100px;">불러오는 중입니다</div></div>';
+            }
+            try {
+                const snapshot = await getDocs(collection(db, COLLECTION));
+                const fresh = [];
+                snapshot.forEach(d => fresh.push({ ...d.data(), id: d.id }));
+                const changed = !cached || JSON.stringify(fresh) !== JSON.stringify(cached);
+                docs = fresh;
+                dataReady = true;
+                writeCache();
+                if (!cached) { localizeNames(); onRoute(); }
+                else if (changed) { localizeNames(); refresh(); }
             } catch (e) {
-                $('main-content').innerHTML = '<div class="section"><div class="empty-state" style="color:#e0827e;">데이터를 불러오지 못했습니다. 잠시 후 새로고침해주세요.</div></div>';
+                if (!cached) $('main-content').innerHTML = '<div class="section"><div class="empty-state" style="color:#e0827e;">데이터를 불러오지 못했습니다. 잠시 후 새로고침해주세요.</div></div>';
             }
         }
         load();
