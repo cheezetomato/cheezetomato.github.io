@@ -1,149 +1,149 @@
 {
-  "generated_at": "2026-12-01T09:08+09:00",
+  "generated_at": "2026-12-01T13:10+09:00",
   "model": "gemini-4-hydrogen",
   "predictions": {
     "Op9tPi9gU0PrrV2DKO0o": {
       "rating": 4.0,
-      "reason": "시각적 체험과 몰입감이 뛰어난 SF를 선호하시는 편이라 <프로젝트 헤일메리>처럼 만족스럽게 보실 것 같습니다."
+      "reason": "프로젝트 헤일메리(4.0)처럼 우주 공간의 긴장감과 시각적 몰입감을 잘 살린 SF 작품이라 만족하실 것입니다."
     },
     "XqHSzHIChcb97ZZvZVD3": {
-      "rating": 4.5,
-      "reason": "<다크 나이트>나 <오디세이>처럼 웅장한 스케일과 치밀한 서사가 결합된 작품에 높은 점수를 주셨습니다."
+      "rating": 4.0,
+      "reason": "오디세이(4.5)나 다크 나이트(5.0)처럼 묵직한 서사와 압도적인 스케일을 갖춘 블록버스터를 선호하셔서 높은 점수가 예상됩니다."
     },
     "isxGCgWEcjyV31Vb73G0": {
       "rating": 4.0,
-      "reason": "<유전>과 <곡성>에서 기괴하고 강렬한 공포를 높이 평가하신 만큼 이 작품의 독창적인 연출도 잘 맞을 것입니다."
+      "reason": "유전(4.0)과 박쥐(4.5)에서처럼 기괴하고 강렬한 연출의 공포물을 높이 평가하시는 취향에 잘 맞습니다."
     },
     "kWo7MdFLFb3xW1W96G3c": {
       "rating": 3.5,
-      "reason": "<엑스맨> 시리즈에 대체로 3.0~3.5점을 주셨지만 전편보다 서사와 액션이 탄탄해 조금 더 높게 보실 듯합니다."
+      "reason": "엑스맨(3.0)보다 캐릭터 서사와 액션이 한층 보강되어 엑스맨: 퍼스트 클래스(3.5) 수준으로 무난하게 즐기실 듯합니다."
     },
     "uyqGKFi23BA9hbRu0vpU": {
-      "rating": 4.0,
-      "reason": "세계관 구축과 영상미가 뛰어나지만 도입부 성격이 강해 <배트맨 비긴즈>와 비슷한 만족도를 느끼실 것입니다."
+      "rating": 3.5,
+      "reason": "웅장한 세계관 구축은 인상적이지만 후속작을 위한 빌드업이 길어 인셉션(4.0)보다는 약간 낮은 점수를 주실 것 같습니다."
     },
     "wURA1JWWGAqoS1DLbji7": {
       "rating": 4.5,
-      "reason": "<다크 나이트>, <메멘토>, <오디세이> 등 크리스토퍼 놀란 감독의 작품에 꾸준히 최고 수준의 별점을 주셨습니다."
+      "reason": "메멘토(5.0)와 오디세이(4.5)를 연출한 크리스토퍼 놀란 감독의 장점이 SF 서사와 결합해 깊은 여운을 남길 것입니다."
     },
     "xkO8GeCbDV1Ab7tHNv1a": {
       "rating": 4.0,
-      "reason": "<프로젝트 헤일메리>에 4.0점을 주신 것처럼 우주 생존 서사를 유쾌하고 탄탄하게 풀어낸 점이 취향에 맞을 것입니다."
+      "reason": "같은 원작자의 소설을 바탕으로 한 프로젝트 헤일메리(4.0)를 재미있게 보신 만큼 유쾌한 생존 서사도 잘 맞을 것입니다."
     },
     "yolQ5RiVB68Fa7dtbTF7": {
       "rating": 4.0,
-      "reason": "<퍼펙트 블루>와 <파프리카> 등 콘 사토시 감독의 애니메이션에 꾸준히 3.5~4.0점의 호평을 남기셨습니다."
+      "reason": "퍼펙트 블루(4.0)와 파프리카(3.5)를 통해 콘 사토시 감독 특유의 환상과 현실을 넘나드는 연출을 즐기셨기에 추천합니다."
     }
   },
   "recommendations": [
     {
       "media_type": "movie",
-      "poster_path": "/5RS3zovYbHdpZqLqyEOr24qWKwf.jpg",
-      "rating": 4.5,
-      "reason": "<밀양>, <오아시스>, <가능한 사랑> 등 이창동 감독의 작품에 꾸준히 최고점을 주신 만큼 일상의 비극과 시적 정서를 다룬 이 영화도 깊게 와닿을 것입니다.",
-      "title": "Poetry",
-      "tmdb_id": 47909,
-      "year": 2010
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/izzk8dbmrLowcoGbFaebqJvzyXg.jpg",
-      "rating": 4.5,
-      "reason": "<파이트 클럽>에 5.0점을 주셨고 <살인의 추억> 같은 묵직한 범죄 스릴러를 선호하시므로 데이비드 핀처의 초기 걸작이 잘 어울립니다.",
-      "title": "세븐",
-      "tmdb_id": 807,
-      "year": 1995
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/pN3H35IXZb9Aiew4BWLiloWQe7q.jpg",
-      "rating": 4.5,
-      "reason": "<메멘토>와 <다크 나이트>를 5.0점으로 꼽으신 점을 보면 서사의 퍼즐을 정교하게 맞춰가는 놀란 감독의 이 작품도 만족하실 것입니다.",
-      "title": "프레스티지",
-      "tmdb_id": 1124,
-      "year": 2006
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/oVA4Rx01OUAYdLOiBNBPjaG7I7v.jpg",
-      "rating": 4.5,
-      "reason": "<노인을 위한 나라는 없다>의 서늘한 분위기와 <바스터즈: 거친 녀석들>의 서스펜스를 좋아하신다면 압도적인 긴장감을 선사하는 이 영화가 맞을 것입니다.",
-      "title": "시카리오: 암살자의 도시",
-      "tmdb_id": 273481,
-      "year": 2015
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/4j6AFF9Na494nJUMgMlR2tDKhTc.jpg",
-      "rating": 4.5,
-      "reason": "<올드보이>에서 충격적인 서사와 비극적 운명에 높은 점수를 주셨기에 묵직한 미스터리와 여운을 남기는 이 작품을 추천합니다.",
-      "title": "그을린 사랑",
-      "tmdb_id": 46738,
-      "year": 2010
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/M0mm1VGMZRa6eRzgoZmYW9zPd8.jpg",
-      "rating": 4.5,
-      "reason": "<화양연화>와 <아가씨>처럼 시선과 감정의 결을 섬세하게 담아낸 로맨스를 높게 평가하시는 취향에 부합합니다.",
-      "title": "타오르는 여인의 초상",
-      "tmdb_id": 531428,
-      "year": 2019
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/64fpHUJY7HIEPoObN9dyylQHNZo.jpg",
-      "rating": 4.0,
-      "reason": "<중경삼림>과 <화양연화> 등 왕가위 감독 특유의 영상미와 어긋나는 사랑의 정서에 깊은 인상을 받으셨습니다.",
-      "title": "해피 투게더",
-      "tmdb_id": 18329,
-      "year": 1997
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/4xGGZ1jSZrALukTwKs1qOICz7n2.jpg",
-      "rating": 4.0,
-      "reason": "<세계의 주인>에 4.5점을 주신 것처럼 인물의 내면과 가족 간의 미묘한 감정을 담백하게 포착한 한국 독립영화가 잘 맞을 것입니다.",
-      "title": "Moving On",
-      "tmdb_id": 636360,
-      "year": 2020
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/5igEts2tRTgUd2gz0uuldAx0tcD.jpg",
-      "rating": 4.0,
-      "reason": "<봄날은 간다>와 <이터널 선샤인>처럼 지나간 인연과 시간의 흔적을 섬세하게 다룬 로맨스 드라마를 선호하십니다.",
-      "title": "패스트 라이브즈",
-      "tmdb_id": 666277,
-      "year": 2023
-    },
-    {
-      "media_type": "movie",
       "poster_path": "/u2c6wgkam9JJ5V4ML3l8EqIXCdF.jpg",
       "rating": 4.0,
-      "reason": "<유전>에서 아리 에스터 감독의 기괴한 오컬트 연출에 4.0점을 주셨으므로 백야의 공포를 다룬 이 작품도 흥미롭게 보실 것입니다.",
+      "reason": "유전(4.0)을 연출한 아리 에스터 감독의 작품으로, 백야의 밝은 분위기 속에서 기괴하고 불쾌한 공포를 정교하게 쌓아 올립니다.",
       "title": "미드소마",
       "tmdb_id": 530385,
       "year": 2019
     },
     {
       "media_type": "movie",
-      "poster_path": "/wVflplL5OMy8nD1Z7gM64lIRvwa.jpg",
-      "rating": 4.0,
-      "reason": "<아메리칸 사이코>와 <파이트 클럽>처럼 뒤틀린 현대인의 욕망과 광기를 날카롭게 파고드는 스릴러에 호응하실 듯합니다.",
-      "title": "나이트 크롤러",
-      "tmdb_id": 242582,
-      "year": 2014
+      "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+      "rating": 4.5,
+      "reason": "살인의 추억(4.5)과 마더(4.5)에서 보여주신 봉준호 감독의 날카로운 시선과 장르적 쾌감이 가장 완벽하게 어우러진 작품입니다.",
+      "title": "기생충",
+      "tmdb_id": 496243,
+      "year": 2019
     },
     {
       "media_type": "movie",
-      "poster_path": "/paPvmoLgUUQojsSdAZmf7dwkKGT.jpg",
+      "poster_path": "/izzk8dbmrLowcoGbFaebqJvzyXg.jpg",
+      "rating": 4.5,
+      "reason": "파이트 클럽(5.0)을 연출한 데이비드 핀처 감독의 치밀한 스릴러로, 어두운 분위기와 충격적인 결말이 강한 인상을 남깁니다.",
+      "title": "세븐",
+      "tmdb_id": 807,
+      "year": 1995
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/rREsWQodwtdGFjo9BYAP1smMrIG.jpg",
       "rating": 4.0,
-      "reason": "<유전>이나 <백룸>처럼 장르적 공포 안에 날카로운 사회적 메시지와 기발한 설정을 녹여낸 작품을 좋아하십니다.",
-      "title": "겟 아웃",
-      "tmdb_id": 419430,
-      "year": 2017
+      "reason": "살인의 추억(4.5)처럼 미제 사건을 집요하게 추적하는 과정의 긴장감과 인간의 집착을 밀도 있게 그려낸 수작입니다.",
+      "title": "조디악",
+      "tmdb_id": 1949,
+      "year": 2007
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/vTwkWi9PdUDSdqAq8prRudx2heK.jpg",
+      "rating": 4.5,
+      "reason": "화양연화(5.0)의 정서를 잇는 왕가위 감독의 작품으로, 화려한 미장센 속에서 잊지 못한 사랑의 잔상을 탐구합니다.",
+      "title": "2046",
+      "tmdb_id": 844,
+      "year": 2004
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/kO4KjUkQOfWSBw06Bdl7m6AlEP7.jpg",
+      "rating": 4.0,
+      "reason": "중경삼림(4.0)과 화양연화(5.0)에서 좋아하신 왕가위 감독 특유의 감각적인 영상미와 위태로운 사랑의 감정선이 돋보입니다.",
+      "title": "해피 투게더",
+      "tmdb_id": 18329,
+      "year": 1997
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/5RS3zovYbHdpZqLqyEOr24qWKwf.jpg",
+      "rating": 4.5,
+      "reason": "밀양(5.0)과 가능한 사랑(5.0)처럼 인간의 고통과 삶의 아이러니를 담담하면서도 묵직하게 응시하는 이창동 감독의 걸작입니다.",
+      "title": "시",
+      "tmdb_id": 47909,
+      "year": 2010
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/pN3H35IXZb9Aiew4BWLiloWQe7q.jpg",
+      "rating": 4.5,
+      "reason": "메멘토(5.0)를 좋아하신다면 두 마술사의 집착과 치밀한 서사 구조가 돋보이는 크리스토퍼 놀란 감독의 이 작품도 만족하실 것입니다.",
+      "title": "프레스티지",
+      "tmdb_id": 1124,
+      "year": 2006
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/3RmF67rohiTKfNOixinNveLsX2T.jpg",
+      "rating": 4.0,
+      "reason": "펄프 픽션(4.5)에서 인상 깊게 보신 쿠엔틴 타란티노 감독의 비선형적 전개와 생동감 넘치는 대사의 매력이 집약되어 있습니다.",
+      "title": "저수지의 개들",
+      "tmdb_id": 500,
+      "year": 1992
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/EO7XXbPhCFQ8ndCraIQj80hajY.jpg",
+      "rating": 4.0,
+      "reason": "타짜(5.0)를 연출한 최동훈 감독의 데뷔작으로, 촘촘한 사기극과 개성 넘치는 캐릭터들의 앙상블이 뛰어난 오락 영화입니다.",
+      "title": "범죄의 재구성",
+      "tmdb_id": 38002,
+      "year": 2004
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/l8OcqtnWUF3bbZJZLiX7sJ38PWF.jpg",
+      "rating": 4.0,
+      "reason": "봄날은 간다(4.5)와 8월의 크리스마스(4.0)에서 보여주신 허진호 감독의 섬세한 감정선과 절제된 멜로 연출이 잘 살아있습니다.",
+      "title": "외출",
+      "tmdb_id": 62569,
+      "year": 2005
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/yHEMUTIYZFHN3jjkKmTFrvhj64a.jpg",
+      "rating": 4.5,
+      "reason": "시간과 기억을 다루는 독창적인 SF 서사가 이터널 선샤인(5.0)이나 메멘토(5.0)에서 느끼신 지적 전율과 닿아 있습니다.",
+      "title": "컨택트",
+      "tmdb_id": 329865,
+      "year": 2016
     }
   ],
-  "source_hash": "169a059101334e510eb2cd9a8ca390923c91dad32d188066ff77791db9c74173"
+  "source_hash": "3594cff4f42e928bbc5e7a8c026da09ec67eb26dcb7386f0fe017b709303b940"
 }
