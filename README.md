@@ -13,9 +13,10 @@ Films는 맨 아래 Language에서 한국어, English, 日本語를 고를 수 �
 
 직접 본 영화의 별점과 한줄평, 다시 본 기록, 통계를 모아 둔 기록입니다.
 
+- 화면은 [`films/index.html`](films/index.html)(뼈대), [`films/style.css`](films/style.css)(스타일), [`films/app.js`](films/app.js)(동작) 세 파일로 나뉘어 있습니다. `style.css`나 `app.js`를 고치면 `index.html`에서 불러오는 주소 끝의 `?v=` 값을 바꿔야 방문자 브라우저에 옛 파일이 남지 않습니다.
 - 영화 정보와 포스터는 [TMDB](https://www.themoviedb.org/), OTT 정보는 [JustWatch](https://www.justwatch.com/kr)에서 가져옵니다.
-- 기록은 Firebase에 저장하고, 매주 월요일 GitHub Actions가 `backup` 브랜치에 백업합니다.
-- AI 취향 분석(Watchlist 예상 별점, Stats 연도별 리포트, 추천)은 매일 새벽 GitHub Actions([`ai.yml`](.github/workflows/ai.yml))가 Gemini로 만들어 `ai` 브랜치의 `ai.json`에 올리고, 사이트는 그 파일을 읽기만 합니다. 기록이 그대로면 Gemini를 부르지 않습니다.
+- 기록은 Firebase에 저장하고, 매주 월요일 GitHub Actions가 `backup` 브랜치에 백업합니다. 다시 방문하면 브라우저에 저장해 둔 지난 기록으로 바로 그리고 뒤에서 새 기록을 받습니다.
+- AI 기능(보고싶어요 예상 별점, 취향 저격 추천 12편)은 매일 새벽 GitHub Actions([`ai.yml`](.github/workflows/ai.yml))가 Gemini로 만들어 `ai` 브랜치의 `ai.json`에 올리고, 사이트는 그 파일을 읽기만 합니다. 기록이 그대로면 Gemini를 부르지 않습니다.
 
 ## Games.
 
