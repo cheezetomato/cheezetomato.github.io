@@ -976,3 +976,52 @@ a, button, select, input { -webkit-tap-highlight-color: transparent; touch-actio
 }
 @keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sheetIn { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+/* ===== 휴대폰 글자·버튼 크기 =====
+   PC용 크기(rem)를 그대로 쓰면 포스터 제목이 12px대로 작아짐.
+   폰에서는 읽는 글자 14px 이상, 보조 글자 12~13px 이상, 누르는 곳은 높이 40~44px 이상으로 맞춤 */
+@media (max-width: 760px) {
+    /* 포스터 아래 제목·별점 */
+    .card-caption-title { font-size: 14px; line-height: 1.32; }
+    .card-caption-rate { font-size: 13px; margin-top: 3px; }
+    .dir-film-title, .stack-panel .dir-film-title { font-size: 13.5px; }
+    .dir-film-rate { font-size: 12.5px; }
+    .stack-meta, .hl-label, .review-year { font-size: 13px; }
+    .section-title { font-size: 1.25rem; }
+    .hero-meta { font-size: 14px; }
+    .result-count { font-size: 13px; }
+
+    /* 섹션 오른쪽 '전체 보기': 글자는 키우고 누르는 영역은 넓게 */
+    .section-more { font-size: 14px; padding: 12px 0 12px 14px; margin: -12px 0; }
+
+    /* 위쪽 바·검색·필터·칩: 엄지로 누르기 편한 높이 */
+    header, header.scrolled { padding-top: calc(6px + env(safe-area-inset-top)); padding-bottom: 6px; }
+    .local-search-input, .local-search-input:focus { height: 40px; border-radius: 20px; }
+    .header-games { width: 40px; height: 40px; }
+    .secret-login-btn { height: 40px; padding: 0 14px; border-radius: 20px; font-size: 14px; }
+    .tool select { height: 40px; border-radius: 20px; font-size: 14px; }
+    .chip { min-height: 42px; font-size: 14px; }
+
+    /* 아래 탭바: 이름 글자 조금 크게 */
+    :root { --tabbar-h: 60px; }
+    .tab-bar a { font-size: 11px; gap: 4px; }
+    .tab-bar svg { width: 24px; height: 24px; }
+
+    /* 영화 상세 */
+    .detail-close-btn { width: 44px; height: 44px; font-size: 1.5rem; }
+    #detail-director { position: relative; }
+    #detail-director::after { content: ''; position: absolute; inset: -13px -6px; } /* 밑줄은 그대로, 누르는 영역만 넓게 */
+    .review-meta span, .diary-title small { font-size: 13px; }
+    .review-meta .st-full, .review-meta .st-empty { font-size: 13px; }
+    .detail-inner dt { font-size: 13px; }
+    .detail-memo-box { font-size: 16px; line-height: 1.75; }
+
+    /* 통계: 그래프 위 숫자·표 */
+    .pbar-n { font-size: 11.5px; }
+    .kpi-label, .stats-kpis .kpi-label, .chart-sub { font-size: 13px; }
+    .chart-table summary, .chart-table th, .chart-table td { font-size: 13.5px; }
+
+    /* 아래쪽 안내 링크: 줄 간격을 넓혀 잘못 눌리지 않게 */
+    .footer-link { padding: 10px 0; font-size: 14px; }
+    .lang-pick select { height: 40px; font-size: 14px; }
+}
