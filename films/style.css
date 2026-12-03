@@ -886,3 +886,93 @@ a.hl-card:hover .hl-value { color: var(--accent-light); }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ===== 휴대폰: 웹사이트 축소판이 아니라 앱처럼 =====
+   - 메뉴는 화면 아래 탭바(엄지로 누르기 쉬운 자리), 위쪽은 로고·검색만 한 줄
+   - 영화 상세는 전체 화면, 기록·로그인 창은 아래에서 올라오는 시트 */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, select, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.tab-bar, .header-games { display: none; }
+
+@media (max-width: 760px) {
+    :root { --tabbar-h: 58px; }
+
+    /* 위쪽: 한 줄 */
+    header, header.scrolled { padding: calc(8px + env(safe-area-inset-top)) 14px 8px; }
+    .header-inner { flex-wrap: nowrap; gap: 10px; }
+    .main-nav { display: none !important; }
+    .logo { font-size: 1.28rem; }
+    .header-right { gap: 8px !important; }
+    .local-search-input, .local-search-input:focus { max-width: none; height: 36px; box-sizing: border-box; padding: 0 12px 0 34px; border-radius: 18px; font-size: 16px; /* 16px 미만이면 iOS가 화면을 확대함 */
+        background: rgba(255,255,255,0.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23948e83' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E") no-repeat 11px center / 16px; border-color: transparent; }
+    .local-search-input:focus { background-color: rgba(255,255,255,0.11); border-color: var(--accent-soft); }
+    .local-search-input::placeholder { font-size: 0.86rem; }
+    .header-games { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; color: var(--text-dim); border-radius: 50%; }
+    .header-games:active { background: rgba(255,255,255,0.08); }
+    .secret-login-btn { height: 36px; padding: 0 12px; border-radius: 18px; font-size: 0.78rem; }
+    main { padding-top: calc(60px + env(safe-area-inset-top)); }
+    main.is-home { padding-top: 0; }
+
+    /* 아래쪽 탭바 */
+    .tab-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; background: rgba(13, 13, 16, 0.94); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); border-top: 1px solid var(--border-soft); }
+    .tab-bar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--text-mute); font-size: 0.66rem; font-weight: 600; letter-spacing: -0.2px; }
+    .tab-bar a:hover { color: var(--text-mute); }
+    .tab-bar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.15s ease; }
+    .tab-bar a:active svg { transform: scale(0.88); }
+    .tab-bar a.active { color: var(--text); }
+    .tab-bar a.active svg { stroke: var(--accent-light); fill: rgba(123, 127, 212, 0.22); }
+    body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+    /* 검색 중 키보드가 올라오면 탭바는 숨김 */
+    body:has(.local-search-input:focus) .tab-bar { display: none; }
+    #toast { bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom)); }
+
+    /* 홈 대표 영화: 화면을 반 넘게 비워 두지 않게 */
+    .hero-slider-wrapper { height: 58vh; min-height: 430px; max-height: 560px; }
+    .hero-slide { padding-bottom: 50px; }
+    .hero-poster-img { width: 112px; border-radius: 6px; }
+    .hero-dots { bottom: 14px; }
+
+    /* 섹션: 페이지 넘김 숫자(1 / 10)는 손으로 넘기는 화면에선 필요 없음 */
+    .section { padding: 14px 16px; }
+    .section-header { border-bottom: none; padding-bottom: 0; align-items: center; }
+    .carousel-indicator { display: none !important; }
+    .section-more { font-size: 0.78rem; color: var(--accent-light); }
+    .movie-grid { padding: 10px 16px !important; gap: 10px; }
+    .carousel-viewport { margin: 0 -16px; width: auto; scroll-padding-left: 16px; }
+    .movie-grid .movie-card { scroll-margin-left: 16px; }
+    .movie-card { flex-basis: 112px; }
+    .card-caption { margin-top: 6px; }
+
+    /* 목록 위 필터: 큰 칸 세 개 대신 한 줄짜리 알약 버튼 */
+    .page-title { font-size: 1.45rem; margin-top: 6px; }
+    .toolbar { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 0 -16px 4px; padding: 2px 16px 4px; scrollbar-width: none; }
+    .toolbar::-webkit-scrollbar { display: none; }
+    .tool { flex: 0 0 auto !important; min-width: 0; max-width: none; position: relative; }
+    .tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .tool select { -webkit-appearance: none; appearance: none; height: 34px; padding: 0 30px 0 14px; border-radius: 17px; font-size: 0.84rem; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23948e83' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 11px center / 11px; border-color: var(--border); color: var(--text); }
+    .tool-reset { flex: 0 0 auto; padding: 8px 4px; align-self: center; }
+    .result-count { margin-top: 8px; font-size: 0.8rem; }
+    .movie-grid-wrap { gap: 14px 8px; padding-top: 12px; }
+
+    /* 영화 상세: 카드 팝업이 아니라 전체 화면 */
+    #detail-modal { align-items: stretch; background: var(--surface); backdrop-filter: none; }
+    #detail-modal .modal-content.large { width: 100%; max-width: none; max-height: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; overscroll-behavior: contain; padding-bottom: env(safe-area-inset-bottom); animation: sheetIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .detail-close-btn { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: 14px; width: 36px; height: 36px; }
+    .detail-close-btn:hover { transform: none; }
+    .detail-banner { height: calc(210px + env(safe-area-inset-top)); }
+    .detail-inner { padding: 0 18px 32px; }
+
+    /* 기록·로그인·다시 본 기록 창: 아래에서 올라오는 시트 */
+    #login-modal, #movie-modal, #rewatch-modal { align-items: flex-end; }
+    #login-modal .modal-content, #movie-modal .modal-content, #rewatch-modal .modal-content { width: 100%; max-width: none !important; max-height: 92vh; box-sizing: border-box; border-radius: 18px 18px 0 0; border-width: 1px 0 0; padding: 26px 18px calc(18px + env(safe-area-inset-bottom)); animation: sheetUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    #login-modal .modal-content::before, #movie-modal .modal-content::before, #rewatch-modal .modal-content::before { content: ''; display: block; width: 38px; height: 4px; border-radius: 2px; background: var(--border); margin: -14px auto 16px; }
+    .modal-content input, .modal-content select, .modal-content textarea { font-size: 16px; }
+    #movie-modal div[style*="display: flex"]:has(> .log-only) { flex-wrap: wrap; }
+    #movie-modal div[style*="display: flex"] > .log-only { flex: 1 1 100% !important; }
+    .modal-actions .btn-save, .modal-actions .btn-cancel { flex: 1; }
+
+    /* 아래쪽 안내: 간단하게 */
+    .site-footer { padding: 32px 16px 20px; font-size: 0.82rem; }
+}
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sheetIn { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }

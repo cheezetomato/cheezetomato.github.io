@@ -16,7 +16,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2309090b'/%3E%3Cpath d='M10 7h13v4h-8.500v4H21v4h-6.500v6H10z' fill='%23ede8df'/%3E%3Ccircle cx='24' cy='23' r='2.500' fill='%237b7fd4'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=20261201">
+    <link rel="stylesheet" href="style.css?v=20261203">
 </head>
 <script src="../shared/i18n.js"></script>
 <body>
@@ -35,7 +35,8 @@
             </div>
 
             <div class="header-right">
-                <input type="search" class="local-search-input" id="local-search-input" placeholder="영화, 감독, 배우 검색" aria-label="내 영화 검색" autocomplete="off">
+                <input type="search" class="local-search-input" id="local-search-input" placeholder="영화, 감독, 배우 검색" aria-label="내 영화 검색" autocomplete="off" enterkeyhint="search">
+                <a class="header-games" href="../games/" aria-label="게임"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M7.5 10v4M5.5 12h4"/><circle cx="15.5" cy="11" r=".9" fill="currentColor" stroke="none"/><circle cx="17.8" cy="13.2" r=".9" fill="currentColor" stroke="none"/></svg></a>
                 <div class="user-menu no-dropdown" id="user-menu">
                     <button type="button" class="user-name" id="nav-user-name" style="background:none;border:none;font-family:inherit;" hidden></button>
                     <div class="dropdown-content">
@@ -52,6 +53,16 @@
             </div>
         </div>
     </header>
+    <script>if (matchMedia('(max-width: 760px)').matches) document.getElementById('local-search-input').placeholder = '영화, 감독, 배우';</script>
+
+    <!-- 휴대폰에서만 보이는 아래쪽 탭 메뉴 -->
+    <nav class="tab-bar" id="tab-bar" aria-label="영화 메뉴">
+        <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg><span>홈</span></a>
+        <a href="#/all" data-nav="all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>전체</span></a>
+        <a href="#/rating" data-nav="rating"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>평점</span></a>
+        <a href="#/watchlist" data-nav="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></svg><span>보고싶어요</span></a>
+        <a href="#/stats" data-nav="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16M6.5 17V11M12 17V5.5M17.5 17v-8"/></svg><span>통계</span></a>
+    </nav>
 
     <main id="main-content"></main>
 

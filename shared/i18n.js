@@ -28,7 +28,7 @@
     ['맨 위로', 'Back to top', 'トップへ'], ['만든 사람', 'Made by', '制作'], ['소스 코드', 'Source code', 'ソースコード'],
     ['데이터 출처', 'Data', 'データ提供'], ['바로가기', 'Links', 'リンク'], ['영화 기록장', 'Film diary', '映画の記録'],
     ['사이트 메뉴', 'Site menu', 'サイトメニュー'], ['영화 메뉴', 'Film menu', '映画メニュー'], ['영화 갤러리 첫 화면', 'Films home', 'Films ホーム'],
-    ['내 영화 검색', 'Search my films', '映画を検索'], ['영화, 감독, 배우 검색', 'Search films, directors, cast', '映画・監督・俳優を検索'],
+    ['내 영화 검색', 'Search my films', '映画を検索'], ['영화, 감독, 배우 검색', 'Search films, directors, cast', '映画・監督・俳優を検索'], ['영화, 감독, 배우', 'Films, directors, cast', '映画・監督・俳優'],
     ['날짜 미상', 'Unknown date', '日付不明'], ['제목 없음', 'Untitled', 'タイトルなし'], ['기록이 없습니다.', 'No records.', '記録がありません。'],
     ['Films. | 나의 영화 기록', 'Films. | My film diary', 'Films. | 私の映画記録'],
     // 국가, 장르
@@ -39,7 +39,7 @@
     ['데이터 정리', 'Clean up data', 'データを整理'],
     // 첫 화면
     ['최근 본 영화', 'Recently watched', '最近観た映画'], ['최근 리뷰', 'Recent reviews', '最近のレビュー'], ['만점 5.0', 'Perfect 5.0', '満点 5.0'],
-    ['보고싶어요', 'Watchlist', '観たい'], ['관람 일기', 'Diary', 'ダイアリー'], ['자주 본 감독', 'My directors', 'よく観る監督'],
+    ['보고싶어요', 'Watchlist', '観たい'], ['홈', 'Home', 'ホーム'], ['관람 일기', 'Diary', 'ダイアリー'], ['자주 본 감독', 'My directors', 'よく観る監督'],
     ['전체 영화', 'All films', 'すべての映画'], ['평점별', 'By rating', '評価別'], ['통계', 'Stats', '統計'], ['게임', 'Games', 'ゲーム'], ['소개', 'About', 'について'],
     ['Recently watched', 'Recently watched', '最近観た映画'], ['Recent reviews', 'Recent reviews', '最近のレビュー'],
     ['Perfect 5.0', 'Perfect 5.0', '満点 5.0'], ['Watchlist', 'Watchlist', '観たい映画'], ['Diary', 'Diary', 'ダイアリー'],
