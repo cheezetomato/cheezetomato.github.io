@@ -21,6 +21,8 @@ const COLLECTION = 'myMoviesGallery';
 const ADMIN_UID = 'LjObLa6943Q1xyyVthX2aFA1zRQ2';
 const IMG = 'https://image.tmdb.org/t/p/';
 const pageSize = () => (matchMedia('(max-width: 768px)').matches ? 30 : 28);
+// 터치 화면(폰): 흐리게 쓰는 배경 그림은 작은 크기로 받아 메모리를 아낌
+const TOUCH = matchMedia('(hover: none)').matches || matchMedia('(max-width: 760px)').matches;
 const NO_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='300' height='450'><rect width='100%' height='100%' fill='#1e1e23'/><text x='50%' y='50%' fill='#625d55' font-family='sans-serif' font-size='22' text-anchor='middle'>No Poster</text></svg>");
 
 let docs = [];
@@ -133,7 +135,10 @@ function carouselHTML(id, title, desc, list, more, render = m => cardHTML(m)) {
     </section>`;
 }
 
+let carouselObservers = [];
 function initCarousels() {
+    carouselObservers.forEach(o => o.disconnect());
+    carouselObservers = [];
     document.querySelectorAll('[data-view]').forEach(view => {
         const id = view.dataset.view;
         const ind = document.querySelector(`[data-ind="${id}"]`);
@@ -149,7 +154,9 @@ function initCarousels() {
             ind.textContent = `${page} / ${pages}`;
         };
         view.addEventListener('scroll', update, { passive: true });
-        new ResizeObserver(update).observe(view);
+        const ro = new ResizeObserver(update);
+        ro.observe(view);
+        carouselObservers.push(ro);
         update();
     });
 }
@@ -224,7 +231,7 @@ function heroHTML(list) {
     heroTotal = list.length; heroIndex = 0;
     if (!list.length) return '';
     const slides = list.map(m => `<div class="hero-slide">
-        <div class="hero-bg" style="background-image:url('${esc(poster(m.poster_path, 'w500'))}')"></div>
+        <div class="hero-bg" style="background-image:url('${esc(poster(m.poster_path, TOUCH ? 'w185' : 'w500'))}')"></div>
         <div class="hero-overlay"></div>
         <a class="hero-content" href="#/film/${enc(m.id)}">
             <img src="${esc(poster(m.poster_path))}" class="hero-poster-img" alt="">
@@ -754,7 +761,7 @@ function showDetail(id) {
     const views = viewingsOf(m);
     $('detail-img').src = poster(m.poster_path);
     $('detail-img').alt = `${m.title} 포스터`;
-    $('detail-banner').style.backgroundImage = m.poster_path ? `url('${poster(m.poster_path, 'w780')}')` : 'none';
+    $('detail-banner').style.backgroundImage = m.poster_path ? `url('${poster(m.poster_path, TOUCH ? 'w500' : 'w780')}')` : 'none';
     $('detail-title').textContent = m.title || '제목 없음';
     $('detail-year').textContent = m.year || '-';
     const dirs = directorsOf(m);
