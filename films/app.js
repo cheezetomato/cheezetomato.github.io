@@ -178,11 +178,43 @@ function hashOf(base, params = {}) {
     const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null)).toString();
     return `#/${base}${qs ? `?${qs}` : ''}`;
 }
+/* ---------- 휴대폰 전용 모양 ----------
+   PC 화면을 줄이는 대신, 폰에서는 목록을 '포스터 + 큰 제목 + 정보' 줄로 보여 준다 (포스터 보기로 바꿀 수 있음) */
+const PHONE_MQ = matchMedia('(max-width: 760px)');
+const isPhone = () => PHONE_MQ.matches;
+const LIST_KEY = 'films-phone-view';
+let phoneList = (() => { try { return localStorage.getItem(LIST_KEY) !== 'grid'; } catch (e) { return true; } })();
+const dotDate = d => String(d || '').replace(/-/g, '.');
+function rowHTML(m, opts = {}) {
+    const wish = isWatchlist(m);
+    const pred = wish ? predOf(m) : null;
+    const times = viewingsOf(m).length;
+    const last = lastWatched(m);
+    const memo = cleanMemo(m.memo);
+    const meta = [m.year, m.region, directorsOf(m)[0]].filter(Boolean).join(' · ');
+    const rate = wish ? (pred ? `<span class="m-row-star predict">예상 ★ ${fmt(pred.rating)}</span>` : '') : `<span class="m-row-star">★ ${fmt(m.rating)}</span>`;
+    const when = wish ? (m.addedDate ? `${dotDate(m.addedDate)} 담음` : '') : last ? `${dotDate(last)} 관람${times > 1 ? ` · ${times}회` : ''}` : '';
+    const extra = opts.hint ? `<div class="m-row-hint">${esc(opts.hint)}</div>` : !wish && memo ? `<p class="m-row-memo">${esc(memo)}</p>` : '';
+    return `<a class="m-row" href="#/film/${enc(m.id)}"><img class="m-row-poster" src="${esc(poster(m.poster_path, 'w185'))}" alt="" loading="lazy">
+        <div class="m-row-body"><div class="m-row-title">${esc(m.title || '제목 없음')}</div>${meta ? `<div class="m-row-meta">${esc(meta)}</div>` : ''}
+        ${rate || when ? `<div class="m-row-rate">${rate}${when ? `<span class="m-row-when">${esc(when)}</span>` : ''}</div>` : ''}${extra}
+        ${wish && m.tmdb_id ? `<span class="m-row-ott" data-ott-card="${esc(m.id)}"></span>` : ''}</div></a>`;
+}
+const ICON_LIST = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="5" height="7" rx="1"/><rect x="3.5" y="13" width="5" height="7" rx="1"/><path d="M11.5 6h9M11.5 9h6M11.5 15h9M11.5 18h6"/></svg>';
+const ICON_GRID = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>';
+const listHead = (left = '') => isPhone()
+    ? `<div class="list-head">${left}<div class="m-view-toggle" role="group" aria-label="보기 방식"><button type="button" data-list-mode="list" aria-pressed="${phoneList}" aria-label="목록으로 보기">${ICON_LIST}</button><button type="button" data-list-mode="grid" aria-pressed="${!phoneList}" aria-label="포스터로 보기">${ICON_GRID}</button></div></div>`
+    : left;
+function filmsBlock(items, hintOf) {
+    const hint = m => (hintOf ? hintOf(m) : '');
+    if (isPhone() && phoneList) return `<div class="m-list">${items.map(m => rowHTML(m, { hint: hint(m) })).join('')}</div>`;
+    return `<div class="movie-grid-wrap">${items.map(m => cardHTML(m, { hint: hint(m) })).join('')}</div>`;
+}
 function pagedGrid(base, params, list, hintOf) {
     const totalPages = Math.max(1, Math.ceil(list.length / pageSize()));
     const page = Math.min(totalPages, Math.max(1, parseInt(params.p, 10) || 1));
     const items = list.slice((page - 1) * pageSize(), page * pageSize());
-    return `<div class="movie-grid-wrap">${items.map(m => cardHTML(m, { hint: hintOf ? hintOf(m) : '' })).join('')}</div>${pagerHTML(base, params, page, totalPages)}`;
+    return `${filmsBlock(items, hintOf)}${pagerHTML(base, params, page, totalPages)}`;
 }
 const pageHead = (title, desc) => `<h1 class="page-title">${title}</h1>${desc ? `<p class="page-desc">${esc(desc)}</p>` : ''}`;
 const section = html => `<section class="section view-section">${html}</section>`;
@@ -367,7 +399,7 @@ function viewAll(r) {
         ${selectHTML('region', '국가', p.region, [['', '전체 국가'], ...regions])}
         ${active ? '<a class="tool-reset" href="#/all">초기화</a>' : ''}
     </div>`;
-    return section(`${pageHead('전체 영화')}${toolbar}<p class="result-count">총 ${list.length}편</p>${list.length ? pagedGrid('all', p, list) : '<div class="empty-state">조건에 맞는 영화가 없습니다.</div>'}`);
+    return section(`${pageHead('전체 영화')}${toolbar}${listHead(`<p class="result-count">총 ${list.length}편</p>`)}${list.length ? pagedGrid('all', p, list) : '<div class="empty-state">조건에 맞는 영화가 없습니다.</div>'}`);
 }
 /* ---------- 화면: 평점 ---------- */
 function viewRating(r) {
@@ -379,7 +411,7 @@ function viewRating(r) {
         return `<a class="chip ${on ? 'active' : ''}" href="${esc(hashOf('rating', on ? {} : { r: k }))}"${on ? ' aria-current="true"' : ''}>★ ${k} <span class="chip-n">${l.length}편</span></a>`;
     }).join('');
     const head = pageHead('평점별');
-    if (selected) return section(`${head}<div class="rating-filter">${chips}</div>${pagedGrid('rating', { r: selected[0], p: r.params.p }, selected[1])}`);
+    if (selected) return section(`${head}<div class="rating-filter">${chips}</div>${listHead()}${pagedGrid('rating', { r: selected[0], p: r.params.p }, selected[1])}`);
     return section(`${head}<div class="rating-filter">${chips}</div>`)
         + groups.map(([k, l], i) => carouselHTML(`rating-${i}`, `★ ${k} <span style="font-size:0.85rem;color:var(--text-dim);font-weight:normal;margin-left:4px;">${l.length}편</span>`, null, l, hashOf('rating', { r: k }))).join('');
 }
@@ -409,7 +441,7 @@ function viewSearch(r) {
     const wish = q ? run(wishes()) : [];
     const head = pageHead(`'${raw}' 검색 결과`, `${list.length + wish.length}편`);
     if (!list.length && !wish.length) return section(`${head}<div class="empty-state">찾는 영화가 없습니다.<br>제목, 감독, 배우, 장르로 검색해 보세요.</div>`);
-    return section(`${head}${list.length ? pagedGrid(`search/${enc(raw)}`, r.params, list, m => hints.get(m.id)) : ''}${wish.length ? `<h2 class="sub-title">보고 싶은 영화</h2><div class="movie-grid-wrap">${wish.map(m => cardHTML(m, { hint: hints.get(m.id) })).join('')}</div>` : ''}`);
+    return section(`${head}${listHead()}${list.length ? pagedGrid(`search/${enc(raw)}`, r.params, list, m => hints.get(m.id)) : ''}${wish.length ? `<h2 class="sub-title">보고 싶은 영화</h2>${filmsBlock(wish, m => hints.get(m.id))}` : ''}`);
 }
 
 /* ---------- 화면: 감독 ---------- */
@@ -426,7 +458,7 @@ function viewDirector(r) {
             <div class="kpi"><div class="kpi-label">5.0 작품</div><div class="kpi-value">${fives}<small>편</small></div></div>
             <div class="kpi"><div class="kpi-label">작품 연도</div><div class="kpi-value" style="font-size:1.15rem;padding-top:7px;">${years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '-'}</div></div>
         </div>
-        <h2 class="sub-title">평점순 작품</h2><div class="movie-grid-wrap">${d.list.map(m => cardHTML(m)).join('')}</div>`);
+        <h2 class="sub-title">평점순 작품</h2>${listHead()}${filmsBlock(d.list)}`);
 }
 
 /* ---------- 화면: 통계 ---------- */
@@ -457,6 +489,21 @@ function posterBars(title, cols) {
             ${c.items.map(e => `<a class="pslice" href="#/film/${enc(e.m.id)}" style="background-image:url('${esc(poster(e.m.poster_path, 'w154'))}')" data-tip="${esc(`${e.m.title}  ★ ${fmt(e.v.rating)}  ${e.v.date}`)}" aria-label="${esc(e.m.title)}"></a>`).join('')}
         </div>`).join('')}</div>
         <div class="bar-axis"></div><div class="bars-x">${cols.map(c => `<span>${esc(c.label)}</span>`).join('')}</div>${tableOf(title, '기간', rows)}</div>`;
+}
+/* 폰용 월별 관람: 12개 막대 중 하나를 누르면 아래에 그 달 영화가 나온다 */
+let statMonths = [];
+const monthFilmsHTML = c => `<div class="m-month-head"><b>${esc(c.tip)}</b><span>${c.items.length}편</span></div>${c.items.length
+    ? `<div class="dir-strip m-month-strip">${[...c.items].reverse().map(e => `<a class="dir-film" href="#/film/${enc(e.m.id)}"><img src="${esc(poster(e.m.poster_path, 'w185'))}" alt="" loading="lazy"><span class="dir-film-title">${esc(e.m.title)}</span><div class="dir-film-rate">★ ${fmt(e.v.rating)} · ${+e.v.date.slice(8)}일</div></a>`).join('')}</div>`
+    : '<p class="chart-sub">이 달에 본 영화가 없습니다.</p>'}`;
+function monthPickerHTML(title, cols) {
+    statMonths = cols;
+    const max = Math.max(1, ...cols.map(c => c.items.length));
+    let pick = -1;
+    cols.forEach((c, i) => { if (c.items.length) pick = i; });
+    if (pick < 0) pick = 0;
+    return `<div class="chart-card wide m-months"><h3 class="chart-title">${esc(title)}</h3><p class="chart-sub">막대를 누르면 그 달에 본 영화가 나와요</p>
+        <div class="m-mbars">${cols.map((c, i) => `<button type="button" class="m-mbar${i === pick ? ' on' : ''}" data-month="${i}" aria-pressed="${i === pick}" aria-label="${esc(`${c.tip} ${c.items.length}편`)}"><span class="m-mbar-n">${c.items.length || ''}</span><span class="m-mbar-track"><span class="m-mbar-fill" style="height:${(c.items.length / max) * 100}%"></span></span><span class="m-mbar-x">${i + 1}월</span></button>`).join('')}</div>
+        <div class="m-month-films" id="m-month-films">${monthFilmsHTML(cols[pick])}</div></div>`;
 }
 const stackImgs = list => `<div class="stack">${list.slice(0, 5).map(m => `<img src="${esc(poster(m.poster_path, 'w185'))}" alt="" loading="lazy">`).join('')}</div>`;
 function viewStats(r) {
@@ -502,7 +549,7 @@ function viewStats(r) {
                 <div class="kpi"><div class="kpi-label">5.0</div><div class="kpi-value">${fives}<small>번</small></div></div>
                 <div class="kpi"><div class="kpi-label">재관람</div><div class="kpi-value">${rewatchCount}<small>번</small></div></div>
             </div></div></div>
-        <div class="chart-grid">${posterBars('월별 관람', periods)}</div>
+        <div class="chart-grid">${isPhone() ? monthPickerHTML('월별 관람', periods) : posterBars('월별 관람', periods)}</div>
         <div class="hl-best"><h3 class="chart-title">${bestScore === 5 ? '★ 5.0을 준 영화' : `가장 높게 준 평점 ★ ${fmt(bestScore)}`} <span>${bestFilms.length}편</span></h3>
             <div class="dir-strip">${bestFilms.map(e => `<a class="dir-film" href="#/film/${enc(e.m.id)}"><img src="${esc(poster(e.m.poster_path, 'w185'))}" alt="" loading="lazy"><span class="dir-film-title">${esc(e.m.title)}</span><div class="dir-film-rate">${esc(e.v.date)}</div></a>`).join('')}</div></div>
         <div class="hl-grid">
@@ -558,7 +605,7 @@ async function loadAi() {
 function viewWatchlist() {
     const list = wishes();
     const add = isAdmin ? '<button type="button" class="btn-save" data-action="add-watchlist" style="margin-bottom:8px;">+ 보고 싶은 영화 추가</button>' : '';
-    return section(`${pageHead('보고싶어요', `${list.length}편`)}${add}${list.length ? `<div class="movie-grid-wrap">${list.map(m => cardHTML(m)).join('')}</div>` : '<div class="empty-state">아직 담아둔 영화가 없습니다.</div>'}`) + aiRecsHTML();
+    return section(`${pageHead('보고싶어요', `${list.length}편`)}${add}${list.length ? `${listHead()}${filmsBlock(list)}` : '<div class="empty-state">아직 담아둔 영화가 없습니다.</div>'}`) + aiRecsHTML();
 }
 
 /* ---------- 라우팅 ---------- */
@@ -1369,6 +1416,19 @@ document.addEventListener('click', e => {
     if (del) { deleteRewatch(Number(del.dataset.delRewatch)); return; }
     const stackBtn = e.target.closest('[data-stack]');
     if (stackBtn) { const i = Number(stackBtn.dataset.stack); stackOpen = stackOpen === i ? -1 : i; $('my-dirs').innerHTML = dirsHTML(); return; }
+    const viewBtn = e.target.closest('[data-list-mode]');
+    if (viewBtn) {
+        phoneList = viewBtn.dataset.listMode !== 'grid';
+        try { localStorage.setItem(LIST_KEY, phoneList ? 'list' : 'grid'); } catch (err) {}
+        const y = scrollY; renderView(parseRoute()); scrollTo(0, y);
+        return;
+    }
+    const mBar = e.target.closest('[data-month]');
+    if (mBar && statMonths[mBar.dataset.month]) {
+        document.querySelectorAll('[data-month]').forEach(b => { const on = b === mBar; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        $('m-month-films').innerHTML = monthFilmsHTML(statMonths[mBar.dataset.month]);
+        return;
+    }
     const car = e.target.closest('[data-car]');
     if (car) { moveCarousel(car.dataset.car, Number(car.dataset.dir)); return; }
     const heroBtn = e.target.closest('[data-hero]');
@@ -1428,6 +1488,7 @@ document.addEventListener('mousemove', e => {
     tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, e.clientY - 38)}px`;
 });
 window.addEventListener('scroll', () => { $('main-header').classList.toggle('scrolled', window.scrollY > 60); tip.hidden = true; }, { passive: true });
+PHONE_MQ.addEventListener('change', () => { if (dataReady) renderView(parseRoute()); });
 matchMedia('(max-width: 800px)').addEventListener('change', () => { if ($('my-dirs')) $('my-dirs').innerHTML = dirsHTML(); });
 window.addEventListener('hashchange', onRoute);
 
