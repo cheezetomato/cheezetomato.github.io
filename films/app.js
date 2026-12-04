@@ -57,7 +57,15 @@ const today = () => { const t = new Date(); return `${t.getFullYear()}-${String(
 const poster = (p, size = 'w300_and_h450_bestv2') => p ? `${IMG}${size}${p}` : NO_POSTER;
 const avg = list => list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0;
 const enc = encodeURIComponent;
-const predOf = m => { const p = ai?.predictions?.[m.id]; return p && num(p.rating) > 0 ? p : null; };
+const recKey = r => `${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.tmdb_id}`;
+// 예상 별점: AI가 매긴 값이 없으면, 추천에서 담은 작품은 추천할 때 매긴 별점을 바로 쓴다
+const predOf = m => {
+    const p = ai?.predictions?.[m.id];
+    if (p && num(p.rating) > 0) return p;
+    if (!m.tmdb_id || !Array.isArray(ai?.recommendations)) return null;
+    const r = ai.recommendations.find(r => r && recKey(r) === recKey(m));
+    return r && num(r.rating) > 0 ? { rating: r.rating, reason: r.reason } : null;
+};
 
 const isWatchlist = m => m.status === 'watchlist';
 const films = () => docs.filter(m => !isWatchlist(m));
@@ -584,10 +592,20 @@ function aiRecHTML(r) {
         ${isAdmin ? `<button type="button" class="ai-rec-add" data-ai-add="${esc(r.title)}">담기</button>` : ''}
     </div>`;
 }
+const AI_SHOW = 12;
+// 날마다 다른 순서 (같은 날엔 그대로라 새로고침해도 줄이 흔들리지 않음)
+function dailyOrder(list) {
+    let seed = [...today()].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
+    const rand = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+}
 function aiRecsHTML() {
-    const key = r => `${r.media_type === 'tv' ? 'tv' : 'movie'}:${r.tmdb_id}`;
-    const known = new Set(docs.map(key));
-    const recs = (Array.isArray(ai?.recommendations) ? ai.recommendations : []).filter(r => r && r.tmdb_id && !known.has(key(r)));
+    // 모아 둔 추천(최대 30편)을 그날 순서로 섞고, 이미 담은 작품은 빼서 12편을 채운다 → 하나 담으면 다음 작품이 들어옴
+    const known = new Set(docs.filter(m => m.tmdb_id).map(recKey));
+    const pool = (Array.isArray(ai?.recommendations) ? ai.recommendations : []).filter(r => r && r.tmdb_id);
+    const recs = dailyOrder(pool).filter(r => !known.has(recKey(r))).slice(0, AI_SHOW);
     return carouselHTML('ai-recs', '취향 저격 추천 <span class="ai-badge">AI</span>', '아직 기록하지 않은 작품 중 AI가 고른 영화', recs, null, aiRecHTML);
 }
 function addFromAi(title) {

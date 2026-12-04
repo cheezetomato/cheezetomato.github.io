@@ -1,7 +1,10 @@
 """영화 기록을 Gemini에게 보내 Watchlist 예상 별점과 추천을 만들어 ai.json으로 저장합니다.
 
 - API 키는 GitHub Secrets(GEMINI_API_KEY)에서만 받습니다. 브라우저로는 키가 나가지 않습니다.
-- 기록이 지난번과 같으면 Gemini를 부르지 않습니다. 강제로 다시 만들려면 FORCE=1.
+- 본 영화 기록이 그대로면 추천은 다시 만들지 않습니다. 보고 싶은 영화만 늘었다면
+  빠진 예상 별점만 가볍게 따로 묻고, 추천에서 담은 작품은 추천 때 매긴 별점을 그대로 씁니다.
+  강제로 전부 다시 만들려면 FORCE=1.
+- 추천은 최대 30편을 모아 두고, 사이트는 그중 아직 담지 않은 12편을 보여 줍니다.
 - AI가 쓴 값은 여기서 형식과 범위를 다시 검사한 뒤에만 저장합니다.
 - 추천은 TMDB에서 실제로 찾은 작품만 남깁니다.
 
@@ -22,14 +25,14 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from backup_movies import fetch_all  # noqa: E402
 
-PROMPT_VERSION = 4
+PROMPT_VERSION = 5
 MODEL = os.environ.get("GEMINI_MODEL", "").strip() or "gemini-4-hydrogen"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # 사이트 화면 코드에도 들어 있는 공개 TMDB 키 (README의 '보안' 참고)
 TMDB_KEY = os.environ.get("TMDB_API_KEY", "").strip() or "e278ce0c0cebe5a0bc50bbb80474f592"
 FORCE = os.environ.get("FORCE", "").lower() in ("1", "true", "yes")
 KST = timezone(timedelta(hours=9))
-MAX_RECS = 12
+MAX_RECS = 30   # 모아 두는 추천 수 (화면에는 12편씩)
 
 SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '취향 분석'을 쓰는 영화 평론가다.
 입력 JSON에는 이 사람이 본 영화(회차별 날짜·별점·한줄평), 보고 싶은 영화 목록, 그리고 코드로 미리 계산한 연도별 사실(facts)이 있다.
@@ -40,7 +43,14 @@ SYSTEM = """너는 한 사람의 개인 영화 기록 사이트에 들어갈 '�
 - 한줄평에 쓴 표현과 별점 패턴을 근거로 삼는다. 근거 없는 성격 판단이나 사생활 추측은 하지 않는다.
 - 문장은 자연스러운 한국어 존댓말(~요/~습니다 중 하나로 통일), 과장된 칭찬 없이 담백하게.
 - predictions: watchlist의 모든 id에 대해 예상 별점과 이유(1~2문장, 120자 이내)를 쓴다. 이유에는 비슷하게 본 영화 제목을 들면 좋다.
-- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 18개. 너무 유명한 작품만 고르지 말고 취향에 맞는 덜 알려진 작품도 섞는다. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
+- recommendations: 이 사람이 아직 기록하지 않은(본 영화와 watchlist 어디에도 없는) 실제 영화나 시리즈 36개. 서로 겹치지 않게 감독·나라·시대를 고루 섞는다. 너무 유명한 작품만 고르지 말고 취향에 맞는 덜 알려진 작품도 섞는다. 제목은 한국 개봉 제목(title)과 원제(original_title), 개봉 연도를 정확히. 이유는 1~2문장.
+"""
+
+PREDICT_SYSTEM = """너는 한 사람의 영화 기록을 보고 아직 안 본 영화의 예상 별점을 매기는 영화 평론가다.
+입력 JSON에는 이 사람이 본 영화(회차별 날짜·별점·한줄평)와 예상 별점이 필요한 영화(targets)가 있다.
+별점은 0.5~5.0, 0.5 단위다. public_rating은 TMDB 사용자 평균을 5점 만점으로 바꾼 값이다(없으면 null).
+- predictions: targets의 모든 id에 대해 예상 별점과 이유(1~2문장, 120자 이내)를 쓴다. 이유에는 비슷하게 본 영화 제목을 들면 좋다.
+- 한줄평에 쓴 표현과 별점 패턴을 근거로 삼는다. 문장은 담백한 한국어 존댓말로 쓴다.
 """
 
 SCHEMA = {
@@ -57,6 +67,7 @@ SCHEMA = {
     },
     "required": ["predictions", "recommendations"],
 }
+PREDICT_SCHEMA = {"type": "OBJECT", "properties": {"predictions": SCHEMA["properties"]["predictions"]}, "required": ["predictions"]}
 
 
 # ---------- 기록 정리 ----------
@@ -101,6 +112,16 @@ def build_input(docs):
 def source_hash(data):
     raw = json.dumps({"v": PROMPT_VERSION, "model": MODEL, "data": data}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def watched_hash(data):
+    """본 영화 기록만으로 만든 해시. 이게 그대로면 추천은 다시 만들 필요가 없다."""
+    raw = json.dumps({"v": PROMPT_VERSION, "watched": data["watched"]}, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def tmdb_key(m):
+    return (m.get("media_type") or "movie", int(m["tmdb_id"])) if m.get("tmdb_id") else None
 
 
 # ---------- TMDB ----------
@@ -202,6 +223,10 @@ GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 BUSY = (429, 500, 502, 503, 504)   # 몰리거나 잠깐 막힌 상태: 기다렸다 다시 하거나 다른 모델로
 
 
+class GeminiBusy(Exception):
+    pass
+
+
 def gemini_request(method, path, body=None, timeout=60):
     req = urllib.request.Request(f"{GEMINI_BASE}/{path}", method=method,
                                  data=json.dumps(body).encode("utf-8") if body is not None else None,
@@ -240,17 +265,17 @@ def model_candidates():
     return ordered[:4]
 
 
-def ask_gemini(payload):
-    """(결과, 실제로 쓴 모델)을 돌려준다."""
+def ask_gemini(payload, system=SYSTEM, schema=SCHEMA):
+    """(결과, 실제로 쓴 모델)을 돌려준다. 모두 실패하면 GeminiBusy."""
     user = json.dumps(payload, ensure_ascii=False)
     last = None
     for model in model_candidates():
-        config = {"responseMimeType": "application/json", "responseSchema": SCHEMA, "temperature": 0.6,
+        config = {"responseMimeType": "application/json", "responseSchema": schema, "temperature": 0.6,
                   # 오래 생각하면 몇 분씩 걸린다. 분석 글에는 얕은 생각으로 충분하다.
                   "thinkingConfig": {"thinkingLevel": "low"}}
         attempt = 0
         while attempt < 2:
-            body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
+            body = {"systemInstruction": {"parts": [{"text": system}]},
                     "contents": [{"role": "user", "parts": [{"text": user}]}],
                     "generationConfig": config}
             started = time.time()
@@ -278,7 +303,7 @@ def ask_gemini(payload):
             print(f"  {last} ({attempt}/2)")
             if attempt < 2:
                 time.sleep(30)
-    sys.exit(f"모든 모델이 실패했습니다. 마지막 오류: {last}")
+    raise GeminiBusy(f"모든 모델이 실패했습니다. 마지막 오류: {last}")
 
 
 # ---------- AI 결과 검사 ----------
@@ -292,13 +317,16 @@ def star(v):
     return min(5.0, max(0.5, r))
 
 
-def validate(raw, data, known_tmdb):
-    wish_ids = {m["id"] for m in data["watchlist"]}
-
+def valid_predictions(raw, wish_ids):
     predictions = {}
     for p in raw.get("predictions") or []:
         if isinstance(p, dict) and p.get("id") in wish_ids and p["id"] not in predictions:
             predictions[p["id"]] = {"rating": star(p.get("rating")), "reason": text(p.get("reason"), 160)}
+    return predictions
+
+
+def validate(raw, data, known_tmdb):
+    predictions = valid_predictions(raw, {m["id"] for m in data["watchlist"]})
 
     recs, seen = [], set(known_tmdb)
     for r in raw.get("recommendations") or []:
@@ -325,12 +353,41 @@ def validate(raw, data, known_tmdb):
     return predictions, recs
 
 
+def item_for_ai(m, public):
+    return {**{k: m[k] for k in ("id", "title", "year", "director", "genre", "region", "media_type")},
+            "public_rating": public.get(m["id"])}
+
+
+def carry_predictions(old, data):
+    """지난 예상 별점 중 아직 보고 싶은 영화에 있는 것만 남기고, 추천에서 담은 작품은 추천 별점을 그대로 쓴다."""
+    wish = {m["id"]: m for m in data["watchlist"]}
+    preds = {k: v for k, v in (old.get("predictions") or {}).items() if k in wish}
+    recs = {(r.get("media_type") or "movie", int(r["tmdb_id"])): r for r in (old.get("recommendations") or []) if r.get("tmdb_id")}
+    for mid, m in wish.items():
+        r = recs.get(tmdb_key(m))
+        if mid not in preds and r and num(r.get("rating")) > 0:
+            preds[mid] = {"rating": star(r["rating"]), "reason": text(r.get("reason"), 160)}
+    return preds
+
+
+def save(path, out):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)
+        f.write("\n")
+
+
+def busy(e):
+    # Gemini가 잠깐 몰린 것뿐이라 실패로 끝내지 않는다 (3시간마다 다시 돌므로 실패 메일만 쌓인다)
+    print(f"::warning::{e} 3시간 뒤 다음 실행에서 다시 시도합니다.")
+
+
 def main(path):
     docs = fetch_all()
     if not docs:
         sys.exit("기록을 하나도 받지 못해 멈춥니다.")
     data = build_input(docs)
-    digest = source_hash(data)
+    digest, w_digest = source_hash(data), watched_hash(data)
 
     try:
         with open(path, encoding="utf-8") as f:
@@ -338,13 +395,38 @@ def main(path):
     except (OSError, ValueError):
         old = {}
     if old.get("source_hash") == digest and not FORCE:
-        if old.get("model") == MODEL:
+        if old.get("model") == MODEL or old.get("generated_at", "")[:10] == datetime.now(KST).date().isoformat():
             print("기록이 지난번과 같아서 새로 만들지 않습니다.")
             return
-        # 지난번엔 정한 모델이 막혀서 대신 다른 모델로 만들었다면, 기록이 그대로여도 다시 시도한다
+        # 지난번엔 정한 모델이 막혀서 다른 모델로 만들었다면, 하루에 한 번은 정한 모델로 다시 시도한다
         print(f"지난 결과는 {old.get('model')}로 만든 것이라 {MODEL}로 다시 만들어 봅니다.")
+        old = {**old, "watched_hash": None}
     if not GEMINI_KEY:
         sys.exit("GEMINI_API_KEY 시크릿이 없습니다. 저장소 Settings > Secrets and variables > Actions에 등록해 주세요.")
+
+    now = datetime.now(KST).isoformat(timespec="minutes")
+    carried = carry_predictions(old, data)
+    light = not FORCE and old.get("watched_hash") == w_digest and old.get("recommendations")
+
+    if light:
+        # 본 영화는 그대로이고 보고 싶은 영화만 바뀜: 추천은 두고 빠진 예상 별점만 채운다
+        missing = [m for m in data["watchlist"] if m["id"] not in carried]
+        print(f"본 영화 기록은 그대로입니다. 예상 별점이 없는 영화 {len(missing)}편만 채웁니다.")
+        out = {**old, "generated_at": now, "source_hash": digest, "predictions": carried}
+        if missing:
+            public = {m["id"]: public_rating(m) for m in data["watched"] + missing}
+            payload = {"watched": [{**item_for_ai(m, public), "viewings": m["viewings"]} for m in data["watched"]],
+                       "targets": [item_for_ai(m, public) for m in missing]}
+            try:
+                raw, _ = ask_gemini(payload, PREDICT_SYSTEM, PREDICT_SCHEMA)
+                carried.update(valid_predictions(raw, {m["id"] for m in missing}))
+            except GeminiBusy as e:
+                # 담아 둔 추천 별점은 먼저 저장하고, 나머지는 다음 실행(3시간 뒤)에 다시 시도한다
+                save(path, {**out, "source_hash": None})
+                return busy(e)
+        save(path, out)
+        print(f"예상 별점 {len(carried)}개 저장 (추천 {len(out.get('recommendations') or [])}개는 그대로)")
+        return
 
     print(f"본 영화 {len(data['watched'])}편, 보고 싶은 영화 {len(data['watchlist'])}편으로 분석합니다. 모델: {MODEL}")
     public = {m["id"]: public_rating(m) for m in data["watched"] + data["watchlist"]}
@@ -352,23 +434,22 @@ def main(path):
     payload = {
         "years": sorted(facts),
         "facts": facts,
-        "watched": [{**{k: m[k] for k in ("id", "title", "year", "director", "genre", "region", "media_type")},
-                     "public_rating": public.get(m["id"]), "viewings": m["viewings"]} for m in data["watched"]],
-        "watchlist": [{**{k: m[k] for k in ("id", "title", "year", "director", "genre", "region", "media_type")},
-                       "public_rating": public.get(m["id"])} for m in data["watchlist"]],
+        "watched": [{**item_for_ai(m, public), "viewings": m["viewings"]} for m in data["watched"]],
+        "watchlist": [item_for_ai(m, public) for m in data["watchlist"]],
     }
-    raw, used_model = ask_gemini(payload)
-    known = {(m["media_type"], int(m["tmdb_id"])) for m in data["watched"] + data["watchlist"] if m.get("tmdb_id")}
+    try:
+        raw, used_model = ask_gemini(payload)
+    except GeminiBusy as e:
+        if carried != (old.get("predictions") or {}):
+            save(path, {**old, "predictions": carried, "source_hash": None})
+        return busy(e)
+    known = {k for k in map(tmdb_key, data["watched"] + data["watchlist"]) if k}
     predictions, recs = validate(raw, data, known)
     if not predictions and not recs:
         sys.exit("AI 결과에서 쓸 수 있는 내용이 없어 저장하지 않습니다.")
 
-    out = {"generated_at": datetime.now(KST).isoformat(timespec="minutes"), "model": used_model,
-           "source_hash": digest, "predictions": predictions, "recommendations": recs}
-    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)
-        f.write("\n")
+    save(path, {"generated_at": now, "model": used_model, "source_hash": digest, "watched_hash": w_digest,
+                "predictions": {**carried, **predictions}, "recommendations": recs})
     print(f"예상 별점 {len(predictions)}개, 추천 {len(recs)}개 저장")
 
 
