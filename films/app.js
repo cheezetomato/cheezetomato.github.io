@@ -320,10 +320,10 @@ function diaryHTML() {
 const LANG = (window.I18N && window.I18N.lang) || 'ko';
 const L = o => o[LANG] ?? o.ko;
 const RATING_GUIDE = [
-    [5, { ko: '인생 영화. 언제든 다시 보고 싶은 작품', en: 'A favourite. I’d watch it again any time.', ja: '人生の一本。いつでもまた観たい作品' }],
-    [4.5, { ko: '거의 완벽했고 오래 기억에 남는 작품', en: 'Nearly perfect and hard to forget.', ja: 'ほぼ完璧で長く記憶に残る作品' }],
-    [4, { ko: '확실히 좋았고 추천할 만한 작품', en: 'Really good; I’d recommend it.', ja: '確かに良く、人に勧めたい作品' }],
-    [3.5, { ko: '좋았지만 아쉬운 부분이 있던 작품', en: 'Good, with a few weak spots.', ja: '良かったが惜しい点もあった作品' }],
+    [5, { ko: '인생 영화. 보고 나서도 장면 하나가 계속 떠오르는, 여운이 남는 작품', en: 'A favourite. One scene keeps replaying in my head long after.', ja: '人生の一本。観たあともある場面が頭の中で繰り返される、余韻の残る作品' }],
+    [4.5, { ko: '흠잡을 데가 거의 없지만, 여운까지 남지는 않은 작품', en: 'Close to flawless, though it didn’t quite stay with me.', ja: 'ほぼ非の打ちどころがないが、余韻までは残らなかった作品' }],
+    [4, { ko: '명작. 스토리와 연출 모두 만족했고, 누구에게나 추천할 수 있는 작품', en: 'A great film. Story and direction both landed; I’d recommend it to anyone.', ja: '名作。ストーリーも演出も満足で、誰にでも勧められる作品' }],
+    [3.5, { ko: '괜찮았지만 한 부분이 모자라 명작은 아닌 작품. 취향이 맞는 사람에게만 추천', en: 'Good, but one part fell short. I’d only recommend it to the right person.', ja: '良かったが一部が物足りず、名作とは言えない作品。好みが合う人にだけ勧めたい' }],
     [3, { ko: '무난하게 볼 만했던 작품', en: 'Fine to watch.', ja: '無難に楽しめた作品' }],
     [2.5, { ko: '기대보다 아쉬웠던 작품', en: 'Below what I hoped for.', ja: '期待より物足りなかった作品' }],
     [2, { ko: '다시 보지는 않을 것 같은 작품', en: 'Probably not watching it again.', ja: 'もう観ないと思う作品' }]
@@ -345,6 +345,23 @@ function viewAbout() {
                [L({ ko: '감독', en: 'Directors', ja: '監督' }), L({ ko: `${dirCount}명`, en: `${dirCount}`, ja: `${dirCount}人` })]],
         guide: L({ ko: '별점 기준', en: 'How I rate', ja: '星の基準' }),
         guideNote: L({ ko: '2.0 칸에는 2.0 이하를 모두 셉니다.', en: 'The 2.0 row counts everything rated 2.0 or lower.', ja: '2.0の欄には2.0以下をすべて数えます。' }),
+        why: L({ ko: '별점이 갈리는 지점', en: 'What decides a rating', ja: '星が分かれるところ' }),
+        whyList: L({
+            ko: ['4점이 명작의 기준선입니다. 스토리와 연출이 둘 다 일정 수준을 넘어야 하고, 하나라도 모자라면 3.5점입니다.',
+                 '좋은 부분이 아무리 커도 가장 약한 부분이 점수를 정합니다. 급하게 마무리된 결말은 별 하나를 깎습니다.',
+                 '4.5점까지는 얼마나 잘 만들었는지로, 5점은 보고 나서 무엇이 남았는지로 정합니다.',
+                 '공식대로 흘러가는 뻔한 플롯에는 박하고, 자기만의 철학과 신념을 가진 인물에게는 후합니다.',
+                 '별점은 보고 나서 바로 매깁니다. 시간이 지나 여운이 커진 영화는 다시 볼 때 별점에 반영합니다.'],
+            en: ['4 stars is the line for a great film. Story and direction both have to clear the bar; if either falls short, it’s 3.5.',
+                 'However strong the best parts are, the weakest part sets the score. A rushed ending costs a full star.',
+                 'Up to 4.5 is about how well it’s made. 5 is about what stays with me afterwards.',
+                 'I’m tough on formulaic plots and generous to characters with a philosophy or conviction of their own.',
+                 'I rate right after watching. If a film grows on me over time, the rewatch rating catches it.'],
+            ja: ['4点が名作の基準線です。ストーリーと演出の両方が一定の水準を超える必要があり、どちらかが足りなければ3.5点です。',
+                 '良いところがどれだけ大きくても、いちばん弱いところが点数を決めます。急ぎ足で終わる結末は星ひとつ分下がります。',
+                 '4.5点まではどれだけよく作られているかで、5点は観たあとに何が残ったかで決めます。',
+                 'お決まりの筋書きには厳しく、自分なりの哲学や信念を持つ人物には甘めです。',
+                 '星は観てすぐに付けます。時間が経って余韻が大きくなった映画は、観直したときの星に反映します。'] }),
         how: L({ ko: '기록하는 방법', en: 'How I log', ja: '記録のしかた' }),
         howList: L({
             ko: ['영화를 본 날짜를 기준으로 기록합니다.', '다시 본 영화는 회차마다 날짜, 별점, 한줄평을 따로 남깁니다. 대표 별점은 가장 최근 회차를 따릅니다.', '보고 싶은 영화는 <a href="#/watchlist">Watchlist</a>에 담아두고, 보고 나면 본 영화로 옮깁니다.', '한 해 기록은 <a href="#/stats">Stats</a>에서 월별, 평점별, 감독별로 볼 수 있습니다.'],
@@ -364,6 +381,8 @@ function viewAbout() {
         <h2 class="about-h">${T.guide}</h2>
         <ul class="guide">${RATING_GUIDE.map(([s, t]) => `<li><a href="${esc(hashOf('rating', { r: s.toFixed(1) }))}">${starsHTML(s)}<span class="guide-text">${esc(L(t))}</span><span class="guide-count">${unit(count(s))}</span></a></li>`).join('')}</ul>
         <p class="about-note">${T.guideNote}</p>
+        <h2 class="about-h">${T.why}</h2>
+        <ul class="about-list">${T.whyList.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <h2 class="about-h">${T.how}</h2>
         <ul class="about-list">${T.howList.map(x => `<li>${x}</li>`).join('')}</ul>
         <h2 class="about-h">${T.built}</h2>
