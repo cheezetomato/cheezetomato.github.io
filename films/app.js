@@ -320,10 +320,10 @@ function diaryHTML() {
 const LANG = (window.I18N && window.I18N.lang) || 'ko';
 const L = o => o[LANG] ?? o.ko;
 const RATING_GUIDE = [
-    [5, { ko: '인생 영화. 보고 나서도 장면 하나가 계속 떠오르는, 여운이 남는 작품', en: 'A favourite. One scene keeps replaying in my head long after.', ja: '人生の一本。観たあともある場面が頭の中で繰り返される、余韻の残る作品' }],
-    [4.5, { ko: '흠잡을 데가 거의 없지만, 여운까지 남지는 않은 작품', en: 'Close to flawless, though it didn’t quite stay with me.', ja: 'ほぼ非の打ちどころがないが、余韻までは残らなかった作品' }],
-    [4, { ko: '명작. 스토리와 연출 모두 만족했고, 누구에게나 추천할 수 있는 작품', en: 'A great film. Story and direction both landed; I’d recommend it to anyone.', ja: '名作。ストーリーも演出も満足で、誰にでも勧められる作品' }],
-    [3.5, { ko: '괜찮았지만 한 부분이 모자라 명작은 아닌 작품. 취향이 맞는 사람에게만 추천', en: 'Good, but one part fell short. I’d only recommend it to the right person.', ja: '良かったが一部が物足りず、名作とは言えない作品。好みが合う人にだけ勧めたい' }],
+    [5, { ko: '인생 영화. 여운이 남는 작품', en: 'A favourite. It stays with me.', ja: '人生の一本。余韻が残る作品' }],
+    [4.5, { ko: '거의 완벽했지만 여운까진 아닌 작품', en: 'Near-flawless, but it didn’t linger.', ja: 'ほぼ完璧だが、余韻までは残らなかった作品' }],
+    [4, { ko: '명작. 누구에게나 추천할 작품', en: 'A great film. I’d recommend it to anyone.', ja: '名作。誰にでも勧めたい作品' }],
+    [3.5, { ko: '괜찮지만 한 끗이 모자란 작품', en: 'Good, but one thing fell short.', ja: '良いが、あと一歩足りない作品' }],
     [3, { ko: '무난하게 볼 만했던 작품', en: 'Fine to watch.', ja: '無難に楽しめた作品' }],
     [2.5, { ko: '기대보다 아쉬웠던 작품', en: 'Below what I hoped for.', ja: '期待より物足りなかった作品' }],
     [2, { ko: '다시 보지는 않을 것 같은 작품', en: 'Probably not watching it again.', ja: 'もう観ないと思う作品' }]
@@ -347,21 +347,9 @@ function viewAbout() {
         guideNote: L({ ko: '2.0 칸에는 2.0 이하를 모두 셉니다.', en: 'The 2.0 row counts everything rated 2.0 or lower.', ja: '2.0の欄には2.0以下をすべて数えます。' }),
         why: L({ ko: '별점이 갈리는 지점', en: 'What decides a rating', ja: '星が分かれるところ' }),
         whyList: L({
-            ko: ['4점이 명작의 기준선입니다. 스토리와 연출이 둘 다 일정 수준을 넘어야 하고, 하나라도 모자라면 3.5점입니다.',
-                 '좋은 부분이 아무리 커도 가장 약한 부분이 점수를 정합니다. 급하게 마무리된 결말은 별 하나를 깎습니다.',
-                 '4.5점까지는 얼마나 잘 만들었는지로, 5점은 보고 나서 무엇이 남았는지로 정합니다.',
-                 '공식대로 흘러가는 뻔한 플롯에는 박하고, 자기만의 철학과 신념을 가진 인물에게는 후합니다.',
-                 '별점은 보고 나서 바로 매깁니다. 시간이 지나 여운이 커진 영화는 다시 볼 때 별점에 반영합니다.'],
-            en: ['4 stars is the line for a great film. Story and direction both have to clear the bar; if either falls short, it’s 3.5.',
-                 'However strong the best parts are, the weakest part sets the score. A rushed ending costs a full star.',
-                 'Up to 4.5 is about how well it’s made. 5 is about what stays with me afterwards.',
-                 'I’m tough on formulaic plots and generous to characters with a philosophy or conviction of their own.',
-                 'I rate right after watching. If a film grows on me over time, the rewatch rating catches it.'],
-            ja: ['4点が名作の基準線です。ストーリーと演出の両方が一定の水準を超える必要があり、どちらかが足りなければ3.5点です。',
-                 '良いところがどれだけ大きくても、いちばん弱いところが点数を決めます。急ぎ足で終わる結末は星ひとつ分下がります。',
-                 '4.5点まではどれだけよく作られているかで、5点は観たあとに何が残ったかで決めます。',
-                 'お決まりの筋書きには厳しく、自分なりの哲学や信念を持つ人物には甘めです。',
-                 '星は観てすぐに付けます。時間が経って余韻が大きくなった映画は、観直したときの星に反映します。'] }),
+            ko: ['4점부터 명작. 스토리와 연출 중 하나라도 모자라면 3.5점', '가장 약한 부분이 점수를 정한다. 급하게 끝난 결말은 별 하나 감점', '4.5점까지는 만듦새, 5점은 여운', '뻔한 플롯엔 박하고, 신념 있는 인물엔 후하다', '별점은 보자마자. 늦게 온 여운은 다시 볼 때 반영'],
+            en: ['4 and up means great. If story or direction falls short, it’s 3.5.', 'The weakest part sets the score. A rushed ending costs a star.', 'Up to 4.5 is craft; 5 is what lingers.', 'Hard on formula, soft on characters with conviction.', 'Rated right after watching; a late afterglow shows up on rewatch.'],
+            ja: ['4点から名作。ストーリーか演出のどちらかが足りなければ3.5点', 'いちばん弱いところが点数を決める。急ぎ足の結末は星ひとつ減点', '4.5点までは出来ばえ、5点は余韻', 'お決まりの筋書きには厳しく、信念のある人物には甘め', '星は観てすぐ。遅れて来た余韻は観直したときに反映'] }),
         how: L({ ko: '기록하는 방법', en: 'How I log', ja: '記録のしかた' }),
         howList: L({
             ko: ['영화를 본 날짜를 기준으로 기록합니다.', '다시 본 영화는 회차마다 날짜, 별점, 한줄평을 따로 남깁니다. 대표 별점은 가장 최근 회차를 따릅니다.', '보고 싶은 영화는 <a href="#/watchlist">Watchlist</a>에 담아두고, 보고 나면 본 영화로 옮깁니다.', '한 해 기록은 <a href="#/stats">Stats</a>에서 월별, 평점별, 감독별로 볼 수 있습니다.'],
