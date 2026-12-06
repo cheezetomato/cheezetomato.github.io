@@ -260,6 +260,29 @@
   },
   {
     "cast": [
+      "엘리자베스 올슨",
+      "폴 베타니",
+      "캐스린 한",
+      "테요나 패리스",
+      "랜들 박",
+      "캣 데닝스"
+    ],
+    "director": "Jac Schaeffer",
+    "genre": "Sci-Fi & Fantasy",
+    "id": "46DgdfHEwd9KvzpjAALt",
+    "media_type": "tv",
+    "memo": "내가 원했던 히어로 시리즈의 표본",
+    "poster_path": "/fIjVGtNfl6BgbUiLhvNjYHB0TYi.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "title": "완다비전",
+    "tmdb_id": 85271,
+    "watchDate": "2026-12-07",
+    "year": 2021
+  },
+  {
+    "cast": [
       "맷 데이먼",
       "톰 홀랜드",
       "앤 해서웨이",
@@ -420,7 +443,7 @@
     "genre": "SF",
     "id": "5vf5DgrPEHuhT9F0O2CM",
     "media_type": "movie",
-    "memo": "저 멀리 보이는 새빨간 점들의 집합체, 희박하지만 이것밖에 할 수 없는 도박",
+    "memo": "저 멀리 보이는 새빨간 점들의 집합체, 정말로. 마음에. 든다. 감탄문.",
     "poster_path": "/94PWwAT8MYL5i5SVplngTryLATS.jpg",
     "rating": 4,
     "region": "서양",
@@ -799,18 +822,18 @@
   },
   {
     "cast": [
-      "톰 홀랜드",
-      "크리스 프랫",
-      "줄리아 루이드레이퍼스",
-      "옥타비아 스펜서",
-      "멜 로드리게즈",
-      "카일 본하이머",
-      "레나 웨이드",
-      "앨리 웡",
-      "그레이 딜라일",
-      "트레이시 울만",
-      "Wilmer Valderrama",
-      "존 라젠버그"
+      "박정민",
+      "윤아",
+      "이성민",
+      "이수경",
+      "정문성",
+      "김강훈",
+      "유승목",
+      "박철민",
+      "송재룡",
+      "오경화",
+      "김동현",
+      "고창석"
     ],
     "director": "이장훈",
     "genre": "드라마",
@@ -821,7 +844,7 @@
     "recommended": false,
     "region": "한국",
     "title": "기적",
-    "tmdb_id": 508439,
+    "tmdb_id": 730823,
     "watchDate": "2025-12-27",
     "year": 2021
   },
@@ -1159,6 +1182,34 @@
     "year": 1984
   },
   {
+    "addedDate": "2026-12-01",
+    "cast": [
+      "Eva Melander",
+      "Eero Milonoff",
+      "Jörgen Thorsson",
+      "Ann Petrén",
+      "Sten Ljunggren",
+      "Kjell Wilhelmsen",
+      "Rakel Wärmländer",
+      "Andreas Kundler",
+      "Matti Boustedt",
+      "Tomas Åhnstrand",
+      "Josefin Neldén",
+      "Henrik Johansson"
+    ],
+    "director": "알리 압바시",
+    "genre": "판타지",
+    "id": "QqlvnqMhQ8TWhNHpA86C",
+    "media_type": "movie",
+    "poster_path": "/nvj2L8Xp9YExo7Oji4XbP4mIaf9.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "경계선",
+    "tmdb_id": 517839,
+    "year": 2018
+  },
+  {
     "cast": [
       "김민희",
       "김태리",
@@ -1290,7 +1341,7 @@
     "genre": "모험",
     "id": "T1vovjG1rELmqQZAo3zf",
     "media_type": "movie",
-    "memo": "싸클형 왜 이리 찌질남으로 나와..",
+    "memo": "싸클형 왜 이리 분량이 없어..",
     "poster_path": "/52WAloOg0Y55syYZLcOtm9xUL9h.jpg",
     "rating": 3.5,
     "region": "서양",
@@ -1437,7 +1488,7 @@
     "media_type": "movie",
     "memo": "좋은 마무리, 히어로 영화 시리즈의 표본",
     "poster_path": "/eq5P71YHwwaacEYKaQ72Wxy6BlT.jpg",
-    "rating": 4,
+    "rating": 3.5,
     "region": "서양",
     "season": null,
     "status": "watched",
@@ -1954,6 +2005,35 @@
   },
   {
     "cast": [
+      "크리스 에반스",
+      "헤일리 앳웰",
+      "세바스찬 스탠",
+      "토미 리 존스",
+      "휴고 위빙",
+      "도미닉 쿠퍼",
+      "리차드 아미티지",
+      "스탠리 투치",
+      "사무엘 L. 잭슨",
+      "토비 존스",
+      "닐 맥도너",
+      "Derek Luke"
+    ],
+    "director": "조 존스턴",
+    "genre": "액션",
+    "id": "exMvpsf4dOLIpFXynsIG",
+    "media_type": "movie",
+    "memo": "애국심으로 여기까지 왔다",
+    "poster_path": "/b1bdTrFrKq487IscyRI5LH7cv17.jpg",
+    "rating": 2.5,
+    "region": "서양",
+    "season": null,
+    "title": "퍼스트 어벤져",
+    "tmdb_id": 1771,
+    "watchDate": "2026-12-06",
+    "year": 2011
+  },
+  {
+    "cast": [
       "서수빈",
       "장혜진",
       "김정식",
@@ -2149,6 +2229,34 @@
     "tmdb_id": 969681,
     "watchDate": "2026-08-03",
     "year": 2026
+  },
+  {
+    "addedDate": "2026-12-04",
+    "cast": [
+      "岡本綾",
+      "梅垣義明",
+      "江守徹",
+      "코오로기 사토미",
+      "노토 마미코",
+      "槐柳二",
+      "쿄코 텟세",
+      "코야마 리키야",
+      "石丸博也",
+      "야마데라 코이치",
+      "오오츠카 아키오",
+      "屋良有作"
+    ],
+    "director": "콘 사토시",
+    "genre": "애니메이션",
+    "id": "hdSoevv3sKvIBlr0NOF9",
+    "media_type": "movie",
+    "poster_path": "/nR5NbQewfdPwy5mLNkrYfmUkI1b.jpg",
+    "region": "일본",
+    "season": null,
+    "status": "watchlist",
+    "title": "크리스마스에 기적을 만날 확률",
+    "tmdb_id": 13398,
+    "year": 2003
   },
   {
     "cast": [
@@ -2412,7 +2520,7 @@
     "media_type": "movie",
     "memo": "나의 엑스맨 배워가기 1일차",
     "poster_path": "/zm5zanw86TX2T7qJNTKilL3x3S8.jpg",
-    "rating": 3,
+    "rating": 3.5,
     "recommended": false,
     "region": "서양",
     "title": "엑스맨: 데이즈 오브 퓨처 패스트",
@@ -2440,12 +2548,15 @@
     "genre": "모험",
     "id": "kWo7MdFLFb3xW1W96G3c",
     "media_type": "movie",
+    "memo": "두 리더의 대립, 공통의 목표를 가졌지만 이를 이루는 방식과 사고를 잘 풀어낸 영화",
     "poster_path": "/bTKR1QrmQWdg2iWJIkwnFwrCHQD.jpg",
+    "rating": 3.5,
     "region": "서양",
     "season": null,
-    "status": "watchlist",
-    "title": "엑스맨  2",
+    "status": "watched",
+    "title": "엑스맨 2",
     "tmdb_id": 36658,
+    "watchDate": "2026-12-01",
     "year": 2003
   },
   {
@@ -2660,9 +2771,9 @@
     "genre": "액션",
     "id": "o7mP0v7JK1eIYse1aZ3P",
     "media_type": "movie",
-    "memo": "\"영웅으로 죽거나, 악당이 되는 걸 볼 만큼 오래 살거나\n조커의 유혹에도 타락해지지 않는 배트맨, 하지만 그렇기에 그가 악역을 자처하는 영화\"\n",
+    "memo": "영웅으로 죽거나, 악당이 되는 걸 볼 만큼 오래 살거나\n조커의 유혹에도 타락해지지 않는 배트맨, 하지만 그렇기에 그가 악역을 자처하는 영화\n",
     "poster_path": "/9ICUbdveP56jRoMMVkXSOr3ceyV.jpg",
-    "rating": 4.5,
+    "rating": 5,
     "recommended": true,
     "region": "서양",
     "title": "다크 나이트",
@@ -2696,6 +2807,34 @@
     "title": "폭풍의 언덕",
     "tmdb_id": 1316092,
     "watchDate": "2026-02-13",
+    "year": 2026
+  },
+  {
+    "addedDate": "2026-12-04",
+    "cast": [
+      "엘리자베스 홈즈",
+      "네이선 필더",
+      "Billy Evans",
+      "아만다 사이프리드",
+      "크리스토퍼 애벗",
+      "Lance Oppenheim",
+      "Christian Rasmus Holmes IV",
+      "Noel Anne Holmes",
+      "Gary Wilmes",
+      "Phillip Andre Botello",
+      "Nick Choksi",
+      "Ramesh Balwani"
+    ],
+    "director": "네이선 필더",
+    "genre": "다큐멘터리",
+    "id": "otCrMpwOwSiV2bu6kTnq",
+    "media_type": "movie",
+    "poster_path": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "유 캔 씨 에브리씽",
+    "tmdb_id": 1765072,
     "year": 2026
   },
   {
@@ -2783,6 +2922,35 @@
     "tmdb_id": 14069,
     "watchDate": "2026-09-17",
     "year": 2006
+  },
+  {
+    "cast": [
+      "호아킨 피닉스",
+      "로버트 드 니로",
+      "재지 비츠",
+      "프랜시스 콘로이",
+      "브래트 컬렌",
+      "쉐어 위햄",
+      "빌 캠프",
+      "글렌 플레쉬러",
+      "리 길",
+      "Josh Pais",
+      "로코 루나",
+      "마크 매런"
+    ],
+    "director": "토드 필립스",
+    "genre": "범죄",
+    "id": "ryxX8QQePAcarQYboJDm",
+    "media_type": "movie",
+    "memo": "고담시 전체가 조커를 만들었다.",
+    "poster_path": "/6OnFzi7nU6t4j1rmX9QI8EYDWb4.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "title": "조커",
+    "tmdb_id": 475557,
+    "watchDate": "2026-12-04",
+    "year": 2019
   },
   {
     "cast": [
@@ -3033,12 +3201,15 @@
     "genre": "SF",
     "id": "uyqGKFi23BA9hbRu0vpU",
     "media_type": "movie",
+    "memo": "좋은 영화에 척도에는 다음 시리즈가 기대되는 요소도 있다는걸",
     "poster_path": "/7zV8FTYofAORGm0Umgh1mNNCym8.jpg",
+    "rating": 4,
     "region": "서양",
     "season": null,
-    "status": "watchlist",
+    "status": "watched",
     "title": "듄",
     "tmdb_id": 438631,
+    "watchDate": "2026-12-05",
     "year": 2021
   },
   {
@@ -3091,14 +3262,14 @@
     "memo": "내다버린 10년. 넘버, 연출, 연기력 모두 만족스러웠던 영화",
     "originalRating": 4,
     "poster_path": "/ad9ndytwOckyShSc0A6tx1rZRkW.jpg",
-    "rating": 5,
+    "rating": 4.5,
     "recommended": true,
     "region": "서양",
     "rewatches": [
       {
         "date": "2026-11-12",
         "memo": "꿈을 잠시 내려놓는 것 또한, 꿈을 찾아가는 과정 중 하나",
-        "rating": 5
+        "rating": 4.5
       }
     ],
     "title": "라라랜드",
@@ -3210,12 +3381,15 @@
     "genre": "애니메이션",
     "id": "yolQ5RiVB68Fa7dtbTF7",
     "media_type": "movie",
+    "memo": "당신도 영겁의 시간을 들여 누군가를 좋아할 수 있나요?",
     "poster_path": "/oD2DqPTRjNCcfNqCEGNPJf4DGXe.jpg",
+    "rating": 5,
     "region": "일본",
     "season": null,
-    "status": "watchlist",
+    "status": "watched",
     "title": "천년여우",
     "tmdb_id": 33320,
+    "watchDate": "2026-12-02",
     "year": 2002
   },
   {
