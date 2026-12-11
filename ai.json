@@ -22,9 +22,13 @@
       "rating": 4.0,
       "reason": "파이트 클럽이나 유전처럼 강렬한 설정과 메시지가 결합된 장르물에 꾸준히 높은 점수를 주셨습니다."
     },
-    "otCrMpwOwSiV2bu6kTnq": {
-      "rating": 3.5,
-      "reason": "트루먼쇼처럼 현실과 연출의 경계를 다루는 시선에 흥미를 보이시나, 다큐멘터리 형식은 낯설 수 있습니다."
+    "qnHddGtWeRpvfDC1jqIZ": {
+      "rating": 4.5,
+      "reason": "올드보이처럼 충격적인 진실을 향해 치밀하게 다가가는 서사 구조가 강렬한 여운을 남깁니다."
+    },
+    "tAw7Ro1a9amN5DIwT6V4": {
+      "rating": 4.0,
+      "reason": "봄날은 간다와 8월의 크리스마스에서 좋아하신 한국적·동양적 서정성이 가득한 로맨스 고전입니다."
     },
     "wURA1JWWGAqoS1DLbji7": {
       "rating": 4.5,
@@ -307,6 +311,6 @@
       "year": 2021
     }
   ],
-  "source_hash": "bdb51e6e5a684aeece3ab867f489005b9df124085fd7427def8a21a8defcf296",
+  "source_hash": null,
   "watched_hash": "29c6054133767a7e9ef7217714d16d0932f3df34d25cb1a84f1cb6428b48c6a5"
 }
