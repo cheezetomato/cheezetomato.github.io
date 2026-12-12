@@ -1,113 +1,139 @@
 {
-  "generated_at": "2026-12-10T12:07+09:00",
+  "generated_at": "2026-12-12T14:53+09:00",
   "model": "gemini-4-hydrogen",
   "predictions": {
+    "0H6loUCIWdl5QZtwcmoa": {
+      "rating": 4.5,
+      "reason": "네이선 필더의 유 캔 씨 에브리씽에 4.5점을 주신 만큼 현실과 허구를 뒤섞는 기발한 연출을 즐기실 것입니다."
+    },
     "Op9tPi9gU0PrrV2DKO0o": {
       "rating": 4.0,
-      "reason": "프로젝트 헤일메리와 듄처럼 압도적인 공간감과 생존 서사가 돋보이는 SF를 선호하셔서 잘 맞을 것입니다."
+      "reason": "프로젝트 헤일메리나 듄처럼 시각적 체험과 몰입감이 뛰어난 SF 영화를 선호하셔서 만족하실 것입니다."
     },
     "QqlvnqMhQ8TWhNHpA86C": {
-      "rating": 3.5,
-      "reason": "유전이나 박쥐처럼 기괴한 분위기로 인간의 본질을 건드리는 작품이지만, 호불호가 갈릴 수 있는 결입니다."
+      "rating": 4.0,
+      "reason": "박쥐나 유전처럼 기괴하면서도 인간 내면의 낯선 면모를 파고드는 작품에 높은 점수를 주셨습니다."
     },
     "XqHSzHIChcb97ZZvZVD3": {
       "rating": 4.5,
-      "reason": "전편인 듄을 보며 다음 시리즈가 기대된다고 남기셨고, 스케일과 서사가 확장되는 속편을 좋아하십니다."
+      "reason": "전편인 듄에 4.0점을 주시며 다음 시리즈에 대한 기대감을 드러내셨기에 더욱 빠져드실 것입니다."
+    },
+    "dZVx1kwGS2qBVViVBzO5": {
+      "rating": 4.5,
+      "reason": "유 캔 씨 에브리씽에서 보여주신 네이선 필더 특유의 집요하고 메타적인 시선에 대한 호감이 이어질 것입니다."
     },
     "hdSoevv3sKvIBlr0NOF9": {
-      "rating": 4.0,
-      "reason": "콘 사토시 감독의 천년여우와 퍼펙트 블루를 모두 높게 평가하셨기에, 따뜻한 드라마인 이 작품도 만족하실 것입니다."
+      "rating": 4.5,
+      "reason": "천년여우에 5.0점을 주실 만큼 콘 사토시 감독의 서사와 연출을 깊이 신뢰하고 계십니다."
     },
     "isxGCgWEcjyV31Vb73G0": {
       "rating": 4.0,
-      "reason": "파이트 클럽이나 유전처럼 강렬한 설정과 메시지가 결합된 장르물에 꾸준히 높은 점수를 주셨습니다."
+      "reason": "곡성이나 유전 같은 강렬하고 기괴한 공포물에 높은 점수를 주신 취향과 잘 맞습니다."
     },
     "qnHddGtWeRpvfDC1jqIZ": {
       "rating": 4.5,
-      "reason": "올드보이처럼 충격적인 진실을 향해 치밀하게 다가가는 서사 구조가 강렬한 여운을 남깁니다."
+      "reason": "올드보이나 마더처럼 비극적인 진실이 서서히 드러나는 묵직한 드라마를 선호하십니다."
     },
     "tAw7Ro1a9amN5DIwT6V4": {
-      "rating": 4.0,
-      "reason": "봄날은 간다와 8월의 크리스마스에서 좋아하신 한국적·동양적 서정성이 가득한 로맨스 고전입니다."
+      "rating": 4.5,
+      "reason": "봄날은 간다, 화양연화 등 서정적이고 여운이 깊은 로맨스 드라마에 꾸준히 후한 평가를 하셨습니다."
     },
     "wURA1JWWGAqoS1DLbji7": {
       "rating": 4.5,
-      "reason": "크리스토퍼 놀란의 다크 나이트와 메멘토, 오디세이를 모두 극찬하신 만큼 이번 작품도 크게 즐기실 것입니다."
+      "reason": "다크 나이트와 메멘토에 5.0점을 주신 크리스토퍼 놀란 감독의 팬이시라 크게 만족하실 것입니다."
     },
     "xkO8GeCbDV1Ab7tHNv1a": {
       "rating": 4.0,
-      "reason": "고립된 우주에서 유머와 지성으로 살아남는 이야기라, 프로젝트 헤일메리를 마음에 들어 하신 취향과 맞닿아 있습니다."
+      "reason": "프로젝트 헤일메리에 4.0점을 주신 만큼 우주 조난 생존기라는 설정과 경쾌한 리듬을 즐기실 것입니다."
     }
   },
   "recommendations": [
     {
       "media_type": "movie",
-      "poster_path": "/4j6AFF9Na494nJUMgMlR2tDKhTc.jpg",
-      "rating": 4.5,
-      "reason": "올드보이처럼 충격적인 진실을 향해 치밀하게 다가가는 서사 구조가 강렬한 여운을 남깁니다.",
-      "title": "그을린 사랑",
-      "tmdb_id": 46738,
+      "poster_path": "/7sKXNd9WXzrncgMEGNpegl1Y2M8.jpg",
+      "rating": 5.0,
+      "reason": "밀양과 가능한 사랑에 5.0점을 주신 이창동 감독의 또 다른 걸작으로, 삶의 아이러니와 죄책감을 섬세하게 다룹니다.",
+      "title": "시",
+      "tmdb_id": 47909,
       "year": 2010
     },
     {
       "media_type": "movie",
-      "poster_path": "/5WFjpfHMnJhixNJaET0LKF8ev4K.jpg",
+      "poster_path": "/jjHccoFjbqlfr4VGLVLT7yek0Xn.jpg",
       "rating": 4.5,
-      "reason": "헤어질 결심이나 공동경비구역 JSA에서 보여주신 인물 간의 미묘한 감정선과 서스펜스를 좋아하신다면 추천합니다.",
-      "title": "타인의 삶",
-      "tmdb_id": 582,
-      "year": 2006
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/sDhS14ZdiqPXIcx21zKzZRu0IGl.jpg",
-      "rating": 4.5,
-      "reason": "이창동 감독의 밀양처럼 누구의 편도 쉽게 들 수 없는 인간의 딜레마를 집요하고 담백하게 파고듭니다.",
-      "title": "씨민과 나데르의 별거",
-      "tmdb_id": 60243,
-      "year": 2011
+      "reason": "마더와 살인의 추억에 4.5점을 주신 봉준호 감독의 대표작으로, 치밀한 계급 풍자와 장르적 쾌감이 돋보입니다.",
+      "title": "기생충",
+      "tmdb_id": 496243,
+      "year": 2019
     },
     {
       "media_type": "movie",
       "poster_path": "/izzk8dbmrLowcoGbFaebqJvzyXg.jpg",
       "rating": 4.5,
-      "reason": "파이트 클럽의 데이비드 핀처가 빚어낸 어둡고 치밀한 범죄 스릴러로, 살인의 추억을 좋아하신 취향에 맞습니다.",
+      "reason": "파이트 클럽에 5.0점을 주신 데이비드 핀처 감독의 어두운 스릴러로, 묵직한 분위기와 충격적인 결말이 인상적입니다.",
       "title": "세븐",
       "tmdb_id": 807,
       "year": 1995
     },
     {
       "media_type": "movie",
+      "poster_path": "/rREsWQodwtdGFjo9BYAP1smMrIG.jpg",
+      "rating": 4.0,
+      "reason": "살인의 추억과 버닝에서 미스터리의 집요함을 즐기셨다면, 실화 기반의 이 서스펜스 드라마도 취향에 맞을 것입니다.",
+      "title": "조디악",
+      "tmdb_id": 1949,
+      "year": 2007
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/pN3H35IXZb9Aiew4BWLiloWQe7q.jpg",
+      "rating": 4.5,
+      "reason": "메멘토와 인셉션을 높이 평가하신 크리스토퍼 놀란 감독의 작품으로, 치밀한 복선과 집착의 서사가 빛납니다.",
+      "title": "프레스티지",
+      "tmdb_id": 1124,
+      "year": 2006
+    },
+    {
+      "media_type": "movie",
       "poster_path": "/yHEMUTIYZFHN3jjkKmTFrvhj64a.jpg",
       "rating": 4.5,
-      "reason": "듄의 드니 빌뇌브 감독이 시간과 언어라는 소재를 감정적 울림으로 풀어낸 지적 SF입니다.",
+      "reason": "듄의 드니 빌뇌브 감독이 연출한 지적인 SF로, 시간과 언어에 대한 독창적인 접근이 깊은 여운을 남깁니다.",
       "title": "컨택트",
       "tmdb_id": 329865,
       "year": 2016
     },
     {
       "media_type": "movie",
+      "poster_path": "/oVA4Rx01OUAYdLOiBNBPjaG7I7v.jpg",
+      "rating": 4.0,
+      "reason": "바스터즈: 거친 녀석들에서 서스펜스의 묘미를 극찬하셨는데, 국경 지대의 숨 막히는 긴장감을 생생하게 느낄 수 있습니다.",
+      "title": "시카리오: 암살자의 도시",
+      "tmdb_id": 273481,
+      "year": 2015
+    },
+    {
+      "media_type": "movie",
       "poster_path": "/64fpHUJY7HIEPoObN9dyylQHNZo.jpg",
       "rating": 4.5,
-      "reason": "화양연화와 중경삼림에서 극찬하신 왕가위 특유의 색채와 아련한 사랑의 감정이 짙게 배어 있습니다.",
+      "reason": "화양연화와 중경삼림을 사랑하시는 왕가위 감독의 작품으로, 부에노스아이레스를 배경으로 한 짙은 사랑의 기록입니다.",
       "title": "해피 투게더",
       "tmdb_id": 18329,
       "year": 1997
     },
     {
       "media_type": "movie",
-      "poster_path": "/M0mm1VGMZRa6eRzgoZmYW9zPd8.jpg",
-      "rating": 4.5,
-      "reason": "아가씨와 화양연화를 높게 평가하신 만큼, 시선과 침묵으로 감정을 쌓아 올리는 이 로맨스도 깊게 와닿을 것입니다.",
-      "title": "타오르는 여인의 초상",
-      "tmdb_id": 531428,
-      "year": 2019
+      "poster_path": "/3loTEmBdWwQx1u0B8vQVPMQtgcO.jpg",
+      "rating": 4.0,
+      "reason": "왕가위 감독 특유의 감각적인 영상미와 도시의 고독한 정서가 극대화된 스타일리시한 작품입니다.",
+      "title": "타락천사",
+      "tmdb_id": 11220,
+      "year": 1995
     },
     {
       "media_type": "movie",
       "poster_path": "/orsuYI7Fiynj6wcwh95t2dZyi4l.jpg",
       "rating": 4.5,
-      "reason": "상실과 치유를 다룬 긴 호흡의 드라마로, 봄날은 간다나 가능한 사랑 같은 묵직한 여운을 선호하시는 분께 어울립니다.",
+      "reason": "버닝의 원작자 무라카미 하루키의 소설을 바탕으로, 상실과 치유의 과정을 절제된 연출로 담아낸 수작입니다.",
       "title": "드라이브 마이 카",
       "tmdb_id": 758866,
       "year": 2021
@@ -116,201 +142,183 @@
       "media_type": "movie",
       "poster_path": "/7KEoTrMxLQILdhdcoQ2JGh8dilX.jpg",
       "rating": 4.5,
-      "reason": "시점의 전환을 통해 진실을 재구성하는 방식이 메멘토나 라쇼몽적 서사 구조를 즐기시는 취향에 부합합니다.",
+      "reason": "진실이 시점에 따라 어떻게 달라지는지 보여주는 구성이 뛰어나며, 섬세한 감정선을 중시하는 취향에 잘 맞습니다.",
       "title": "괴물",
       "tmdb_id": 1050035,
       "year": 2023
     },
     {
       "media_type": "movie",
+      "poster_path": "/vjBjqZ4AWO0l6mMfPpd3z1Z2Oo9.jpg",
+      "rating": 4.0,
+      "reason": "사회적 통념과 인간적인 유대 사이의 불편한 질문을 던지는 작품으로, 한국 사회파 드라마와 결이 닿아 있습니다.",
+      "title": "어느 가족",
+      "tmdb_id": 505192,
+      "year": 2018
+    },
+    {
+      "media_type": "tv",
+      "poster_path": "/5YtfsLvQaisPGmZ8ZoMxNKsITQw.jpg",
+      "rating": 4.5,
+      "reason": "천년여우와 퍼펙트 블루를 연출한 콘 사토시 감독의 유일한 TV 시리즈로, 현대인의 집단 광기와 환상을 날카롭게 파헤칩니다.",
+      "title": "망상대리인",
+      "tmdb_id": 9343,
+      "year": 2004
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/lLftgg4iFyDwuodra3Isr41y2Lq.jpg",
+      "rating": 4.0,
+      "reason": "천공의 성 라퓨타를 좋게 보셨다면, 인간과 자연의 대립을 장대하고 묵직하게 그려낸 이 작품도 추천합니다.",
+      "title": "모노노케 히메",
+      "tmdb_id": 128,
+      "year": 1997
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/M0mm1VGMZRa6eRzgoZmYW9zPd8.jpg",
+      "rating": 4.5,
+      "reason": "아가씨와 화양연화에서 시선과 감정의 교류를 높이 사셨다면, 매 프레임이 회화 같은 이 로맨스에 매료되실 것입니다.",
+      "title": "타오르는 여인의 초상",
+      "tmdb_id": 531428,
+      "year": 2019
+    },
+    {
+      "media_type": "movie",
       "poster_path": "/jNo7cLV1Hzhzouf5hOXtv8lciXY.jpg",
       "rating": 4.5,
-      "reason": "법정 스릴러의 외피를 쓰고 부부 관계의 불편한 진실을 해부하는 작품이라 헤어질 결심과 결이 닿아 있습니다.",
+      "reason": "진실의 모호함과 부부 관계의 이면을 날카로운 대사와 법정 공방으로 풀어낸 뛰어난 심리 드라마입니다.",
       "title": "추락의 해부",
       "tmdb_id": 915935,
       "year": 2023
     },
     {
       "media_type": "movie",
-      "poster_path": "/wVflplL5OMy8nD1Z7gM64lIRvwa.jpg",
-      "rating": 4.0,
-      "reason": "아메리칸 사이코처럼 비틀린 현대인의 욕망과 광기를 서늘한 시선으로 따라가는 스릴러입니다.",
-      "title": "나이트 크롤러",
-      "tmdb_id": 242582,
-      "year": 2014
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/gjtY9O0ZytjjYAB8Kri0mDuAut6.jpg",
-      "rating": 4.0,
-      "reason": "위플래쉬처럼 쉴 틈 없이 몰아치는 긴장감과 한계로 치닫는 인물의 에너지를 느낄 수 있습니다.",
-      "title": "언컷 젬스",
-      "tmdb_id": 473033,
-      "year": 2019
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/3YVLQAOhim7W9Zhnz5CrL4a3RBe.jpg",
-      "rating": 4.0,
-      "reason": "범죄 미스터리와 애틋한 로맨스가 절묘하게 결합되어 있어 장르를 넘나드는 재미를 줍니다.",
-      "title": "엘 시크레토: 비밀의 눈동자",
-      "tmdb_id": 25376,
-      "year": 2009
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/9RYJRhYWboUc0i50XvQu9uD619n.jpg",
-      "rating": 4.0,
-      "reason": "타짜처럼 속도감 있는 전개와 기발한 반전이 이어지는 북유럽산 범죄 오락 스릴러입니다.",
-      "title": "헤드헌터",
-      "tmdb_id": 70670,
-      "year": 2011
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/qdx6yQJ8WLLyBnwLcdxMznIg4bB.jpg",
-      "rating": 4.5,
-      "reason": "일상의 소소한 순간들을 통해 인생의 전체를 조망하는 걸작으로, 8월의 크리스마스 같은 온기를 좋아하신다면 추천합니다.",
-      "title": "하나 그리고 둘",
-      "tmdb_id": 25538,
-      "year": 2000
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/8xDGgGqpemdgtKlCVM5E1KkLJb3.jpg",
-      "rating": 4.0,
-      "reason": "기억의 파편을 되짚으며 뒤늦게 깨닫는 감정이 천년여우나 라라랜드의 여운과 닮아 있습니다.",
-      "title": "애프터썬",
-      "tmdb_id": 965150,
-      "year": 2022
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/thUJI82kWMxA2jtjLtPxDIj67tY.jpg",
-      "rating": 4.5,
-      "reason": "이터널 선샤인처럼 독창적인 SF 설정을 빌려 사랑과 외로움의 본질을 섬세하게 그려냅니다.",
-      "title": "그녀",
-      "tmdb_id": 152601,
-      "year": 2013
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/o7mLGNdzY1z6w2bQv0NJNOoVKks.jpg",
-      "rating": 4.0,
-      "reason": "인물들의 대화만으로 극을 이끄는 힘이 펄프 픽션과는 또 다른 낭만적 매력으로 다가올 것입니다.",
-      "title": "비포 선라이즈",
-      "tmdb_id": 76,
-      "year": 1995
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/v1ZHoLx5GFUMZJ5jaeBkIeOhsvu.jpg",
-      "rating": 4.0,
-      "reason": "봄날은 간다와 8월의 크리스마스에서 좋아하신 한국적·동양적 서정성이 가득한 로맨스 고전입니다.",
-      "title": "러브레터",
-      "tmdb_id": 47002,
-      "year": 1995
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/yOW9Q1rZ6EJHGc0ZzyUurxacKsE.jpg",
-      "rating": 4.5,
-      "reason": "인간의 탐욕과 고독을 압도적인 연기력과 연출로 밀어붙이는 작품으로, 묵직한 드라마를 선호하시는 취향에 맞습니다.",
-      "title": "데어 윌 비 블러드",
-      "tmdb_id": 7345,
-      "year": 2007
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/8cxCfiiLnWtqPU5IIL2dlpP7SQk.jpg",
-      "rating": 4.0,
-      "reason": "박쥐나 헤어질 결심처럼 뒤틀리면서도 매혹적인 관계의 역학을 우아하게 담아낸 영화입니다.",
-      "title": "팬텀 스레드",
-      "tmdb_id": 400617,
-      "year": 2017
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/8xpUyTT6X3W8lxFOB8ZDC21qU8X.jpg",
-      "rating": 4.0,
-      "reason": "보이지 않는 공포와 일상의 괴리를 사운드로 구현해, 백룸이나 유전 같은 기괴한 감각을 즐기신다면 흥미로울 것입니다.",
-      "title": "존 오브 인터레스트",
-      "tmdb_id": 467244,
-      "year": 2023
-    },
-    {
-      "media_type": "movie",
       "poster_path": "/u2c6wgkam9JJ5V4ML3l8EqIXCdF.jpg",
       "rating": 4.0,
-      "reason": "유전을 연출한 아리 에스터 감독이 백주 대낮의 화사한 색채 속에 기괴한 오컬트 공포를 심어두었습니다.",
+      "reason": "유전의 아리 에스터 감독이 백주 대낮의 기괴한 오컬트 세계를 구축한 작품으로, 강렬한 시각적 충격을 선사합니다.",
       "title": "미드소마",
       "tmdb_id": 530385,
       "year": 2019
     },
     {
       "media_type": "movie",
-      "poster_path": "/xNVJr9q6AtSbjosS6Ed9YirOkSo.jpg",
+      "poster_path": "/paPvmoLgUUQojsSdAZmf7dwkKGT.jpg",
       "rating": 4.0,
-      "reason": "주온 같은 직접적인 공포보다 곡성처럼 서서히 스며드는 심리적 불안과 미스터리를 좋아하신다면 잘 맞습니다.",
-      "title": "큐어",
-      "tmdb_id": 36095,
-      "year": 1997
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/rREsWQodwtdGFjo9BYAP1smMrIG.jpg",
-      "rating": 4.0,
-      "reason": "살인의 추억처럼 해결되지 않은 사건을 쫓으며 서서히 집착에 빠져드는 형사들의 집념을 그렸습니다.",
-      "title": "조디악",
-      "tmdb_id": 1949,
-      "year": 2007
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/9IDBwAfNzv4Xa03uhT8ggoxg5py.jpg",
-      "rating": 4.0,
-      "reason": "선과 악의 경계에서 흔들리는 인간의 모습을 묵직한 서스펜스로 풀어낸 드니 빌뇌브의 스릴러입니다.",
-      "title": "프리즈너스",
-      "tmdb_id": 146233,
-      "year": 2013
-    },
-    {
-      "media_type": "movie",
-      "poster_path": "/fJZmCJpLeBFKktLFEIKPEhllWlU.jpg",
-      "rating": 4.0,
-      "reason": "듄에서 보여주신 시각적 완성도와 묵직한 세계관 구축에 대한 호감을 이 작품에서도 이어갈 수 있습니다.",
-      "title": "블레이드 러너 2049",
-      "tmdb_id": 335984,
+      "reason": "유전이나 곡성처럼 서서히 조여오는 불길한 분위기와 사회적 알레고리가 절묘하게 결합된 스릴러입니다.",
+      "title": "겟 아웃",
+      "tmdb_id": 419430,
       "year": 2017
     },
     {
       "media_type": "movie",
-      "poster_path": "/gfdhSzPyAWtAizqs4ytc0MwOlQg.jpg",
-      "rating": 4.0,
-      "reason": "파이트 클럽처럼 사회의 모순과 청춘의 분노를 날카로운 흑백 영상과 리듬감으로 담아냈습니다.",
-      "title": "증오",
-      "tmdb_id": 406,
-      "year": 1995
+      "poster_path": "/n7HKY5t09ZBv2KxMAQyEm17yrcv.jpg",
+      "rating": 4.5,
+      "reason": "퍼펙트 블루와 위플래쉬를 좋아하신다면, 예술적 완벽을 향한 광기와 자아 분열을 그린 이 영화가 강력히 와닿을 것입니다.",
+      "title": "블랙 스완",
+      "tmdb_id": 44214,
+      "year": 2010
     },
     {
       "media_type": "movie",
-      "poster_path": "/4tJYmvn7VgDsrAYHgB3qebVWTut.jpg",
+      "poster_path": "/tAsJepa9y5CAESzF8c2ff31Qkyi.jpg",
       "rating": 4.0,
-      "reason": "신세계와 타짜에서 즐기신 한국형 범죄 누아르의 맛과 배우들의 앙상블이 돋보이는 작품입니다.",
-      "title": "범죄와의 전쟁: 나쁜놈들 전성시대",
-      "tmdb_id": 89501,
-      "year": 2012
+      "reason": "혐오스런 마츠코의 일생처럼 인물의 파멸을 강렬한 편집과 사운드로 몰아붙이는 충격적인 드라마입니다.",
+      "title": "레퀴엠",
+      "tmdb_id": 641,
+      "year": 2000
     },
     {
       "media_type": "movie",
-      "poster_path": "/pK7f71R31rw1AcPO1z36v92Ro8O.jpg",
+      "poster_path": "/e7eIq8wTxGX00cX47cDFwVvhH5M.jpg",
       "rating": 4.0,
-      "reason": "왕의 남자를 연출한 이준익 감독이 흑백 영상미 속에 두 인물의 우정과 시대의 고민을 담백하게 녹여냈습니다.",
-      "title": "자산어보",
-      "tmdb_id": 581390,
-      "year": 2021
+      "reason": "셔터 아일랜드나 파프리카처럼 꿈과 현실의 경계가 무너지는 미스터리한 구조를 선호하시는 분께 권합니다.",
+      "title": "멀홀랜드 드라이브",
+      "tmdb_id": 1018,
+      "year": 2001
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/thUJI82kWMxA2jtjLtPxDIj67tY.jpg",
+      "rating": 4.5,
+      "reason": "이터널 선샤인에 5.0점을 주신 만큼, 독창적인 SF 설정 속에서 사랑의 본질을 탐구하는 이 작품도 깊이 공감하실 것입니다.",
+      "title": "그녀",
+      "tmdb_id": 152601,
+      "year": 2013
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/6sGEGaTra9pzZVlFVHKFW2EY8Ei.jpg",
+      "rating": 4.0,
+      "reason": "이터널 선샤인의 각본가 찰리 카우프만의 기발한 상상력이 돋보이는 블랙 코미디로, 신선한 소재를 즐기는 취향에 맞습니다.",
+      "title": "존 말코비치 되기",
+      "tmdb_id": 492,
+      "year": 1999
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/5UwdhrjXhUgsiDhe1dpS9z4yj7q.jpg",
+      "rating": 4.0,
+      "reason": "유 캔 씨 에브리씽의 메타적 연출을 흥미롭게 보셨다면, 삶과 연극의 경계를 허무는 이 거대한 우화도 인상적일 것입니다.",
+      "title": "시네도키, 뉴욕",
+      "tmdb_id": 4960,
+      "year": 2008
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/sDhS14ZdiqPXIcx21zKzZRu0IGl.jpg",
+      "rating": 4.5,
+      "reason": "이창동 감독의 영화들처럼 누구의 잘못도 단정 지을 수 없는 윤리적 딜레마를 숨 막히는 리얼리즘으로 그려냅니다.",
+      "title": "씨민과 나데르의 별거",
+      "tmdb_id": 60243,
+      "year": 2011
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/2MYsqQ9GlOTegCDEwJx1ANn1n9e.jpg",
+      "rating": 4.0,
+      "reason": "복수와 용서, 인간의 자존심이 부딪히는 과정을 치밀한 심리 묘사로 따라가는 수작 스릴러입니다.",
+      "title": "세일즈맨",
+      "tmdb_id": 375315,
+      "year": 2016
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/5WFjpfHMnJhixNJaET0LKF8ev4K.jpg",
+      "rating": 4.5,
+      "reason": "쇼생크 탈출에 5.0점을 주신 것처럼, 억압적인 체제 속에서도 피어나는 인간성과 구원의 서사가 큰 울림을 줍니다.",
+      "title": "타인의 삶",
+      "tmdb_id": 582,
+      "year": 2006
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/qdx6yQJ8WLLyBnwLcdxMznIg4bB.jpg",
+      "rating": 4.5,
+      "reason": "가족 구성원 각자의 시선으로 인생의 희로애락을 담아낸 거장 에드워드 양의 걸작으로, 깊은 여운을 남깁니다.",
+      "title": "하나 그리고 둘",
+      "tmdb_id": 25538,
+      "year": 2000
+    },
+    {
+      "media_type": "movie",
+      "poster_path": "/xdnex58HIT1bwLIjg4ry8OdOZGO.jpg",
+      "rating": 4.0,
+      "reason": "시대의 그늘 아래 흔들리는 청춘과 비극을 장대한 호흡으로 포착해낸 대만 뉴웨이브의 기념비적 작품입니다.",
+      "title": "고령가 소년 살인 사건",
+      "tmdb_id": 15804,
+      "year": 1991
+    },
+    {
+      "media_type": "tv",
+      "poster_path": "/t8yZRQ2wiSxvbXa7rPgSlxP2XDt.jpg",
+      "rating": 4.5,
+      "reason": "트루먼쇼나 메멘토처럼 기억과 자아의 통제를 다룬 미스터리 스릴러로, 완다비전처럼 독창적인 시리즈를 선호하신다면 추천합니다.",
+      "title": "'세브란스: 단절' - Severance",
+      "tmdb_id": 95396,
+      "year": 2022
     }
   ],
-  "source_hash": null,
-  "watched_hash": "29c6054133767a7e9ef7217714d16d0932f3df34d25cb1a84f1cb6428b48c6a5"
+  "source_hash": "7a6172eee306b7e24346b1e4c37e401d6ccba13c6094129aa94a238b479c3acc",
+  "watched_hash": "2915ff7c5cff03298b1bd2c417702c8c8dd059bc7557e79f23785d3da8c4b7b1"
 }
