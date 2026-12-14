@@ -29,6 +29,23 @@
     "year": 2023
   },
   {
+    "addedDate": "2026-12-11",
+    "cast": [
+      "네이선 필더"
+    ],
+    "director": "네이선 필더",
+    "genre": "코미디",
+    "id": "0H6loUCIWdl5QZtwcmoa",
+    "media_type": "tv",
+    "poster_path": "/uI2nDcPa92UDK6c88J4Mni7yHqR.jpg",
+    "region": "서양",
+    "season": 1,
+    "status": "watchlist",
+    "title": "더 리허설 시즌 1",
+    "tmdb_id": 204284,
+    "year": 2022
+  },
+  {
     "cast": [
       "김동재",
       "하석진",
@@ -679,6 +696,34 @@
     "year": 2025
   },
   {
+    "addedDate": "2026-12-14",
+    "cast": [
+      "티모시 샬라메",
+      "젠데이아",
+      "제이슨 모모아",
+      "플로렌스 퓨",
+      "레베카 퍼거슨",
+      "이자크 드 방콜레",
+      "샬롯 램플링",
+      "안야 테일러조이",
+      "로버트 패틴슨",
+      "하비에르 바르뎀",
+      "나코아울프 모모아",
+      "이다 브룩"
+    ],
+    "director": "드니 빌뇌브",
+    "genre": "SF",
+    "id": "FVpfU6mD7Em0Pi8r44aY",
+    "media_type": "movie",
+    "poster_path": "/9gbBQGNb9q5HEEbU69uyxcwR1r.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "듄: 파트 3",
+    "tmdb_id": 1170608,
+    "year": 2026
+  },
+  {
     "cast": [
       "조승우",
       "김혜수",
@@ -699,7 +744,7 @@
     "media_type": "movie",
     "memo": "이보다 더 할 나위 없는 오락영화",
     "poster_path": "/o1a5FULQTObsNbcgjapJtunpFzV.jpg",
-    "rating": 5,
+    "rating": 4.5,
     "recommended": false,
     "region": "한국",
     "title": "타짜",
@@ -878,6 +923,35 @@
   },
   {
     "cast": [
+      "베네딕트 컴버배치",
+      "소치틀 고메즈",
+      "엘리자베스 올슨",
+      "치웨텔 에지오포",
+      "베네딕트 웡",
+      "레이첼 맥아담스",
+      "제트 클라인",
+      "줄리안 힐리어드",
+      "마이클 스툴바그",
+      "헤일리 앳웰",
+      "앤슨 마운트",
+      "라샤나 린치"
+    ],
+    "director": "샘 레이미",
+    "genre": "판타지",
+    "id": "LX8usiGJhzEMvPMqcukY",
+    "media_type": "movie",
+    "memo": "신선한 식재료를 이용해서 맛없는 요리 만들기 성공",
+    "poster_path": "/vL5ktZauR0fZMDOHKjakb1idhuU.jpg",
+    "rating": 2.5,
+    "region": "서양",
+    "season": null,
+    "title": "닥터 스트레인지: 대혼돈의 멀티버스",
+    "tmdb_id": 453395,
+    "watchDate": "2026-12-08",
+    "year": 2022
+  },
+  {
+    "cast": [
       "로버트 다우니 주니어",
       "크리스 에반스",
       "크리스 헴스워스",
@@ -895,7 +969,7 @@
     "genre": "모험",
     "id": "Lr1bJzs8Khax6VhwNoDg",
     "media_type": "movie",
-    "memo": "CG의 위대함",
+    "memo": "뭐야 마블 영화 좀 진작 볼 걸 그랬네",
     "poster_path": "/kmP6viwzcEkZeoi1LaVcQemcvZh.jpg",
     "rating": 4,
     "recommended": false,
@@ -937,22 +1011,22 @@
     "cast": [
       "톰 히들스턴",
       "소피아 디 마티노",
+      "구구 음바타로",
       "운미 모사쿠",
-      "유진 코데로",
-      "키호이콴",
+      "타라 스트롱",
       "오웬 윌슨"
     ],
     "director": "마이클 월드론",
     "genre": "드라마",
     "id": "Mb3XTMPE3N9DTR5Ymh1a",
     "media_type": "tv",
-    "memo": "서리거인족도 장난의 신도 아닌 시간의 신이 되기까지의 로키 이야기",
-    "poster_path": "/eSdTAyGeqZsQHezhdsCildVzrdK.jpg",
+    "memo": "자 멀티버스에 대해 배워보도록 할까요~?",
+    "poster_path": "/rzY2FETIeyjsdlhqsVlrxclRzEK.jpg",
     "rating": 3.5,
     "recommended": false,
     "region": "서양",
-    "season": null,
-    "title": "로키",
+    "season": 1,
+    "title": "로키 시즌 1",
     "tmdb_id": 84958,
     "watchDate": "2026-10-06",
     "year": 2021
@@ -1036,7 +1110,7 @@
     "media_type": "movie",
     "memo": "내 마음에 쏙 드는 세얼간이 히어로 ver.",
     "poster_path": "/uDuwGhQgffd5GQ695oUfy5oZGqP.jpg",
-    "rating": 4,
+    "rating": 3.5,
     "recommended": false,
     "region": "서양",
     "title": "가디언즈 오브 갤럭시 Vol. 2",
@@ -1100,29 +1174,6 @@
     "tmdb_id": 133200,
     "watchDate": "2026-03-18",
     "year": 2012
-  },
-  {
-    "addedDate": "2026-11-28",
-    "cast": [
-      "산드라 블록",
-      "조지 클루니",
-      "에드 해리스",
-      "오르토 이그나티우센",
-      "팔두트 샤르마",
-      "에이미 워렌",
-      "바셔 세비지"
-    ],
-    "director": "알폰소 쿠아론",
-    "genre": "SF",
-    "id": "Op9tPi9gU0PrrV2DKO0o",
-    "media_type": "movie",
-    "poster_path": "/u8ffl7CRAS12KA8eQEtkLuHg8Fm.jpg",
-    "region": "서양",
-    "season": null,
-    "status": "watchlist",
-    "title": "그래비티",
-    "tmdb_id": 49047,
-    "year": 2013
   },
   {
     "cast": [
@@ -1264,6 +1315,34 @@
     "tmdb_id": 1244492,
     "watchDate": "2025-12-16",
     "year": 2024
+  },
+  {
+    "addedDate": "2026-12-14",
+    "cast": [
+      "로버트 다우니 주니어",
+      "크리스 에반스",
+      "크리스 헴스워스",
+      "페드로 파스칼",
+      "폴 러드",
+      "안소니 마키",
+      "플로렌스 퓨",
+      "바네사 커비",
+      "에번 모스배크랙",
+      "와이엇 러셀",
+      "채닝 테이텀",
+      "시무 리우"
+    ],
+    "director": "조 루소",
+    "genre": "SF",
+    "id": "Roe5TOKpjbz2VCgI1Fuh",
+    "media_type": "movie",
+    "poster_path": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
+    "region": "서양",
+    "season": null,
+    "status": "watchlist",
+    "title": "어벤져스: 둠스데이",
+    "tmdb_id": 1003596,
+    "year": 2026
   },
   {
     "cast": [
@@ -1714,12 +1793,15 @@
     "genre": "SF",
     "id": "XqHSzHIChcb97ZZvZVD3",
     "media_type": "movie",
+    "memo": "그만 좀 자 이 버러지야. 난 영화의 반의 반도 못 즐겼어.",
     "poster_path": "/8AsDR2o5AC3V8Jmj6JH6cpta7dz.jpg",
+    "rating": 4,
     "region": "서양",
     "season": null,
-    "status": "watchlist",
+    "status": "watched",
     "title": "듄: 파트 2",
     "tmdb_id": 693134,
+    "watchDate": "2026-12-14",
     "year": 2024
   },
   {
@@ -2520,7 +2602,7 @@
     "media_type": "movie",
     "memo": "나의 엑스맨 배워가기 1일차",
     "poster_path": "/zm5zanw86TX2T7qJNTKilL3x3S8.jpg",
-    "rating": 3.5,
+    "rating": 4,
     "recommended": false,
     "region": "서양",
     "title": "엑스맨: 데이즈 오브 퓨처 패스트",
@@ -2783,6 +2865,35 @@
   },
   {
     "cast": [
+      "로버트 다우니 주니어",
+      "크리스 에반스",
+      "마크 러팔로",
+      "크리스 헴스워스",
+      "스칼렛 요한슨",
+      "제레미 레너",
+      "톰 히들스턴",
+      "클라크 그렉",
+      "코비 스멀더스",
+      "스텔란 스카스가드",
+      "사무엘 L. 잭슨",
+      "기네스 팰트로"
+    ],
+    "director": "조스 웨던",
+    "genre": "SF",
+    "id": "oEkLYaqlNVR69JrIMhbf",
+    "media_type": "movie",
+    "memo": "교통정리 잘 된 교차로를 달리는 스포츠카 6대",
+    "poster_path": "/krgjV3rJtBcEpQehODKXNCt6uFL.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "title": "어벤져스",
+    "tmdb_id": 24428,
+    "watchDate": "2026-12-08",
+    "year": 2012
+  },
+  {
+    "cast": [
       "마고 로비",
       "제이콥 엘로디",
       "홍 차우",
@@ -2829,13 +2940,73 @@
     "genre": "다큐멘터리",
     "id": "otCrMpwOwSiV2bu6kTnq",
     "media_type": "movie",
+    "memo": "나에게 전부를 보여줬는데 좀처럼 감을 못 잡는 건 왜일까요?\n서로의 사랑, 신뢰, 홈즈의 말과 행동의 진심에 대한 나의 판단이 영화를 시작하기 전보다 희미해졌다.",
     "poster_path": "/9Qd6XmchupY6LCnxACo539JOTip.jpg",
+    "rating": 4.5,
+    "region": "서양",
+    "season": null,
+    "status": "watched",
+    "title": "유 캔 씨 에브리씽",
+    "tmdb_id": 1765072,
+    "watchDate": "2026-12-11",
+    "year": 2026
+  },
+  {
+    "cast": [
+      "로버트 다우니 주니어",
+      "크리스 헴스워스",
+      "마크 러팔로",
+      "크리스 에반스",
+      "스칼렛 요한슨",
+      "제레미 레너",
+      "제임스 스페이더",
+      "사무엘 L. 잭슨",
+      "돈 치들",
+      "에런 테일러존슨",
+      "엘리자베스 올슨",
+      "폴 베타니"
+    ],
+    "director": "조스 웨던",
+    "genre": "액션",
+    "id": "q6zH31qj2gjDV7w76vgm",
+    "media_type": "movie",
+    "memo": "몇몇 아쉬운 캐릭터 소비와 한국",
+    "poster_path": "/y8pY5MIzpPAnF5vYUNm1tw1AzL3.jpg",
+    "rating": 3,
+    "region": "서양",
+    "season": null,
+    "title": "어벤져스: 에이지 오브 울트론",
+    "tmdb_id": 99861,
+    "watchDate": "2026-12-09",
+    "year": 2015
+  },
+  {
+    "addedDate": "2026-12-11",
+    "cast": [
+      "루브나 아자발",
+      "멜리사 데조르모풀랭",
+      "막심 고데트",
+      "레미 지라르",
+      "알랭 알트망",
+      "압델자푸르 엘라지즈",
+      "Dominique Briand",
+      "Frédéric Paquet",
+      "Ahmad Massad",
+      "John Dunn-Hill",
+      "Jackie Sawiris",
+      "Lara Atalla"
+    ],
+    "director": "드니 빌뇌브",
+    "genre": "드라마",
+    "id": "qnHddGtWeRpvfDC1jqIZ",
+    "media_type": "movie",
+    "poster_path": "/4j6AFF9Na494nJUMgMlR2tDKhTc.jpg",
     "region": "서양",
     "season": null,
     "status": "watchlist",
-    "title": "유 캔 씨 에브리씽",
-    "tmdb_id": 1765072,
-    "year": 2026
+    "title": "그을린 사랑",
+    "tmdb_id": 46738,
+    "year": 2010
   },
   {
     "cast": [
@@ -3095,6 +3266,34 @@
     "year": 2003
   },
   {
+    "addedDate": "2026-12-11",
+    "cast": [
+      "나카야마 미호",
+      "토요카와 에츠시",
+      "사카이 미키",
+      "카시와바라 타카시",
+      "범문작",
+      "시노하라 카츠유키",
+      "카가 마리코",
+      "스즈키 케이이치",
+      "타구치 토모로오",
+      "미츠이시 켄",
+      "스즈키 란란",
+      "塩見三省"
+    ],
+    "director": "이와이 슌지",
+    "genre": "드라마",
+    "id": "tAw7Ro1a9amN5DIwT6V4",
+    "media_type": "movie",
+    "poster_path": "/v1ZHoLx5GFUMZJ5jaeBkIeOhsvu.jpg",
+    "region": "일본",
+    "season": null,
+    "status": "watchlist",
+    "title": "러브레터",
+    "tmdb_id": 47002,
+    "year": 1995
+  },
+  {
     "cast": [
       "가이 피어스",
       "캐리 앤 모스",
@@ -3334,34 +3533,6 @@
     "year": 2017
   },
   {
-    "addedDate": "2026-11-28",
-    "cast": [
-      "맷 데이먼",
-      "제시카 차스테인",
-      "크리스틴 위그",
-      "제프 다니엘스",
-      "마이클 페냐",
-      "숀 빈",
-      "케이트 마라",
-      "세바스찬 스탠",
-      "악셀 헨니",
-      "치웨텔 에지오포",
-      "베네딕트 웡",
-      "맥켄지 데이비스"
-    ],
-    "director": "리들리 스콧",
-    "genre": "SF",
-    "id": "xkO8GeCbDV1Ab7tHNv1a",
-    "media_type": "movie",
-    "poster_path": "/uH8q40cjMAjrRHyPJMbQwAIJATb.jpg",
-    "region": "서양",
-    "season": null,
-    "status": "watchlist",
-    "title": "마션",
-    "tmdb_id": 286217,
-    "year": 2015
-  },
-  {
     "addedDate": "2026-11-27",
     "cast": [
       "荘司美代子",
@@ -3419,5 +3590,28 @@
     "tmdb_id": 350,
     "watchDate": "2025-12-23",
     "year": 2006
+  },
+  {
+    "cast": [
+      "톰 히들스턴",
+      "소피아 디 마티노",
+      "운미 모사쿠",
+      "유진 코데로",
+      "키호이콴",
+      "오웬 윌슨"
+    ],
+    "director": "마이클 월드론",
+    "genre": "드라마",
+    "id": "zy3FyIrzgAx2T9ebUHla",
+    "media_type": "tv",
+    "memo": "이건 장난의 신이 아닌 시간의 신이 된 로키의 이야기",
+    "poster_path": "/Anz2GdU56mVtVp7vTMIJHUAZDVR.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": 2,
+    "title": "로키 시즌 2",
+    "tmdb_id": 84958,
+    "watchDate": "2026-10-06",
+    "year": 2023
   }
 ]
