@@ -1317,34 +1317,6 @@
     "year": 2024
   },
   {
-    "addedDate": "2026-12-14",
-    "cast": [
-      "로버트 다우니 주니어",
-      "크리스 에반스",
-      "크리스 헴스워스",
-      "페드로 파스칼",
-      "폴 러드",
-      "안소니 마키",
-      "플로렌스 퓨",
-      "바네사 커비",
-      "에번 모스배크랙",
-      "와이엇 러셀",
-      "채닝 테이텀",
-      "시무 리우"
-    ],
-    "director": "조 루소",
-    "genre": "SF",
-    "id": "Roe5TOKpjbz2VCgI1Fuh",
-    "media_type": "movie",
-    "poster_path": "/mD8CgHNL2T3jRyUJcHnRqUCrW1l.jpg",
-    "region": "서양",
-    "season": null,
-    "status": "watchlist",
-    "title": "어벤져스: 둠스데이",
-    "tmdb_id": 1003596,
-    "year": 2026
-  },
-  {
     "cast": [
       "감우성",
       "이준기",
@@ -2832,6 +2804,35 @@
     "title": "와일드 씽",
     "tmdb_id": 1396749,
     "watchDate": "2026-06-27",
+    "year": 2026
+  },
+  {
+    "cast": [
+      "폴 베타니",
+      "제임스 스페이더",
+      "루어리 몰리카",
+      "토드 스테쉬윅",
+      "로렌 모라이스",
+      "트니아 밀러",
+      "올라 브래디",
+      "헨리 루이스",
+      "조나단 세이어",
+      "에밀리 햄프셔",
+      "다이앤 모건",
+      "트니아 밀러"
+    ],
+    "director": "Terry Matalas",
+    "genre": "Sci-Fi & Fantasy",
+    "id": "nUjbDwJE3HhKpbm8bHTb",
+    "media_type": "tv",
+    "memo": "내가 더 발전하기 위해서는 변화를 두려워하지말고 앞으로 나아갈 것",
+    "poster_path": "/eVuezVy7d7h4OWJHbdEagWAHKQd.jpg",
+    "rating": 4,
+    "region": "서양",
+    "season": null,
+    "title": "비전퀘스트",
+    "tmdb_id": 213375,
+    "watchDate": "2026-12-15",
     "year": 2026
   },
   {
